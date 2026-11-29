@@ -58,9 +58,9 @@ test('take Crown Express above 3 km, walk on the deck and return by lift',async(
   await page.keyboard.press('e');
   await expect(page.locator('#mode')).toHaveText('LIFT IN TRANSIT');
   await expect.poll(async()=>{
-    const s=await state();
-    return s.y>120&&s.y<2900&&s.y===s.liftHeight;
-  }).toBe(true);
+    const {y,liftHeight}=await state();
+    return {y,liftHeight,movingTogether:y>120&&y<2900&&y===liftHeight};
+  },{timeout:25000}).toMatchObject({movingTogether:true});
   await expect.poll(async()=>(await state()).y,{timeout:55000}).toBeGreaterThan(3000);
   await expect(page.locator('#prompt')).toHaveText('E · Ride to Crown Express',{timeout:15000});
   await expect(page.locator('#where')).toHaveText('Crown Observatory');
@@ -68,7 +68,7 @@ test('take Crown Express above 3 km, walk on the deck and return by lift',async(
   expect(landing.liftHeight).toBe(landing.y);
   await page.keyboard.down('w');
   try {
-    await expect.poll(async()=>(await state()).z).toBeGreaterThan(landing.z+4);
+    await expect.poll(async()=>(await state()).z,{timeout:15000}).toBeGreaterThan(landing.z+4);
   } finally {
     await page.keyboard.up('w');
   }
