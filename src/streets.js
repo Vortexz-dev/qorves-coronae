@@ -1,3 +1,4 @@
+import {createRailService} from './rail.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const stops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -162,6 +163,7 @@ export function makeStreets(scene,T) {
       }
     }
   }
+  const updateRail=createRailService(T,group);
   // A suspended transit viaduct along one avenue, supported in the median.
   for(let z=-1050;z<=1050;z+=100){
     box(-100,13.5,z,8,.65,100,'steel');
@@ -485,6 +487,7 @@ export function makeStreets(scene,T) {
   }
   let previous=0;
   function update(x,z,quality,time,y=0) {
+    updateRail(x,y,z,time);
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;
     ground.visible=y>-8;
@@ -509,3 +512,4 @@ export function makeStreets(scene,T) {
     inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
     wetness(weather){ground.material.roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;}};
 }
+
