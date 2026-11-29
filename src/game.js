@@ -1,3 +1,4 @@
+import {touchesCar} from './collision.js';
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -47,7 +48,7 @@ export function createGame(host,settings,onHud){
     yaw+=turn*dt*1.65;
     const pace=(keys.has('ShiftLeft')||keys.has('ShiftRight')?9:keys.has('ControlLeft')?2:4.8)*dt/Math.max(1,Math.hypot(f,s));
     const dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*pace,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*pace;
-    function clear(x,z){if(blocked(x,z,.38,p.y))return false;return p.y>2||p.y<0||Math.hypot(x-mob.car.position.x,z-mob.car.position.z)>1.7}
+    function clear(x,z){if(blocked(x,z,.38,p.y))return false;return p.y>2||p.y<0||!touchesCar(x,z,.38,mob.car)}
     if(clear(p.x+dx,p.z))p.x+=dx;if(clear(p.x,p.z+dz))p.z+=dz;
     vy-=15*dt;p.y+=vy*dt;const floor=streets.floor(p.x,p.z,p.y);if(p.y<=floor){p.y=floor;vy=0;grounded=true}else grounded=false;
   }
@@ -74,3 +75,4 @@ export function createGame(host,settings,onHud){
   renderer.setAnimationLoop(frame);
   return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg)}}}
 }
+

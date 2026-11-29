@@ -21,4 +21,20 @@ test('enter, drive, walk, visit all districts, change atmosphere and ride a lift
   await page.keyboard.press('p');await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('#weather').selectOption('heavy');await page.locator('#quality').selectOption('2');await page.locator('#close').click();await page.getByRole('button',{name:'RESUME EXPLORATION'}).click();
   const f=(await state()).frames;await expect.poll(async()=>(await state()).frames,{timeout:20000}).toBeGreaterThan(f+2);
   console.log('Render sample',await state());expect(faults).toEqual([]);
+});import {touchesCar} from '../src/collision.js';
+test('rotated vehicle nose, tail and clearance',()=>{
+ const car={position:{x:5,z:7},rotation:{y:Math.PI/2}};
+ for(const x of [2.25,7.75])expect(touchesCar(x,7,.38,car)).toBe(true);
+ expect(touchesCar(5,9,.38,car)).toBe(false);
+});
+test('sample warmed street frame times',async({page})=>{
+ await page.goto(process.env.CORONAE_URL||'/');await page.locator('#enter').click();
+ await expect.poll(()=>page.evaluate(()=>window.coronaeStatus?.frames),{timeout:40000}).toBeGreaterThan(15);
+ const result=await page.evaluate(async()=>{
+ const gl=document.querySelector('canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');
+ const samples=[],start=performance.now();let prev=start;
+ while(performance.now()-start<10000){await new Promise(requestAnimationFrame);const now=performance.now();samples.push(now-prev);prev=now}
+ const fps=samples.length*1000/(prev-start);samples.sort((a,b)=>a-b);
+ return {fps,p95ms:samples[Math.floor(samples.length*.95)],viewport:[innerWidth,innerHeight],preset:'medium',gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)};
+ });console.log('10 second street profile',result);expect(result.fps).toBeGreaterThan(0)
 });
