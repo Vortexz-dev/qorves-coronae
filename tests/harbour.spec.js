@@ -42,15 +42,20 @@ test('reach the Eastern Quay by transit and cross onto the pier on foot',async({
   const state=()=>page.evaluate(()=>window.coronaeStatus);
   await expect.poll(async()=>(await state())?.frames,{timeout:45000}).toBeGreaterThan(4);
   await page.keyboard.press('m');
-  await page.getByRole('button',{name:/Eastern Quay/}).click();
+  await expect.poll(()=>page.evaluate(()=>!document.pointerLockElement)).toBe(true);
+  // Keyboard transit keeps the cursor from turning the camera as it locks again.
+  await page.getByRole('button',{name:/Eastern Quay/}).focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#where')).toHaveText('Eastern Quay');
   await page.screenshot({path:info.outputPath('quay.png')});
   await page.keyboard.down('w');
   try {
-    await expect.poll(async()=>(await state()).x,{timeout:40000}).toBeGreaterThan(1155);
+    await expect.poll(async()=>{
+      const {x,y,z}=await state();
+      return {x,y,z,onPier:x>1155&&Math.abs(z+34)<2};
+    },{timeout:40000}).toMatchObject({y:0,onPier:true});
   } finally {
     await page.keyboard.up('w');
   }
-  expect((await state()).y).toBe(0);
   expect(errors).toEqual([]);
 });
