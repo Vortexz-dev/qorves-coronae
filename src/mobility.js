@@ -549,6 +549,7 @@ export function makeMobility(scene,T) {
       a.s+=dt*a.speed*throttle;
       const [ax,az,yaw]=skyRoutePose(a,a.s);
       const altitude=a.h+Math.sin(a.s*.008+i)*2.1+Math.sin(time*1.1+i)*.18;
+      a.audioX=ax;a.audioY=altitude;a.audioZ=az;a.throttle=throttle;
       if(Math.hypot(x-ax,z-az)>630)continue;
       const m=pose(ax,altitude,az,yaw);
       instance(sky[a.type].body,m);
@@ -590,7 +591,24 @@ export function makeMobility(scene,T) {
     const geometries=new Set();const collect=o=>o.traverse(n=>{if(n.geometry)geometries.add(n.geometry);if(n.isInstancedMesh)n.dispose();});
     collect(root);collect(car);for(const g of geometries)g.dispose();surface.dispose();emission.dispose();spillMaterial.dispose();lightMap.dispose();
   }
-  return {update,blocked,car,dispose};
+  function audibleVehicles(p,quality){
+    if(p.y< -3)return null;
+    let road=null, aircraft=null, roadDistance=64**2, airDistance=165**2;
+    for(let i=0;i<activeCars;i++){
+      const a=traffic[i];
+      const d=(a.x-p.x)**2+p.y**2+(a.z-p.z)**2;
+      if(d<roadDistance){roadDistance=d;road=a;}
+    }
+    for(let i=0;i<airLimits[qualityIndex(quality)];i++){
+      const a=air[i];
+      if(!a)continue;
+      const d=(a.audioX-p.x)**2+(a.audioY-p.y)**2+(a.audioZ-p.z)**2;
+      if(d<airDistance){airDistance=d;aircraft=a;}
+    }
+    return {
+      road:road&&{x:road.x,y:0,z:road.z,speed:road.speed},
+      air:aircraft&&{x:aircraft.audioX,y:aircraft.audioY,z:aircraft.audioZ,speed:aircraft.speed*aircraft.throttle},
+    };
+  }
+  return {update,blocked,car,dispose,audibleVehicles};
 }
-
-

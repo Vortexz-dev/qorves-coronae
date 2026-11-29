@@ -1,3 +1,4 @@
+import {vehicleVoices} from './vehicle-audio.js';
 import {platformSpeaker} from './platform-speaker.js';
 import {createStreetVapour} from './vapour.js';
 import * as T from 'three';
@@ -36,18 +37,17 @@ export function environment(scene,renderer){
   }
 }
 export function ambience(){
-  let ctx,master,wind,engine,harmonic,panner,osc,speaker;
+  let ctx,master,wind,engine,harmonic,panner,osc,speaker,vehicles;
   function start(){
-    if(ctx){ctx.resume().catch(()=>{});return}ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);speaker=platformSpeaker(ctx,master);
+    if(ctx){ctx.resume().catch(()=>{});return}ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);speaker=platformSpeaker(ctx,master);vehicles=vehicleVoices(ctx,master);
     const noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=noise.getChannelData(0);let last=0;
     for(let i=0;i<data.length;i++){last=last*.94+Math.random()*.12-.06;data[i]=last}
     const source=ctx.createBufferSource();source.buffer=noise;source.loop=true;wind=ctx.createBiquadFilter();wind.type='lowpass';source.connect(wind).connect(master);source.start();
     engine=ctx.createGain();engine.gain.value=.025;panner=ctx.createStereoPanner();osc=ctx.createOscillator();osc.type='triangle';osc.connect(engine).connect(panner).connect(master);osc.start();
     harmonic=ctx.createOscillator();const hg=ctx.createGain();hg.gain.value=.009;harmonic.frequency.value=71;harmonic.connect(hg).connect(master);harmonic.start()
   }
-  return {start,update(vol,p,weather,speed,t,active,inside,yaw=0){if(!ctx)return;speaker(p,yaw,t,active&&vol>0);master.gain.setTargetAtTime(active?vol:0,ctx.currentTime,.12);
+  return {start,update(vol,p,weather,speed,t,active,inside,yaw=0,sources=null){if(!ctx)return;vehicles(active&&!inside&&vol>0?sources:null,p,yaw);speaker(p,yaw,t,active&&vol>0);master.gain.setTargetAtTime(active?vol:0,ctx.currentTime,.12);
     wind.frequency.value=p.y<0||inside?450:weather==='heavy'?4900:weather==='light'?2850:1200;
     osc.frequency.value=38+Math.abs(speed)*1.6+5*Math.sin(t*.33);panner.pan.value=speed?0:Math.sin(t*.17)*.85;
     engine.gain.value=speed?.05:.012+.008*Math.cos(t*.33);harmonic.frequency.value=p.y<0?49:71}}
 }
-
