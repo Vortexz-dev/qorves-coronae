@@ -235,6 +235,59 @@ export function makeStreets(scene,T) {
   premise({x:-64,z:38,title:'YÜK İSKELESİ',small:'MUNICIPAL FREIGHT   /   SERVICE',theme:'amber',kind:'service',face:-1});
   premise({x:-64,z:-62,title:'HÜR LİMAN',small:'CREDIT DESK   /   CONTRACTS',theme:'blue',kind:'office'});
   premise({x:67,z:-59,title:'HAT BAKIM',small:'CORONAE   /   TRANSIT WORKSHOP',theme:'red',kind:'service'});
+  // Mercek's public optical concourse occupies the west approach to the pyramid.
+  // Keep furnishings east of the sidewalk and reserve the centre for pedestrians.
+  for(const z of [20,37,71]){
+    part(18.5,.006,z,11,17,1,mat('dark'),signPlane,-Math.PI/2);
+    for(const x of [13.4,23.6]){
+      part(x,.016,z,.14,15.5,1,mat('brass'),signPlane,-Math.PI/2);
+      for(const offset of [-5,0,5])
+        box(x,.018,z+offset,.13,.025,1.35,'cyan');
+    }
+  }
+  const pavingMark=document.createElement('canvas');
+  pavingMark.width=pavingMark.height=256;
+  const mark=pavingMark.getContext('2d');
+  mark.translate(128,128);
+  mark.strokeStyle='#70b4b1';
+  mark.lineWidth=2;
+  for(const radius of [31,53,91]){
+    mark.beginPath();mark.arc(0,0,radius,0,2*Math.PI);mark.stroke();
+  }
+  mark.beginPath();mark.moveTo(-111,0);
+  mark.quadraticCurveTo(0,-93,111,0);
+  mark.quadraticCurveTo(0,93,-111,0);
+  mark.stroke();
+  const pavingInk=new T.CanvasTexture(pavingMark);
+  pavingInk.colorSpace=T.SRGBColorSpace;pavingInk.anisotropy=4;
+  const wayfinding=new T.MeshBasicMaterial({map:pavingInk,transparent:true,opacity:.68,depthWrite:false});
+  for(const z of [20,37,71])part(18.7,.019,z,6.8,6.8,1,wayfinding,signPlane,-Math.PI/2);
+  for(const [z,theme] of [[20,'cyan'],[38,'amber'],[67,'cyan']]){
+    const x=14.75;
+    box(x,.24,z,1.55,.48,3.6,'dark',true);
+    box(x,.54,z,.91,.15,3.04,'steel');
+    box(x+.46,.88,z,.15,.53,3.04,'panel',true);
+    box(x+.08,.19,z,1.31,.085,3.11,theme);
+    lampPool(x+1.1,z,5.2,6,theme);
+  }
+  for(const z of [25,70]){
+    const x=23;
+    box(x,.25,z,1.75,.5,2.2,'dark',true);
+    box(x,1.11,z,.56,1.32,.72,'steel',true);
+    box(x,2.55,z,.54,1.65,3.3,'panel',true);
+    box(x-.29,3.42,z,.08,.10,3.33,'cyan');
+    panel(x-.28,2.57,z,3.09,1.33,'EMTEKK','ALGI DENETİMDİR   /   PERCEPTION IS CONTROL','cyan',-Math.PI/2);
+    panel(x+.28,2.57,z,3.09,1.33,'MERCEK','IMPLANTS   /   PERCEPTION SALONS','cyan',Math.PI/2);
+    lampPool(x-.8,z,7,7,'cyan');
+  }
+  for(const z of [13,46,74]){
+    const x=13.55;
+    box(x,.16,z,.57,.32,.57,'dark',true);
+    cyl(x,1.65,z,.19,3.02,.19,'steel');
+    box(x+.32,3.09,z,.82,.18,.22,'panel');
+    box(x+.68,3.05,z,.27,.21,.28,'steel');
+    box(x+.83,3.05,z,.055,.14,.17,'cyan');
+  }
   // Outer wards announce themselves along the actual pedestrian approach.
   for(const ward of [
     {x:311,z:122,dir:-1,name:'SÖZLEŞME',sub:'HÜR LİMAN   /   CONTRACT EXCHANGE',theme:'blue'},

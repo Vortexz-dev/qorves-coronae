@@ -207,10 +207,45 @@ function optics(T) {
 
 // The principal face opens toward Mercek's western concourse.
 const landmarkYaw=.91, landmarkScale=.77
-function pyramid(T, materials) {
+function landmarkGlass(T, environment) {
+  const width=1024, height=1024, rows=40, columns=48
+  const tileW=width/columns, tileH=height/rows
+  const tint=seedStream(214)
+  const map=surface(T,width,height,ctx=>{
+    ctx.fillStyle='#101b22'
+    ctx.fillRect(0,0,width,height)
+    for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){
+      const shade=14+Math.floor(tint()*16)+(row%10===9?12:0)
+      const x=col*tileW,y=row*tileH
+      ctx.fillStyle=`rgb(${shade},${shade+12},${shade+18})`
+      ctx.fillRect(x+1,y+1,tileW-2,tileH-2)
+      ctx.fillStyle='#30434b'
+      ctx.fillRect(x+1,y+1,tileW-2,1)
+    }
+  })
+  const lit=seedStream(407)
+  const glow=surface(T,width,height,ctx=>{
+    ctx.fillStyle='#000'
+    ctx.fillRect(0,0,width,height)
+    for(let row=1;row<rows;row++)for(let col=0;col<columns;col++){
+      if(lit()>(row%10===9?.42:.075))continue
+      const x=col*tileW,y=row*tileH
+      ctx.fillStyle=lit()<.30?'#c0693f':'#4a9b9c'
+      ctx.fillRect(x+tileW*.18,y+tileH*.60,tileW*.64,tileH*.12)
+    }
+  })
+  return new T.MeshPhysicalMaterial({
+    map,emissiveMap:glow,emissive:0xffffff,emissiveIntensity:1.2,
+    metalness:.63,roughness:.34,clearcoat:.18,clearcoatRoughness:.34,
+    envMap:environment,envMapIntensity:.087,
+  })
+}
+
+function pyramid(T, materials, environment) {
   const group=new T.Group()
+  group.name='Uyumayan Göz'
   const height=121, half=33
-  const glass=new T.MeshPhysicalMaterial({color:0x192a31,metalness:.7,roughness:.19,clearcoat:.9,emissive:0x0b171c})
+  const glass=landmarkGlass(T,environment)
   const body=new T.Mesh(new T.ConeGeometry(half*Math.SQRT2,height,4,1,false,Math.PI/4),glass)
   body.position.set(50,height/2,50);group.add(body)
   const line=[],metalGrid=[]
@@ -227,7 +262,7 @@ function pyramid(T, materials) {
   }
   for(const s of [-1,1])for(const t of [-1,1]) line.push(50+half*s,0,50+half*t,50,height,50)
   for(const y of [4,112])contour(y,half*(1-y/height)+.09,line)
-  for(const [vertices,color] of [[line,0x8ae4cb],[metalGrid,0x3c5960]]) {
+  for(const [vertices,color] of [[line,0x75baa9],[metalGrid,0x263c42]]) {
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
     group.add(new T.LineSegments(g,new T.LineBasicMaterial({color})))
   }
@@ -439,7 +474,7 @@ export function makeArchitecture(scene,T) {
   const root=new T.Group()
   root.name='Coronae / architecture'
   scene.add(root)
-  root.add(pyramid(T,materials))
+  root.add(pyramid(T,materials,scene.environment))
   const chunks=[],cells=new Map(), active=new Set()
   let count=1
   for(let ci=-11;ci<11;ci+=4)for(let cj=-11;cj<11;cj+=4){
