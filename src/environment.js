@@ -1,7 +1,9 @@
+import {createStreetVapour} from './vapour.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 export function environment(scene,renderer){
+  const vapour=createStreetVapour(scene);
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.05);
   scene.environment=env.texture;scene.environmentIntensity=.32;room.dispose();pmrem.dispose();
   const hemi=new T.HemisphereLight(0xbdcbf2,0x7a6256,1.6);
@@ -20,7 +22,7 @@ export function environment(scene,renderer){
   const rain=new T.LineSegments(g,new T.LineBasicMaterial({color:0x9ebfcb,transparent:true,opacity:.34,depthWrite:false}));rain.frustumCulled=false;scene.add(rain);
   const fogColors={clear:0x4c626e,light:0x526574,heavy:0x3e5363,smog:0x716057};
   const underground=new T.Color(0x1a262b),target=new T.Color();
-  return function update(p,weather,quality,dt,inside=false){const deep=p.y< -3;
+  return function update(p,weather,quality,dt,inside=false){const deep=p.y< -3;vapour(p,weather,quality,dt,renderer.domElement.height);
     target.setHex(fogColors[weather]??fogColors.light);if(deep)target.copy(underground);
     scene.fog.color.copy(target);scene.fog.density=deep?.022:({clear:.00073,light:.00115,heavy:.0021,smog:.0041}[weather]);
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
