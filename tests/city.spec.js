@@ -10,7 +10,17 @@ test('enter, drive, walk, visit all districts, change atmosphere and ride a lift
   await expect.poll(async()=>(await state())?.frames,{timeout:45000}).toBeGreaterThan(4);
   await page.screenshot({path:info.outputPath('mercek.png')});
   await page.keyboard.press('e');await expect.poll(async()=>(await state()).driving).toBe(true);
-  const before=await state();await page.keyboard.down('w');await expect.poll(async()=>(await state()).z,{timeout:30000}).toBeGreaterThan(before.z+200);await page.keyboard.up('w');await page.keyboard.press('e');
+  const before=await state();
+  await page.keyboard.down('w');
+  try {
+    // CI uses software rendering. Let the same route run through a full
+    // traffic signal cycle even when the simulation clock advances slowly.
+    await expect.poll(async()=>(await state()).z,{timeout:65000})
+      .toBeGreaterThan(before.z+200);
+  } finally {
+    await page.keyboard.up('w');
+  }
+  await page.keyboard.press('e');
   await expect.poll(async()=>(await state()).driving).toBe(false);
   const foot=await state();await page.keyboard.down('KeyA');await expect.poll(async()=>{const s=await state();return Math.hypot(s.x-foot.x,s.z-foot.z)}).toBeGreaterThan(.4);await page.keyboard.up('KeyA');
   for(const name of ['Corporate District','Ground Levels','Middle Levels','Crown District','Deepcities','Mercek Mahallesi']){
@@ -38,4 +48,5 @@ test('sample warmed street frame times',async({page})=>{
  return {fps,p95ms:samples[Math.floor(samples.length*.95)],viewport:[innerWidth,innerHeight],preset:'medium',gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)};
  });console.log('10 second street profile',result);expect(result.fps).toBeGreaterThan(0)
 });
+
 
