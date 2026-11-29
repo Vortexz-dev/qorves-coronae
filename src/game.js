@@ -1,3 +1,4 @@
+import {elapsedSeconds} from './timing.js';
 import {touchesCar} from './collision.js';
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -60,7 +61,7 @@ export function createGame(host,settings,onHud){
     let nearest=streets.stops.filter(s=>Math.abs(s.y-p.y)<6).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0];
     return nearest?.name||'Mercek Mahallesi'}
   function frame(now){
-    const elapsed=(now-(last||now-16))/1000,real=Math.min(.22,elapsed);last=now;
+    const elapsed=elapsedSeconds(now,last||now-16),real=Math.min(.22,elapsed);last=Math.max(last,now);
     if(!active)return;
     if(resizeDue||settings.quality!==quality)resize();dtAvg=dtAvg*.95+elapsed*.05;t+=real;frames++;
     const q=qualities[quality];arch.update(p.x,p.z,q,t);streets.update(p.x,p.z,q,t,p.y);
@@ -75,4 +76,5 @@ export function createGame(host,settings,onHud){
   renderer.setAnimationLoop(frame);
   return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg)}}}
 }
+
 
