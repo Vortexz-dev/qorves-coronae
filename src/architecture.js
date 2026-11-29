@@ -1,4 +1,6 @@
 // Coronae's modular architecture. Geometry is batched by block and generated in metres.
+import {addFrontages,createFrontageMaterial,frontageProjection} from './frontages.js'
+
 function seedStream(seed) {
   let state = seed >>> 0
   return () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296)
@@ -410,21 +412,13 @@ function addMassing(b,batch,detail,neon,ads,random,main,lowDetail) {
       }
     }
   }
-  // Recessed fascia, projecting shade rails and raised display plates face the public frontage.
+  // Large displays are separate from the storefronts at pavement level.
   const north=z-d/2
-  detail.tower(x,north+.45,w*.81,1.65,2.8,.44,.12,[.43,.49,.50])
-  neon.quad([x-w*.4,2.83,north-.40],[x-w*.4,2.97,north-.40],[x+w*.4,2.97,north-.40],[x+w*.4,2.83,north-.40],1,1,trim)
   if(main){
     const id=Math.floor(random()*posters.length), sw=Math.min(w*.37,15)
     const sy=Math.min(shaft*.12,13)+podium
     detail.tower(x,north,sw+1,1.4,sy-.45,sw+1,.16,[.19,.24,.27])
     sign(ads,id,x,sy,north-.73,sw,sw)
-  } else {
-    const sw=Math.min(w*.47,7.2)
-    sign(ads,Math.floor(random()*posters.length),x,3.3,north-.10,sw,Math.min(4.6,h*.32))
-    // Vertical service riser and stacked louvres on secondary buildings.
-    detail.tower(x+w*.32,north-.09,.38,.50,.2,h*.64,.10,[.49,.47,.41])
-    detail.tower(x-w*.31,north-.2,2.0,.65,4.4,1.25,.12,[.47,.51,.52])
   }
 }
 
@@ -435,14 +429,15 @@ function meshGroup(T,batches,materials) {
 }
 
 function makeChunk(T,chunk,materials,detailed) {
-  const batches=Array.from({length:detailed?7:1},()=>new Batch())
+  const batches=Array.from({length:detailed?8:1},()=>new Batch())
   for(const cell of chunk.cells){
     const random=seedStream(blockSeed(cell.i,cell.j)+527)
     cell.towers.forEach((building,index)=>{
       addMassing(building,batches[detailed?building.style:0],batches[4],batches[5],batches[6],random,index===0,!detailed)
+      if(detailed)addFrontages(building,cell.i,cell.j,index,batches[7],batches[4],batches[5])
     })
   }
-  return meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads]:[materials.far])
+  return meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:[materials.far])
 }
 
 function disposeGroup(group){
@@ -473,7 +468,8 @@ export function makeArchitecture(scene,T) {
       diffuseColor *= display;
     `)
   }
-  const materials={walls,metal,neon,ads,far:walls[0]}
+  const frontage=createFrontageMaterial(T,surface)
+  const materials={walls,metal,neon,ads,frontage,far:walls[0]}
   const root=new T.Group()
   root.name='Coronae / architecture'
   scene.add(root)
@@ -529,13 +525,13 @@ export function makeArchitecture(scene,T) {
     }
     const lot=cells.get(Math.floor(x/100)+','+Math.floor(z/100))
     if(!lot)return false
-    return lot.some(b=>y<b.h+3&&Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)
+    return lot.some(b=>y<b.h+3&&Math.abs(x-b.x)<b.w/2+r+frontageProjection&&Math.abs(z-b.z)<b.d/2+r+frontageProjection)
   }
   return {update,blocked,count,crownTower:{...cells.get('-8,-6')[0]},dispose(){
     root.traverse(item=>item.geometry?.dispose())
     const owned=new Set()
     root.traverse(item=>{if(item.material)owned.add(item.material)})
-    for(const mat of [...walls,metal,ads,neon])owned.add(mat)
+    for(const mat of [...walls,metal,ads,neon,frontage])owned.add(mat)
     for(const mat of owned){mat.map?.dispose();mat.emissiveMap?.dispose();mat.normalMap?.dispose();mat.dispose()}
     root.removeFromParent()
   }}
