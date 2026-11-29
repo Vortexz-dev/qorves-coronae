@@ -7,3 +7,4 @@ Run npm ci and npm run dev locally. npm run build produces dist with relative li
 The city uses original procedural architecture, character kits, vehicles, synth audio and signs. The terminal illustration was created for this project using ImageGen. Barlow Condensed and Space Mono are distributed under the SIL Open Font License in their Fontsource packages. Three.js uses the MIT license. District footprints, shops and transit routes are game-specific interpretations of the supplied Qorves lore.
 
 Desktop keyboard and mouse are required. Visual assets are stylized and modular. The flight and traffic simulations use distance budgets. The current browser test covers sampled routes and does not establish sustained 60 FPS, exhaustive collision coverage or AAA visual fidelity.
+The Mercek platform announcement uses an original transit message rendered locally with Windows speech synthesis. Its radio filter, volume attenuation and stereo positioning run in Web Audio.

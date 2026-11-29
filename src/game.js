@@ -68,7 +68,7 @@ export function createGame(host,settings,onHud){
     mob.update(p.x,p.z,q,t,real,driving,p.y);
     const steps=Math.max(1,Math.ceil(real/.018));for(let i=0;i<steps;i++)input(real/steps);aim();
     interior=streets.inside?.(p.x,p.z,p.y)||'';
-    streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior);
+    streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior,camera.rotation.y);
     if(quality>=2)composer.render();else renderer.render(scene,camera);
     if(now>hudClock){hudClock=now+150;
       onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?'LIFT IN TRANSIT':'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
@@ -76,6 +76,7 @@ export function createGame(host,settings,onHud){
   renderer.setAnimationLoop(frame);
   return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg)}}}
 }
+
 
 
 
