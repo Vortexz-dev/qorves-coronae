@@ -1,5 +1,6 @@
 // Coronae's modular architecture. Geometry is batched by block and generated in metres.
 import {addFrontages,createFrontageMaterial,frontageProjection} from './frontages.js'
+import {createFacade} from './facade-textures.js'
 
 function seedStream(seed) {
   let state = seed >>> 0
@@ -16,72 +17,6 @@ function surface(T, width, height, paint, repeat = false) {
   map.anisotropy = 4
   if (repeat) map.wrapS = map.wrapT = T.RepeatWrapping
   return map
-}
-
-function facade(T, variant) {
-  const random = seedStream(517 + variant)
-  const palettes = [
-    ['#6fb7c4','#b7d9d7','#ebc7a0','#478391'],
-    ['#c5c6a8','#d9b789','#7da8ad','#cab192'],
-    ['#9baebe','#83a8b8','#cee2d0','#949db7'],
-    ['#b2a3bf','#8dafc5','#daa89a','#e4cabb']
-  ]
-  const palette = palettes[variant]
-  const map = surface(T, 512, 512, ctx => {
-    ctx.fillStyle = ['#283c46','#41454a','#344452','#3a3849'][variant]
-    ctx.fillRect(0,0,512,512)
-    for (let row = 0; row < 8; row++) {
-      for (let col = 0; col < 12; col++) {
-        const x = Math.floor(col * 512 / 12), y = row * 64
-        const w = variant === 2 ? 34 : 37, h = variant === 1 ? 32 : 45
-        ctx.fillStyle = '#101921'
-        ctx.fillRect(x+1,y+3,w+3,h+5)
-        const lit = random() > 0.38
-        ctx.fillStyle = lit ? palette[Math.floor(random()*4)] : ['#28404b','#30444f','#24323d'][Math.floor(random()*3)]
-        ctx.fillRect(x+3,y+5,w,h)
-        ctx.fillStyle = 'rgba(14,24,32,.48)'
-        ctx.fillRect(x+3,y+5,w,5+random()*14)
-        ctx.fillRect(x+3,y+6,w,2)
-        if(random()>.4) ctx.fillRect(x+9+random()*16,y+h-9,5+random()*8,11)
-        ctx.fillStyle = '#22313b'
-        ctx.fillRect(x+19,y+4,2,h+2)
-        ctx.fillRect(x,y+57,43,3)
-        ctx.fillStyle = 'rgba(205,223,226,.18)'
-        ctx.fillRect(x,y+60,43,1)
-        if(variant===1 && col%3===0) {
-          ctx.fillStyle='#1b242c'
-          ctx.fillRect(x,y,5,64)
-        }
-      }
-    }
-  }, true)
-  const glow = surface(T,512,512,ctx => {
-    ctx.drawImage(map.image,0,0)
-    const pixels = ctx.getImageData(0,0,512,512)
-    for(let i=0; i<pixels.data.length; i+=4) {
-      const max = Math.max(pixels.data[i],pixels.data[i+1],pixels.data[i+2])
-      const k = Math.max(0,(max-74)/162)
-      for(let c=0;c<3;c++) pixels.data[i+c] *= k
-    }
-    ctx.putImageData(pixels,0,0)
-  },true)
-  const normalMap=surface(T,512,512,ctx=>{
-    const pixels=ctx.createImageData(512,512)
-    const depth=(x,y)=>{
-      const col=((x+512)%512)/(512/12), u=(col%1)*512/12, v=(y+512)%64
-      const w=variant===2?34:37, h=variant===1?32:45
-      return u>3&&u<w+3&&v>5&&v<h+6&&Math.abs(u-20)>1.3?.1:.9
-    }
-    for(let y=0;y<512;y++)for(let x=0;x<512;x++){
-      const n=(y*512+x)*4
-      pixels.data[n]=128+(depth(x-1,y)-depth(x+1,y))*78
-      pixels.data[n+1]=128+(depth(x,y+1)-depth(x,y-1))*78
-      pixels.data[n+2]=249;pixels.data[n+3]=255
-    }
-    ctx.putImageData(pixels,0,0)
-  },true)
-  normalMap.colorSpace=T.NoColorSpace
-  return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.48,.48),emissiveMap:glow,emissive:0xffffff,emissiveIntensity:.62,roughness:.48,metalness:.31})
 }
 
 const posters = [
@@ -310,9 +245,9 @@ const tones=[
 const trimColor=[[.21,.62,.59],[.77,.52,.29],[.32,.53,.75],[.71,.30,.59]]
 
 function styleOf(i,j) {
-  if(i < -3 && j < 3)return 1
-  if(j < -2)return 2
-  if(i > 3 && j > 0)return 3
+  if(i>=7||i>3&&j>2)return 3
+  if(i<=-3&&j>=-1&&j<=6)return 1
+  if(j< -2||i>=2&&i<=5&&j>=-2&&j<=1)return 2
   return 0
 }
 
@@ -429,15 +364,15 @@ function meshGroup(T,batches,materials) {
 }
 
 function makeChunk(T,chunk,materials,detailed) {
-  const batches=Array.from({length:detailed?8:1},()=>new Batch())
+  const batches=Array.from({length:detailed?8:4},()=>new Batch())
   for(const cell of chunk.cells){
     const random=seedStream(blockSeed(cell.i,cell.j)+527)
     cell.towers.forEach((building,index)=>{
-      addMassing(building,batches[detailed?building.style:0],batches[4],batches[5],batches[6],random,index===0,!detailed)
+      addMassing(building,batches[building.style],batches[4],batches[5],batches[6],random,index===0,!detailed)
       if(detailed)addFrontages(building,cell.i,cell.j,index,batches[7],batches[4],batches[5])
     })
   }
-  return meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:[materials.far])
+  return meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:materials.far)
 }
 
 function disposeGroup(group){
@@ -446,8 +381,12 @@ function disposeGroup(group){
 }
 
 export function makeArchitecture(scene,T) {
-  const walls=Array.from({length:4},(_,i)=>facade(T,i))
-  walls.forEach(material=>material.vertexColors=true)
+  const walls=Array.from({length:4},(_,i)=>createFacade(T,i,surface,seedStream))
+  const far=walls.map(wall=>{
+    const material=wall.clone()
+    material.normalMap=null
+    return material
+  })
   const metal=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:.47,roughness:.66})
   const neon=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})
   const atlas=posterAtlas(T)
@@ -469,7 +408,7 @@ export function makeArchitecture(scene,T) {
     `)
   }
   const frontage=createFrontageMaterial(T,surface)
-  const materials={walls,metal,neon,ads,frontage,far:walls[0]}
+  const materials={walls,metal,neon,ads,frontage,far}
   const root=new T.Group()
   root.name='Coronae / architecture'
   scene.add(root)
@@ -531,8 +470,13 @@ export function makeArchitecture(scene,T) {
     root.traverse(item=>item.geometry?.dispose())
     const owned=new Set()
     root.traverse(item=>{if(item.material)owned.add(item.material)})
-    for(const mat of [...walls,metal,ads,neon,frontage])owned.add(mat)
-    for(const mat of owned){mat.map?.dispose();mat.emissiveMap?.dispose();mat.normalMap?.dispose();mat.dispose()}
+    for(const mat of [...walls,...far,metal,ads,neon,frontage])owned.add(mat)
+    const textures=new Set()
+    for(const mat of owned){
+      for(const tex of [mat.map,mat.emissiveMap,mat.normalMap])if(tex)textures.add(tex)
+      mat.dispose()
+    }
+    for(const tex of textures)tex.dispose()
     root.removeFromParent()
   }}
 }
