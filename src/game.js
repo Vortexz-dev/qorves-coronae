@@ -70,7 +70,10 @@ export function createGame(host,settings,onHud){
     if(driving){const car=mob.car;speed=T.MathUtils.damp(speed,keys.has('Space')?0:f>0?38:f<0?-11:0,keys.has('Space')?5:f?.72:1.1,dt);
       const a=car.rotation.y+(s-turn)*Math.sign(speed)*Math.min(1,Math.abs(speed)/3)*-dt*1.4;
       const x=p.x+Math.sin(a)*speed*dt,z=p.z+Math.cos(a)*speed*dt;
-      const bump=[-1.55,0,1.55].some(d=>blocked(x+d*Math.sin(a),z+d*Math.cos(a),1.05,0));
+      const bump=[-1.55,0,1.55].some(d=>{
+        const testX=x+d*Math.sin(a),testZ=z+d*Math.cos(a);
+        return blocked(testX,testZ,1.05,0)||mob.crossingBlocked(testX,testZ,1.05,t);
+      });
       if(bump)speed=0;else{p.set(x,0,z);car.position.copy(p);car.rotation.y=a}return}
     yaw+=turn*dt*1.65;
     const pace=(keys.has('ShiftLeft')||keys.has('ShiftRight')?9:keys.has('ControlLeft')?2:4.8)*dt/Math.max(1,Math.hypot(f,s));
@@ -101,5 +104,5 @@ export function createGame(host,settings,onHud){
       onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?(ride.elapsed<ride.callTime?'LIFT APPROACHING':'LIFT IN TRANSIT'):'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
   }
   renderer.setAnimationLoop(frame);
-  return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state()}}}
+  return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),crosswalks:mob.crosswalkState()}}}
 }

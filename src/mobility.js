@@ -1,4 +1,6 @@
 // Ground routes follow lane centres; each turn uses a quadratic curve contained within its junction.
+import {blockSpan,createCrosswalks,crossingAtCorner,junctionKey,placeOnCrosswalk,sidewalkPose,vehicleHold} from './crosswalks.js';
+
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
 const LANE = 3.65;
@@ -312,6 +314,7 @@ export function makeMobility(scene,T) {
     const a=aircraftKit(kit,i);return {body:makeBatch(a.body,24),engine:makeBatch(a.engine,24)};
   });
   const traffic=[],crowd=[],air=[],locks=new Map();
+  const crosswalks=createCrosswalks(),walkRandom=generator(214017);
   const carLimits=[48,86,132,192],pedLimits=[56,112,182,264],airLimits=[14,23,36,50];
   let activeCars=0,activePeds=0;
   function placeCar(i,x,z,initial=false) {
@@ -332,19 +335,24 @@ export function makeMobility(scene,T) {
     }
     traffic[i]=a;
   }
-  function placePed(i,x,z,initial=false) {
+  function placePed(i,x,z,time,initial=false) {
+    cancelCrossing(crowd[i],time);
     const range=initial&&i<32?1:i<130?2:3;
-    const span=()=>Math.floor(random()*(range*2+1))-range;
+    const span=()=>Math.floor(walkRandom()*(range*2+1))-range;
     const gx=clamp(Math.floor(x/100)+span(),-LIMIT,LIMIT-1);
     const gz=clamp(Math.floor(z/100)+span(),-LIMIT,LIMIT-1);
-    const inset=9.4+random()*2.7;
-    const a={gx,gz,s:random()*4*(100-2*inset),inset,speed:.92+random()*.74,sign:random()<.5?1:-1,
-      id:i,variant:i%people.length,wait:0,nextPause:8+random()*26,walk:random()*8,x:0,z:0,yaw:0};
-    if(initial&&i>=2&&i<14){
+    const inset=9.65+walkRandom()*1.95;
+    const a={gx,gz,s:walkRandom()*4*blockSpan(inset),inset,speed:.98+walkRandom()*.72,sign:walkRandom()<.5?1:-1,
+      id:i,variant:i%people.length,wait:0,nextPause:10+walkRandom()*26,walk:walkRandom()*8,x:0,z:0,yaw:0};
+    if(initial&&i>=2&&i<14&&Math.hypot(x,z)<140){
       // Commuters around the subway approach and food stalls.
       a.gx=i%2?-1:0;a.gz=i%3?-1:0;a.s=i%2?65+i:3+i*1.3;
+      if(i===2){
+        a.gx=-1;a.gz=0;a.sign=1;a.s=blockSpan(inset)-.48;a.firstCrossing=true;
+      }
     }
     if(i<2){a.visit=i;a.t=i===0?.05:.72;}
+    else sidewalkPose(a);
     crowd[i]=a;
   }
   function airRoute(i,x,z) {
@@ -364,15 +372,26 @@ export function makeMobility(scene,T) {
   const signalGlow=[0xff385a,0xffba43,0x6dffb5].map((color,i)=>{
     const b=kit.make();b.part(kit.drum,color,0,4.25-i*.38,.2,.27,.055,.27,Math.PI/2,0,0,true);return makeBatch(b.finish(),484);
   });
+  const walkGlyph=kit.make();
+  walkGlyph.rect(0x131b26,0,2.53,.13,.52,.72,.27);
+  walkGlyph.lamp(0x70f9bf,0,2.72,.278,.105,.105,.034);
+  walkGlyph.lamp(0x70f9bf,0,2.55,.279,.083,.187,.034);
+  for(const side of [-1,1]){
+    walkGlyph.lamp(0x70f9bf,side*.086,2.55,.28,.055,.12,.034,side*.55);
+    walkGlyph.lamp(0x70f9bf,side*.069,2.39,.28,.052,.138,.034,side*.55);
+  }
+  const walkSignal=makeBatch(walkGlyph.finish(),484);
   function drawSignals(x,z,time,q){
     const cx=Math.round(x/100),cz=Math.round(z/100),radius=q<2?1:q===2?2:3;
     for(let ix=Math.max(-LIMIT,cx-radius);ix<=Math.min(LIMIT,cx+radius);ix++)for(let iz=Math.max(-LIMIT,cz-radius);iz<=Math.min(LIMIT,cz+radius);iz++){
+      const phase=crosswalks.phase(junctionKey(ix,iz),time);
       for(let d=0;d<4;d++){
         if(!canLeave(ix,iz,(d+2)%4))continue;
         const [dx,dz]=DIR[d];
         const m=pose(ix*100+dz*9.2-dx*8.3,0,iz*100-dx*9.2-dz*8.3,angle(-dx,-dz));
         const t=(time+(d%2)*9)%18;
-        instance(signalBatch,m);instance(signalGlow[t<7?2:t<8.5?1:0],m);
+        instance(signalBatch,m);instance(signalGlow[phase!=='vehicles'?0:t<7?2:t<8.5?1:0],m);
+        if(phase==='walk')instance(walkSignal,m);
       }
     }
   }
@@ -389,6 +408,20 @@ export function makeMobility(scene,T) {
       if(!grid.has(key))grid.set(key,[]);grid.get(key).push(a);
     }
     activeCars=count;
+    const occupied=new Set(locks.keys());
+    for(let i=0;i<count;i++){
+      const {gx,gz,s,dir,turn}=traffic[i];
+      if(turn!==null)continue;
+      if(s>vehicleHold+.015)occupied.add(junctionKey(gx,gz));
+      if(s<19){const [dx,dz]=DIR[dir];occupied.add(junctionKey(gx-dx,gz-dz));}
+    }
+    function occupyPlayerJunction(x,z,y){
+      if(y< -1||y>3)return;
+      const gx=Math.round(x/100),gz=Math.round(z/100);
+      if(Math.abs(x-gx*100)<18&&Math.abs(z-gz*100)<18)occupied.add(junctionKey(gx,gz));
+    }
+    occupyPlayerJunction(car.position.x,car.position.z,car.position.y);
+    crosswalks.advance(time,occupied);
     function leadGap(a) {
       const dx=Math.sin(a.yaw),dz=Math.cos(a.yaw),cx=Math.floor(a.x/18),cz=Math.floor(a.z/18);
       let gap=Infinity;
@@ -413,15 +446,17 @@ export function makeMobility(scene,T) {
       const step=dist<105?0:dist<225?.095:.185;
       if(a.budget>=step){
         const elapsed=Math.min(.28,a.budget);a.budget=0;
-        const node=a.gx+32*a.gz,owner=locks.get(node),stopLine=100-STOP;
-        const permitted=green(a.dir,time)&&(owner===undefined||owner===i);
+        const node=junctionKey(a.gx,a.gz),owner=locks.get(node),stopLine=100-STOP;
+        const phase=crosswalks.phase(node,time);
+        const drivingPhase=phase==='vehicles'?green(a.dir,time):phase==='drain'&&a.s>vehicleHold+.015;
+        const permitted=drivingPhase&&(owner===undefined||owner===i);
         const gap=leadGap(a);
         let desired=Math.min(a.cruise,Math.sqrt(Math.max(0,2*4.7*(gap-1.12))));
-        if(a.turn===null&&!permitted)desired=Math.min(desired,Math.sqrt(9*Math.max(0,stopLine-a.s-.1)));
+        if(a.turn===null&&!permitted)desired=Math.min(desired,Math.sqrt(9*Math.max(0,vehicleHold-a.s-.1)));
         if(a.turn!==null) desired=Math.min(desired,8.3);
         a.speed+=clamp(desired-a.speed,-7*elapsed,2.7*elapsed);
         let distance=Math.min(Math.max(0,a.speed*elapsed),Math.max(0,gap-.83));
-        if(a.turn===null&&!permitted) distance=Math.min(distance,Math.max(0,stopLine-a.s-.09));
+        if(a.turn===null&&!permitted) distance=Math.min(distance,Math.max(0,vehicleHold-a.s-.09));
         a.s+=distance;a.roll+=distance/asset.r;
         if(a.turn===null&&a.s>=stopLine&&permitted) {
           a.turn=chooseExit(a.gx,a.gz,a.dir,random);a.arc=a.turn===a.dir?2*STOP:Math.PI*.5*(STOP+(a.turn===(a.dir+1)%4?-LANE:LANE));
@@ -457,14 +492,62 @@ export function makeMobility(scene,T) {
   const visitors=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   scene.userData.coronaeDoorVisitors=visitors;
   const visitorRoute=[[-7,-10.6],[0,-10.6],[0,-20.5],[0,-27],[0,-20.5],[0,-10.6],[-7,-10.6]];
+  function cancelCrossing(actor,time){
+    if(!actor?.cross)return;
+    crosswalks.finish(actor.cross.ticket,time);
+    actor.s=actor.cross.route.source;
+    actor.cross=null;
+    sidewalkPose(actor);
+  }
+  function tickFootRoute(actor,time,step){
+    const cross=actor.cross;
+    if(cross){
+      if(!cross.ticket.allowed)return false;
+      const length=2*actor.inset;
+      cross.distance=Math.min(length,cross.distance+step*Math.max(1.35,actor.speed));
+      placeOnCrosswalk(actor,cross.route,cross.distance);
+      if(cross.distance>=length){
+        crosswalks.finish(cross.ticket,time,true);
+        actor.gx=cross.route.gx;
+        actor.gz=cross.route.gz;
+        actor.s=cross.route.target;
+        actor.cross=null;
+      }
+      return true;
+    }
+    if(actor.wait>0){actor.wait=Math.max(0,actor.wait-step);return false;}
+    const span=blockSpan(actor.inset),perimeter=4*span;
+    const side=Math.floor(actor.s/span);
+    const next=(actor.s+step*actor.speed*actor.sign+perimeter)%perimeter;
+    const reachedCorner=side!==Math.floor(next/span);
+    if(reachedCorner&&(actor.firstCrossing||walkRandom()<.43)){
+      actor.firstCrossing=false;
+      const route=crossingAtCorner(actor,side,LIMIT);
+      if(route){
+        actor.s=route.source;
+        actor.cross={route,ticket:crosswalks.request(route.node,time),distance:0};
+        placeOnCrosswalk(actor,route,0);
+        return false;
+      }
+    }
+    actor.s=next;
+    actor.nextPause-=step;
+    if(reachedCorner||actor.nextPause<=0){
+      actor.wait=reachedCorner?.65+walkRandom()*2.6:1.4+walkRandom()*4;
+      actor.nextPause=12+walkRandom()*32;
+    }
+    sidewalkPose(actor);
+    return true;
+  }
   function tickCrowd(x,z,time,dt,q) {
     const count=pedLimits[q],drawRadius=[140,180,260,320][q];
+    for(let i=count;i<activePeds;i++)cancelCrossing(crowd[i],time);
     for(let i=0;i<count;i++){
       let a=crowd[i];
-      if(!a || (i>=2&&Math.max(Math.abs(a.x-x),Math.abs(a.z-z))>450)) {placePed(i,x,z,!a);a=crowd[i];}
-      const distance=Math.hypot(a.x-x,a.z-z),limbRadius=[35,52,75,105][q];
+      if(!a || (i>=2&&Math.max(Math.abs(a.x-x),Math.abs(a.z-z))>450)) {placePed(i,x,z,time,!a);a=crowd[i];}
+      const oldDistance=Math.hypot(a.x-x,a.z-z),limbRadius=[35,52,75,105][q];
       a.budget=(a.budget||0)+dt;
-      if(a.budget>=(distance<60?0:.125)){
+      if(a.budget>=(oldDistance<60?0:.125)){
         const step=Math.min(a.budget,.25);a.budget=0;
         let moving=false;
         if(i<2){
@@ -480,30 +563,12 @@ export function makeMobility(scene,T) {
             if(a.t>=6){a.t=0;a.wait=4;}
           }
           visitors[i].x=a.x;visitors[i].z=a.z;
-        } else {
-          const span=100-2*a.inset,perimeter=4*span;
-          if(a.wait>0)a.wait-=step;
-          else{
-            const before=Math.floor(a.s/span);
-            a.s=(a.s+step*a.sign*a.speed+perimeter)%perimeter;
-            a.nextPause-=step;moving=true;
-            if(before!==Math.floor(a.s/span)||a.nextPause<=0){
-              a.wait=before!==Math.floor(a.s/span)?1+random()*4:2+random()*7;
-              a.nextPause=12+random()*32;
-            }
-          }
-          const side=Math.floor(a.s/span),t=a.s%span;
-          const ox=a.gx*100+a.inset,oz=a.gz*100+a.inset;
-          if(side===0){a.x=ox+t;a.z=oz;a.yaw=Math.PI/2;}
-          if(side===1){a.x=ox+span;a.z=oz+t;a.yaw=0;}
-          if(side===2){a.x=ox+span-t;a.z=oz+span;a.yaw=-Math.PI/2;}
-          if(side===3){a.x=ox;a.z=oz+span-t;a.yaw=Math.PI;}
-          if(a.sign<0)a.yaw+=Math.PI;
-        }
+        }else moving=tickFootRoute(a,time,step);
         if(moving)a.walk+=step*a.speed*5.1;
       }
+      const distance=Math.hypot(a.x-x,a.z-z);
       if(distance>drawRadius)continue;
-      const profile=people[a.variant],stride=distance<limbRadius&&a.wait<=0?Math.sin(a.walk):0;
+      const profile=people[a.variant],stride=distance<limbRadius&&a.wait<=0&&(!a.cross||a.cross.ticket.allowed)?Math.sin(a.walk):0;
       const scale=profile.height,ground=i<2&&a.z< -15?.10:.20;
       const m=pose(a.x,ground+Math.abs(stride)*.032*scale,a.z,a.yaw,scale*profile.wide,scale,scale);
       if(distance>limbRadius){
@@ -568,6 +633,15 @@ export function makeMobility(scene,T) {
     }
     return false;
   }
+  function crossingBlocked(x,z,r,time){
+    const gx=Math.round(x/100),gz=Math.round(z/100);
+    return Math.abs(x-gx*100)<16+r&&Math.abs(z-gz*100)<16+r&&crosswalks.phase(junctionKey(gx,gz),time)==='walk';
+  }
+  function resetSurface(time){
+    for(let i=0;i<activePeds;i++)cancelCrossing(crowd[i],time);
+    crosswalks.clear();
+    activeCars=0;activePeds=0;locks.clear();
+  }
   function update(x,z,quality,time,dt,playerVehicle=false,y=0){
     const q=qualityIndex(quality),step=clamp(dt,0,.12);
     for(const b of batches)b.count=0;
@@ -575,9 +649,9 @@ export function makeMobility(scene,T) {
     if(above) {
       if(Math.hypot(x-car.position.x,z-car.position.z)<110)lightPool(pose(car.position.x,car.position.y,car.position.z,car.rotation.y),parked.halfWidth,parked.halfLength);
       if(y<165){tickTraffic(x,z,time,step,q,y,playerVehicle);tickCrowd(x,z,time,step,q);drawSignals(x,z,time,q);}
-      else {activeCars=0;activePeds=0;locks.clear();}
+      else if(activeCars||activePeds)resetSurface(time);
       tickAir(x,z,y,time,step,q);
-    } else {activeCars=0;activePeds=0;locks.clear();}
+    } else if(activeCars||activePeds)resetSurface(time);
     const dist=Math.hypot(car.position.x-prevX,car.position.z-prevZ);
     if(playerVehicle&&dist<25)playerRoll+=dist/parked.r;
     for(const w of playerWheels)w.rotation.x=playerRoll;
@@ -610,5 +684,5 @@ export function makeMobility(scene,T) {
       air:aircraft&&{x:aircraft.audioX,y:aircraft.audioY,z:aircraft.audioZ,speed:aircraft.speed*aircraft.throttle},
     };
   }
-  return {update,blocked,car,dispose,audibleVehicles};
+  return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,car,dispose,audibleVehicles};
 }
