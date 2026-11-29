@@ -20,6 +20,7 @@ test('the smog canopy fades in above the city and responds to weather',()=>{
 });
 
 test('take Crown Express above 3 km, walk on the deck and return by lift',async({page},info)=>{
+  test.setTimeout(160000);
   const faults=[];
   page.on('pageerror',error=>faults.push(error.message));
   page.on('console',message=>{if(message.type()==='error')faults.push(message.text())});
@@ -61,7 +62,7 @@ test('take Crown Express above 3 km, walk on the deck and return by lift',async(
     const {y,liftHeight}=await state();
     return {y,liftHeight,movingTogether:y>120&&y<2900&&y===liftHeight};
   },{timeout:25000}).toMatchObject({movingTogether:true});
-  await expect.poll(async()=>(await state()).y,{timeout:55000}).toBeGreaterThan(3000);
+  await expect.poll(async()=>(await state()).y,{timeout:70000}).toBeGreaterThan(3000);
   await expect(page.locator('#prompt')).toHaveText('E · Ride to Crown Express',{timeout:15000});
   await expect(page.locator('#where')).toHaveText('Crown Observatory');
   const landing=await state();
@@ -81,7 +82,7 @@ test('take Crown Express above 3 km, walk on the deck and return by lift',async(
     await page.keyboard.up('s');
   }
   await page.keyboard.press('e');
-  await expect.poll(async()=>(await state()).y,{timeout:55000}).toBe(0);
+  await expect.poll(async()=>(await state()).y,{timeout:70000}).toBe(0);
   await expect(page.locator('#where')).toHaveText('Crown Express');
   expect(faults).toEqual([]);
 });

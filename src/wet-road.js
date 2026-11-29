@@ -11,6 +11,10 @@ const captureWidths=[0,384,560,768];
 const captureIntervals=[Infinity,.072,.049,.030];
 const reflectionDistances=[0,430,555,720];
 
+export function reflectionCadence(quality,frameDuration){
+  return Math.max(captureIntervals[quality],frameDuration>.045?frameDuration*3.1:0);
+}
+
 function makeAsphaltGrain(){
   const size=128,data=new Uint8Array(size*size);
   let seed=214;
@@ -38,7 +42,8 @@ export function createWetRoad(ground){
     wetTexel:{value:new T.Vector2(1,1)},
     asphaltGrain:{value:makeAsphaltGrain()},
   };
-  const material=ground.material;
+  const basic=ground.material;
+  const material=basic.clone();
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,reflection);
     shader.vertexShader='varying vec3 wetWorld;\n'+shader.vertexShader;
@@ -102,8 +107,10 @@ export function createWetRoad(ground){
   const camera=new T.PerspectiveCamera(),inversePlane=new T.Matrix4();
   const capturePosition=new T.Vector3();
   let reflector,lastCapture=-Infinity,active=false,count=0;
-  function update(renderer,scene,viewer,{quality,weather,time,inside}){
+  function update(renderer,scene,viewer,{quality,weather,time,wallTime,frameDuration,inside}){
     const amount=roadWaterFilm(weather);
+    ground.material=quality===0?basic:material;
+    basic.roughness=T.MathUtils.lerp(.68,.32,amount);
     reflection.wetFilm.value=amount;
     reflection.wetClock.value=time;
     const supported=quality>0&&amount>0&&!inside&&viewer.position.y>.06&&viewer.position.y<9;
@@ -131,7 +138,9 @@ export function createWetRoad(ground){
       lastCapture=-Infinity;
     }
     reflection.wetTexel.value.set(1/width,1/height);
-    if(time-lastCapture<captureIntervals[quality]&&capturePosition.distanceToSquared(viewer.position)<9)return;
+    const shift=capturePosition.distanceToSquared(viewer.position);
+    const rapidMotion=frameDuration<=.045&&shift>=9;
+    if(wallTime-lastCapture<reflectionCadence(quality,frameDuration)&&!rapidMotion&&shift<4900)return;
     camera.copy(viewer,false);
     camera.far=reflectionDistances[quality];
     camera.updateProjectionMatrix();
@@ -147,7 +156,7 @@ export function createWetRoad(ground){
     reflection.wetMatrix.value.copy(reflector.material.uniforms.textureMatrix.value).multiply(inversePlane);
     reflection.wetCapture.value=1;
     capturePosition.copy(viewer.position);
-    lastCapture=time;
+    lastCapture=wallTime;
     active=true;
     count++;
   }

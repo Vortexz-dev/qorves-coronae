@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import * as T from 'three';
-import {roadWaterFilm} from '../src/wet-road.js';
+import {roadWaterFilm,reflectionCadence} from '../src/wet-road.js';
 import {createStreetLights} from '../src/street-lights.js';
 
 test('road water film responds to rain intensity',()=>{
@@ -8,6 +8,14 @@ test('road water film responds to rain intensity',()=>{
   expect(roadWaterFilm('smog')).toBe(0);
   expect(roadWaterFilm('light')).toBeGreaterThan(0);
   expect(roadWaterFilm('heavy')).toBeGreaterThan(roadWaterFilm('light'));
+});
+
+test('mirror capture backs off if rendering slows down',()=>{
+  const normal=reflectionCadence(1,.016);
+  expect(normal).toBeLessThan(.1);
+  expect(reflectionCadence(3,.016)).toBeLessThan(normal);
+  expect(reflectionCadence(1,.4)).toBeGreaterThan(1.2);
+  expect(reflectionCadence(0,.016)).toBe(Infinity);
 });
 
 test('local lights keep their fixture positions as the player moves',()=>{

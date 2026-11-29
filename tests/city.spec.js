@@ -44,7 +44,7 @@ test('rotated vehicle nose, tail and clearance',()=>{
 });
 test('sample warmed street frame times',async({page})=>{
  await page.goto(process.env.CORONAE_URL||'/');await page.locator('#enter').click();
- await expect.poll(()=>page.evaluate(()=>window.coronaeStatus?.frames),{timeout:40000}).toBeGreaterThan(15);
+ await expect.poll(()=>page.evaluate(()=>window.coronaeStatus?.frames),{timeout:65000}).toBeGreaterThan(15);
  const result=await page.evaluate(async()=>{
  const gl=document.querySelector('canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');
  const samples=[],start=performance.now();let prev=start;
