@@ -58,7 +58,7 @@ export function stepResident(person,dt){
   person.moving=false;
   if(person.dwell>0){
     person.dwell=Math.max(0,person.dwell-dt);
-    return;
+    return 0;
   }
   const index=(person.segment+1)%person.points.length;
   const [x,z,wait]=person.points[index];
@@ -68,10 +68,10 @@ export function stepResident(person,dt){
     person.yaw=Math.atan2(dx,dz);
     person.x+=dx*step/distance;
     person.z+=dz*step/distance;
-    person.walk+=step*5.7;
     person.moving=step>0;
   }
   if(step>=distance){
     person.x=x;person.z=z;person.segment=index;person.dwell=wait;
   }
+  return step;
 }

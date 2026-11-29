@@ -1,6 +1,8 @@
 // Ground routes follow lane centres; each turn uses a quadratic curve contained within its junction.
 import {blockSpan,createCrosswalks,crossingAtCorner,junctionKey,placeOnCrosswalk,sidewalkPose,vehicleHold} from './crosswalks.js';
 import {createDeepResidents,stepResident} from './deep-residents.js';
+import {createPedestrianModels} from './pedestrian-models.js';
+import {advanceGait,pedestrianBob,sampleGait} from './pedestrian-motion.js';
 
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
@@ -173,38 +175,6 @@ function vehicleKit(k,kind,paint) {
   for(const zOff of [-axle,axle]) for(const side of kind===6?[0]:[-1,1]) positions.push([side*w*.91,r,zOff]);
   return {body:b.finish(),wheel:wheel.finish(),positions,r,halfLength:z,halfWidth:w};
 }
-function pedestrianKit(k,i) {
-  const b=k.make(), leg=k.make(), arm=k.make();
-  const rare=i===11?'goblin':i===18?'dwarf':i===23?'tabaxi':'human';
-  const coats=[0x393e58,0x8f684b,0x806a85,0x27656a,0x4c5162,0x9e594d,0x44465a,0x719097];
-  const skins=[0xb37b5d,0xe4ae85,0x795341,0xc69272];
-  const skin=rare==='goblin'?0x77916a:rare==='tabaxi'?0xaa825f:skins[i%4];
-  const coat=coats[i%8], jacket=i%3===0, scalp=i%2?0x231c21:0x513d39;
-  b.part(k.loft([[-.155,.20,.88,1.42],[-.09,.245,.83,1.48],[.1,.239,.85,1.46],[.174,.196,.92,1.39]]),coat);
-  if(jacket) b.part(k.loft([[-.2,.23,.6,1.02],[.1,.255,.62,1.02],[.16,.2,.65,.99]]),coat);
-  b.part(k.drum,skin,0,1.49,0,.137,.16,.15);
-  b.part(k.head,skin,0,1.66,.012,.278,.35,.277);
-  b.part(k.head,scalp,0,1.77,-.019,.287,.19,.279);
-  b.rect(0x293342,0,1.42,-.02,.4,.088,.32);
-  b.rect(0x333940,0,.92,.02,.414,.067,.305);
-  b.rect(0xa8a593,.04,.922,.177,.096,.046,.025);
-  if(i%3===0) b.lamp(i%2?0x72ffe0:0xf3aa60,.065,1.677,.14,.052,.027,.02);
-  if(i%4===1) b.rect(0x423847,-.075,1.23,-.22,.27,.39,.15,-.08);
-  if(i%4===2) b.lamp(0x71dae7,.146,1.34,.172,.046,.063,.015);
-  if(rare==='goblin'||rare==='tabaxi'){
-    for(const side of [-1,1]) b.part(k.head,skin,side*.143,rare==='tabaxi'?1.824:1.687,0,.092,.18,.11,0,0,side*-.68);
-  }
-  if(rare==='dwarf') b.part(k.head,scalp,0,1.56,.12,.239,.239,.1);
-  if(rare==='tabaxi') b.part(k.head,skin,0,.65,-.27,.09,.57,.1,-.55);
-  leg.part(k.drum,0x2d3442,0,-.30,0,.172,.59,.175);
-  leg.part(k.drum,0x222a33,0,-.685,0,.14,.26,.148);
-  leg.rect(0x1b232a,0,-.808,.047,.174,.13,.281);
-  arm.part(k.drum,coat,0,-.155,0,.16,.314,.158);
-  arm.part(k.drum,i%6===0?0x687e89:coat,0,-.43,.022,.114,.26,.117,-.12);
-  arm.part(k.head,skin,0,-.584,.045,.11,.146,.102);
-  const height=rare==='goblin'?.74:rare==='dwarf'?.81:.92+(i%7)*.025;
-  return {body:b.finish(),leg:leg.finish(),arm:arm.finish(),height,wide:rare==='dwarf'?1.26:1};
-}
 function aircraftKit(k,i){
   const b=k.make(), engine=k.make(), metal=[0x666780,0x4b7181,0x525861,0x82766c,0x373d53][i];
   const w=i===2?2.1:1.35, l=i===2?5.5:i===1?3.2:4.1;
@@ -249,8 +219,8 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     dummy.position.set(x,y,z);dummy.rotation.set(0,yaw,0);dummy.scale.set(sx,sy,sz);
     dummy.updateMatrix();return dummy.matrix;
   }
-  function joint(parent,x,y,z,rx=0,rz=0) {
-    local.position.set(x,y,z);local.rotation.set(rx,0,rz);local.scale.set(1,1,1);
+  function joint(parent,x,y,z,rx=0,rz=0,stretch=1) {
+    local.position.set(x,y,z);local.rotation.set(rx,0,rz);local.scale.set(1,stretch,1);
     local.updateMatrix();return transform.multiplyMatrices(parent,local.matrix);
   }
   function kitObject(pair) {
@@ -279,16 +249,17 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     const obj=kitObject(parked.wheel);obj.position.set(x,y,z);car.add(obj);return obj;
   });
   let prevX=car.position.x,prevZ=car.position.z,playerRoll=0;
-  const people=Array.from({length:24},(_,i)=>{
-    const a=pedestrianKit(kit,i);
-    return {...a,batch:makeBatch(a.body,30),legs:makeBatch(a.leg,60),arms:makeBatch(a.arm,60)};
-  });
-  const distantPeople=[0x4b5e6b,0x786b60,0x665071,0x497174].map(coat=>{
+  const designs=createPedestrianModels(T,kit);
+  const people=designs.people.map(profile=>({...profile,batch:makeBatch(profile.body,36)}));
+  const wardrobe=designs.limbs.map(parts=>Object.fromEntries(
+    Object.entries(parts).map(([name,geometry])=>[name,makeBatch(geometry,192)])));
+  const distantPeople=designs.limbs.map((_,id)=>{
     const kitLow=kit.make();
+    const {coat,trousers}=people.find(profile=>profile.id===id);
     kitLow.part(kit.loft([[-.12,.20,.79,1.42],[.13,.21,.8,1.41]]),coat);
     kitLow.part(kit.loft([[-.097,.12,1.47,1.74],[.11,.121,1.49,1.72]]),0xb39079);
     for(const side of [-1,1]){
-      kitLow.rect(0x283543,side*.11,.44,0,.165,.82,.17);
+      kitLow.rect(trousers,side*.11,.44,0,.165,.82,.17);
       kitLow.rect(coat,side*.24,1.19,0,.125,.47,.14);
     }
     return makeBatch(kitLow.finish(),128);
@@ -506,9 +477,10 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
   function tickFootRoute(actor,time,step){
     const cross=actor.cross;
     if(cross){
-      if(!cross.ticket.allowed)return false;
+      if(!cross.ticket.allowed)return 0;
       const length=2*actor.inset;
-      cross.distance=Math.min(length,cross.distance+step*Math.max(1.35,actor.speed));
+      const distance=Math.min(length-cross.distance,step*Math.max(1.35,actor.speed));
+      cross.distance+=distance;
       placeOnCrosswalk(actor,cross.route,cross.distance);
       if(cross.distance>=length){
         crosswalks.finish(cross.ticket,time,true);
@@ -517,9 +489,9 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
         actor.s=cross.route.target;
         actor.cross=null;
       }
-      return true;
+      return distance;
     }
-    if(actor.wait>0){actor.wait=Math.max(0,actor.wait-step);return false;}
+    if(actor.wait>0){actor.wait=Math.max(0,actor.wait-step);return 0;}
     const span=blockSpan(actor.inset),perimeter=4*span;
     const side=Math.floor(actor.s/span);
     const next=(actor.s+step*actor.speed*actor.sign+perimeter)%perimeter;
@@ -528,10 +500,11 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       actor.firstCrossing=false;
       const route=crossingAtCorner(actor,side,LIMIT);
       if(route){
+        const remaining=actor.sign>0?(side+1)*span-actor.s:actor.s-side*span;
         actor.s=route.source;
         actor.cross={route,ticket:crosswalks.request(route.node,time),distance:0};
         placeOnCrosswalk(actor,route,0);
-        return false;
+        return remaining;
       }
     }
     actor.s=next;
@@ -541,7 +514,7 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       actor.nextPause=12+walkRandom()*32;
     }
     sidewalkPose(actor);
-    return true;
+    return step*actor.speed;
   }
   function tickCrowd(x,z,time,dt,q) {
     const count=pedLimits[q],drawRadius=[140,180,260,320][q];
@@ -553,7 +526,7 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       a.budget=(a.budget||0)+dt;
       if(a.budget>=(oldDistance<60?0:.125)){
         const step=Math.min(a.budget,.25);a.budget=0;
-        let moving=false;
+        let travelled=0;
         if(i<2){
           const base=i===0?-35:34;
           const segment=Math.min(5,Math.floor(a.t)),frac=a.t-segment;
@@ -561,41 +534,61 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
           a.x=base+sx+(ex-sx)*frac;a.z=sz+(ez-sz)*frac;a.yaw=angle(ex-sx,ez-sz);
           if(a.wait>0) a.wait-=step;
           else{
-            const next=a.t+step*a.speed/Math.max(1,Math.hypot(ex-sx,ez-sz));
-            a.t=next>=segment+1?segment+1:next;moving=true;
+            const length=Math.hypot(ex-sx,ez-sz);
+            const remaining=(1-frac)*length;
+            travelled=Math.min(step*a.speed,remaining);
+            a.t=travelled===remaining?segment+1:a.t+travelled/length;
             if(a.t===3)a.wait=6+i*2;
             if(a.t>=6){a.t=0;a.wait=4;}
           }
           visitors[i].x=a.x;visitors[i].z=a.z;
-        }else moving=tickFootRoute(a,time,step);
-        if(moving)a.walk+=step*a.speed*5.1;
+        }else travelled=tickFootRoute(a,time,step);
+        a.walk=advanceGait(a.walk,travelled,people[a.variant].height);
       }
       const distance=Math.hypot(a.x-x,a.z-z);
       if(distance>drawRadius)continue;
-      renderPerson(a,i,a.variant,i<2&&a.z< -15?.10:.20,distance,q,a.wait<=0&&(!a.cross||a.cross.ticket.allowed));
+      renderPerson(a,a.variant,i<2&&a.z< -15?.074:.011,distance,q,a.wait<=0&&(!a.cross||a.cross.ticket.allowed),time,dt);
     }
     activePeds=count;
   }
-  function renderPerson(actor,index,variant,ground,distance,q,moving){
+  function renderPerson(actor,variant,ground,distance,q,moving,time,dt){
     const limbRadius=[35,52,75,105][q];
-    const profile=people[variant],stride=distance<limbRadius&&moving?Math.sin(actor.walk):0;
+    const jointRadius=[13,20,27,35][q];
+    const profile=people[variant],parts=wardrobe[profile.id];
     const scale=profile.height;
-    const matrix=pose(actor.x,ground+Math.abs(stride)*.032*scale,actor.z,actor.yaw,scale*profile.wide,scale,scale);
-    if(distance>limbRadius){instance(distantPeople[index%4],matrix);return;}
-    instance(profile.batch,matrix);
+    const matrix=pose(actor.x,ground,actor.z,actor.yaw,scale*profile.wide,scale,scale);
+    if(distance>limbRadius){instance(distantPeople[profile.id],matrix);return;}
+    const weight=T.MathUtils.damp(actor.gaitWeight??0,Number(moving),12,dt);
+    actor.gaitWeight=weight;
+    const bob=pedestrianBob(actor.walk,time+variant*.51,weight);
+    instance(profile.batch,joint(matrix,0,bob,0));
     for(const side of [-1,1]){
-      instance(profile.legs,joint(matrix,side*.119,.866,0,side*stride*.42));
-      instance(profile.arms,joint(matrix,side*.259,1.426,0,-side*stride*.44-.08,side*.06));
+      const hipX=side*.093,hipY=.869+bob,shoulderX=side*.225,shoulderY=1.409+bob;
+      const gait=sampleGait(actor.walk,side,hipY,weight);
+      if(distance>jointRadius){
+        const down=hipY-gait.ankleY;
+        const lean=Math.atan2(-gait.ankleZ,down);
+        instance(parts.leg,joint(matrix,hipX,hipY,0,lean,0,Math.hypot(down,gait.ankleZ)/.779));
+        instance(parts.arm,joint(matrix,shoulderX,shoulderY,0,gait.shoulderPitch+gait.elbowPitch*.35,side*.06));
+        continue;
+      }
+      instance(parts.upper,joint(matrix,hipX,hipY,0,gait.hipPitch));
+      instance(parts.lower,joint(matrix,hipX,gait.kneeY,gait.kneeZ,gait.shinPitch));
+      instance(parts.boot,joint(matrix,hipX,gait.ankleY,gait.ankleZ));
+      instance(parts.sleeve,joint(matrix,shoulderX,shoulderY,0,gait.shoulderPitch));
+      const elbowY=shoulderY-.30*Math.cos(gait.shoulderPitch),elbowZ=-.30*Math.sin(gait.shoulderPitch);
+      instance(parts.forearm,joint(matrix,shoulderX,elbowY,elbowZ,gait.shoulderPitch+gait.elbowPitch));
     }
   }
-  function tickDeepResidents(x,z,dt,q){
+  function tickDeepResidents(x,z,time,dt,q){
     const floor=undergroundVenues[0]?.y??-24;
     const count=Math.min(residents.length,residentBudgets[q]);
     residentCount=residentIndoors=0;
     residentPatrons.length=0;
     for(let i=0;i<count;i++){
       const person=residents[i],room=person.room;
-      stepResident(person,dt);
+      const variant=(i*9+5)%people.length;
+      person.walk=advanceGait(person.walk,stepResident(person,dt),people[variant].height);
       if(room){
         person.y=floor;
         residentPatrons.push(person);
@@ -603,7 +596,7 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       }
       const distance=Math.hypot(person.x-x,person.z-z);
       if(distance>119)continue;
-      renderPerson(person,i,(i*7+5)%people.length,floor+.09,distance,q,person.moving);
+      renderPerson(person,variant,floor+.015,distance,q,person.moving,time,dt);
       residentCount++;
     }
     scene.userData.coronaeDoorVisitors=residentPatrons;
@@ -680,7 +673,7 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       tickAir(x,z,y,time,step,q);
     }else{
       if(activeCars||activePeds)resetSurface(time);
-      if(y< -12)tickDeepResidents(x,z,step,q);
+      if(y< -12)tickDeepResidents(x,z,time,step,q);
       else residentPatrons.length=0;
     }
     const dist=Math.hypot(car.position.x-prevX,car.position.z-prevZ);
