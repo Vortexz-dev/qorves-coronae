@@ -1,0 +1,9 @@
+# Qorves — Coronae
+
+Explore a 2.2 × 2.2 km interpretation of Astarion’s capital in SS 214. Enter City starts a WebGL 2 session beside a driveable car. Use WASD and mouse, Shift to sprint, Space to jump or brake, E to drive, open doors and use lifts, M for transit and P to pause. Arrow keys turn the walking camera without pointer lock.
+
+Run npm ci and npm run dev locally. npm run build produces dist with relative links. Install Chromium with npx playwright install chromium and run npm test for a browser traversal of the production build. Pushes to main publish through GitHub Pages.
+
+The city uses original procedural architecture, character kits, vehicles, synth audio and signs. The terminal illustration was created for this project using ImageGen. Barlow Condensed and Space Mono are distributed under the SIL Open Font License in their Fontsource packages. Three.js uses the MIT license. District footprints, shops and transit routes are game-specific interpretations of the supplied Qorves lore.
+
+Desktop keyboard and mouse are required. Visual assets are stylized and modular. The flight and traffic simulations use distance budgets. The current browser test covers sampled routes and does not establish sustained 60 FPS, exhaustive collision coverage or AAA visual fidelity.

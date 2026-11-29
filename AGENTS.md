@@ -1,0 +1,3 @@
+# Mandatory quality gate
+
+Before completing any task, submit the full task scope, completed changes and test evidence to the read-only critic subagent. Include untracked changes. Use core project files when the tree is clean. A score below 9/10 or a REJECT means the task remains incomplete. Correct every mandatory finding, rerun relevant tests, and resubmit the complete result. Require both a score of at least 9/10 and VERDICT: PASS. Stop after five reviews if rejected and report outstanding blockers. Never self-grade or bypass an unavailable reviewer. Include the final critic score, verdict and review summary in the final response.
