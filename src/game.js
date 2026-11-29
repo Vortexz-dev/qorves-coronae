@@ -10,29 +10,42 @@ import {makeMobility} from './mobility.js';
 import {makeStreets} from './streets.js';
 import {environment,ambience} from './environment.js';
 
+const easeLift=u=>u*u*(3-2*u);
+
 export function createGame(host,settings,onHud){
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   host.replaceChildren(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(74,1,.12,12000);
   camera.rotation.order='YXZ';
-  const env=environment(scene,renderer),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T),mob=makeMobility(scene,T);
+  const env=environment(scene,renderer),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower),mob=makeMobility(scene,T);
   const composer=new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new T.Vector2(1,1),.19,.32,1.12));composer.addPass(new OutputPass());
   const sound=ambience(),keys=new Set(),p=new T.Vector3(),end=new T.Vector3(),start=new T.Vector3();
   let yaw=-2.34,pitch=.15,vy=0,speed=0,driving=false,ride=null,active=false,t=0,last=0,dtAvg=.017,hudClock=0,quality=-1,scale=1,resizeDue=true,frames=0,interior='',grounded=true;
   const qualities=['low','medium','high','ultra'];
-  function travel(stop){p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-(stop.lookX??50),stop.z-(stop.lookZ??50));pitch=stop.y<0?0:.13;grounded=true}
+  function travel(stop){if(ride)ride.moveCabin(end.y);p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-(stop.lookX??50),stop.z-(stop.lookZ??50));pitch=stop.y<0?0:.13;grounded=true}
   travel({...streets.spawn,x:9.7,z:24});pitch=.38;
   function resize(){const q=settings.quality;scale=Math.min(devicePixelRatio,[.8,1,1.25,1.5][q]);renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false);composer.setPixelRatio(scale);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();quality=q;resizeDue=false}
   addEventListener('resize',()=>resizeDue=true);
-  function blocked(x,z,r,y){return streets.blocked(x,z,r,y)||(y>=0&&arch.blocked(x,z,r))||mob.blocked(x,z,r,y)}
+  function blocked(x,z,r,y){return streets.blocked(x,z,r,y)||(y>=0&&arch.blocked(x,z,r,y))||mob.blocked(x,z,r,y)}
   function carNear(){return p.y<2&&p.y>=-.2&&p.distanceTo(mob.car.position)<4.8}
   function interact(){
     if(ride)return;
     if(driving){for(const off of [Math.PI/2,-Math.PI/2,Math.PI]){const a=mob.car.rotation.y+off,x=p.x+3.3*Math.sin(a),z=p.z+3.3*Math.cos(a);if(!blocked(x,z,.38,0)){p.set(x,0,z);driving=false;speed=0;pitch=0;yaw=mob.car.rotation.y+Math.PI;break}}return}
     const hint=streets.prompt(p.x,p.z,p.y);
-    if(hint){const dest=streets.interact(p.x,p.z,p.y);if(dest){start.copy(p);end.set(dest.x,dest.y,dest.z);ride={elapsed:0,duration:Math.max(1.3,Math.abs(end.y-start.y)/9)}}}
+    if(hint){
+      const dest=streets.interact(p.x,p.z,p.y);
+      if(dest){
+        start.set(p.x,dest.from,p.z);end.set(dest.x,dest.y,dest.z);p.y=dest.from;
+        const callDistance=Math.abs(dest.cabinY-dest.from);
+        ride={elapsed:0,duration:Math.max(1.3,Math.abs(end.y-start.y)/dest.speed),
+          callTime:callDistance?Math.max(1.3,callDistance/dest.speed):0,
+          cabinY:dest.cabinY,moveCabin:dest.moveCabin};
+        vy=0;
+        if(dest.express){yaw=Math.PI;pitch=-.14}
+      }
+    }
     else if(carNear()){driving=true;speed=0;p.copy(mob.car.position);pitch=0}
   }
   function key(code,down){if(!down){keys.delete(code);return}if(!active||keys.has(code))return;keys.add(code);if(code==='KeyE')interact();if(code==='Space'&&grounded&&!ride&&!driving){vy=6.1;grounded=false}}
@@ -40,7 +53,19 @@ export function createGame(host,settings,onHud){
     const f=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
     const s=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
     const turn=Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight'));
-    if(ride){ride.elapsed+=dt;let u=Math.min(1,ride.elapsed/ride.duration);p.lerpVectors(start,end,u*u*(3-2*u));if(u===1)ride=null;return}
+    if(ride){
+      ride.elapsed+=dt;
+      if(ride.elapsed<ride.callTime){
+        const u=easeLift(ride.elapsed/ride.callTime);
+        ride.moveCabin(T.MathUtils.lerp(ride.cabinY,start.y,u));
+      }else{
+        const u=Math.min(1,(ride.elapsed-ride.callTime)/ride.duration);
+        p.lerpVectors(start,end,easeLift(u));
+        ride.moveCabin(p.y);
+        if(u===1)ride=null;
+      }
+      return;
+    }
     if(driving){const car=mob.car;speed=T.MathUtils.damp(speed,keys.has('Space')?0:f>0?38:f<0?-11:0,keys.has('Space')?5:f?.72:1.1,dt);
       const a=car.rotation.y+(s-turn)*Math.sign(speed)*Math.min(1,Math.abs(speed)/3)*-dt*1.4;
       const x=p.x+Math.sin(a)*speed*dt,z=p.z+Math.cos(a)*speed*dt;
@@ -57,7 +82,7 @@ export function createGame(host,settings,onHud){
     if(driving){const a=mob.car.rotation.y;camera.position.set(p.x-Math.sin(a)*6,p.y+3.1,p.z-Math.cos(a)*6);camera.lookAt(p.x+Math.sin(a)*6,p.y+1.0,p.z+Math.cos(a)*6)}
     else{camera.position.copy(p);camera.position.y+=(keys.has('ControlLeft')?1.04:1.71)+(grounded&&(keys.has('KeyW')||keys.has('KeyS'))?.035*Math.sin(t*10):0);camera.rotation.set(pitch,yaw,0,'YXZ')}
   }
-  function district(){if(p.y< -5)return 'Deepcities';if(p.y>=46)return 'Crown District';if(p.y>=13)return 'Middle Levels';
+  function district(){if(p.y< -5)return 'Deepcities';if(p.y>=arch.crownTower.h+2)return 'Crown Observatory';if(p.y>=46)return 'Crown District';if(p.y>=13)return 'Middle Levels';
     let nearest=streets.stops.filter(s=>Math.abs(s.y-p.y)<6).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0];
     return nearest?.name||'Mercek Mahallesi'}
   function frame(now){
@@ -66,13 +91,13 @@ export function createGame(host,settings,onHud){
     if(resizeDue||settings.quality!==quality)resize();dtAvg=dtAvg*.95+elapsed*.05;t+=real;frames++;
     const q=qualities[quality];arch.update(p.x,p.z,q,t);streets.update(p.x,p.z,q,t,p.y,settings.weather);
     mob.update(p.x,p.z,q,t,real,driving,p.y);
-    const steps=Math.max(1,Math.ceil(real/.018));for(let i=0;i<steps;i++)input(real/steps);aim();
+    const steps=Math.ceil(real/.018);for(let i=0;i<steps;i++)input(real/steps);aim();
     interior=streets.inside?.(p.x,p.z,p.y)||'';
     streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior,camera.rotation.y,settings.volume>0&&!interior?mob.audibleVehicles(p,q):null);
     if(quality>=2)composer.render();else renderer.render(scene,camera);
     if(now>hudClock){hudClock=now+150;
-      onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?'LIFT IN TRANSIT':'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
+      onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?(ride.elapsed<ride.callTime?'LIFT APPROACHING':'LIFT IN TRANSIT'):'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
   }
   renderer.setAnimationLoop(frame);
-  return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg)}}}
+  return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),liftHeight:streets.liftHeight(p.x,p.z)}}}
 }

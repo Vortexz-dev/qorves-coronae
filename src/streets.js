@@ -1,7 +1,7 @@
 import {createRailService} from './rail.js';
 import {beyondEastQuay,cargoCranes,makeHarbour,pier,shoreX} from './harbour.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
-const stops = [
+const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
   {name:'Crown District', x:-17, y:48, z:-19},
   {name:'Corporate District', x:309, y:0, z:105},
@@ -56,7 +56,7 @@ function roadTexture(T) {
   return tex;
 }
 
-function quayPaving(T){
+function servicePaving(T){
   const cv=document.createElement('canvas');cv.width=cv.height=256;
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#323d44';ctx.fillRect(0,0,256,256);
@@ -79,8 +79,9 @@ function quayPaving(T){
   return map;
 }
 
-export function makeStreets(scene,T) {
+export function makeStreets(scene,T,crownTower) {
   const group=new T.Group(); group.name='Coronae civic infrastructure'; scene.add(group);
+  const stops=[...baseStops];
   const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[];
   const cube=new T.BoxGeometry(1,1,1), drum=new T.CylinderGeometry(.5,.5,1,16);
   const dummy=new T.Object3D(), packets=new Map(), regions=new Map();
@@ -281,7 +282,7 @@ export function makeStreets(scene,T) {
   const pierWidth=pier.south-pier.north,pierMidZ=(pier.north+pier.south)/2;
   box(pierMidX,-.55,pierMidZ,pierLength,1.1,pierWidth,'concrete');
   box(pierMidX,-1.53,pierMidZ,pierLength-.6,.8,pierWidth-.8,'steel');
-  const quayDecks=new T.Group(),pavingMap=quayPaving(T),quayMaterials=[];
+  const quayDecks=new T.Group(),pavingMap=servicePaving(T),quayMaterials=[];
   group.add(quayDecks);
   function quayDeck(x,z,width,depth,y){
     const map=pavingMap.clone();
@@ -549,7 +550,7 @@ export function makeStreets(scene,T) {
     }fans.push(hub);
   }
 
-  function lift(x,z,levels,names,theme){
+  function lift(x,z,levels,names,theme,{speed=9,express=false}={}){
     const car=new T.Group();car.position.set(x,levels[0],z);group.add(car);
     const frame=(dx,h,dz,w,hh,d,m)=>{
       const piece=new T.Mesh(cube,mat(m));piece.position.set(dx,h,dz);piece.scale.set(w,hh,d);car.add(piece);
@@ -560,7 +561,7 @@ export function makeStreets(scene,T) {
       frame(side*1.86,1.04,-1.79,.09,2.08,.09,theme);
     }
     frame(0,1.02,-1.83,3.8,.09,.09,'brass');
-    lifts.push({x,z,levels,names,car});
+    lifts.push({x,z,levels,names,car,speed,express});
     for(let i=0;i<levels.length;i++) {
       const h=levels[i];
       deck(x,h,z,4.4,4.4,'dark');
@@ -570,7 +571,7 @@ export function makeStreets(scene,T) {
       }
       box(x,h+1.4,z-2.1,4.35,2.8,.2,'panel',true);
       box(x,h+3.18,z+2.05,4.46,.25,.36,'steel');
-      panel(x,h+3.24,z+2.26,4.24,1.03,'LIFT',names[(i+1)%levels.length],theme);
+      panel(x,h+3.24,z+2.26,4.24,1.03,express?'CROWN EXPRESS':'LIFT',names[(i+1)%levels.length],theme);
       box(x+1.54,h+1.13,z+2.18,.45,.94,.17,'dark');
       box(x+1.54,h+1.28,z+2.3,.26,.29,.045,theme);
     }
@@ -579,6 +580,74 @@ export function makeStreets(scene,T) {
   }
   lift(-16,-19,[0,18,48],['Mercek Mahallesi','Middle Levels','Crown District'],'cyan');
   lift(17,-19,[-24,0],['Deepcities','Mercek Mahallesi'],'amber');
+
+  if(crownTower){
+    const {x,z,h,d}=crownTower;
+    const roof=Math.ceil(h)+4;
+    const liftZ=z+d*.5+5.5;
+    const rear=z-18, front=liftZ+12, deckCentre=(rear+front)*.5, depth=front-rear;
+    const width=45;
+    stops.push({name:'Crown Express',x,y:0,z:liftZ+1,lookX:x,lookZ:liftZ+15});
+    lift(x,liftZ,[0,roof],['Crown Express','Crown Observatory'],'amber',{speed:160,express:true});
+    box(x,roof-2.30,z,22,4.15,21,'steel');
+    box(x,roof-.83,deckCentre,width-.4,1.27,depth-.55,'panel');
+    deck(x,roof,deckCentre,width,depth,'steel');
+    const roofPaving=servicePaving(T);
+    roofPaving.repeat.set(width/7,depth/7);
+    const canopyFloor=new T.MeshStandardMaterial({map:roofPaving,bumpMap:roofPaving,
+      bumpScale:.028,roughness:.63,metalness:.22});
+    part(x,roof+.005,deckCentre,width-.4,depth-.4,1,canopyFloor,signPlane,-Math.PI/2);
+    const windscreen=new T.MeshPhysicalMaterial({color:0x7ea9ac,metalness:.23,roughness:.19,
+      transparent:true,opacity:.12,depthWrite:false});
+    for(const side of [-1,1]){
+      const sx=x+side*(width*.5-.28);
+      const sz=deckCentre+side*(depth*.5-.28);
+      part(sx,roof+1.20,deckCentre,.13,2.40,depth-.48,windscreen);
+      part(x,roof+1.20,sz,width-.48,2.40,.13,windscreen);
+      solids.push({x:sx,y:roof+1.20,z:deckCentre,w:.13,h:2.40,d:depth-.48});
+      solids.push({x,y:roof+1.20,z:sz,w:width-.48,h:2.40,d:.13});
+      box(sx,roof+2.42,deckCentre,.22,.10,depth-.35,'brass');
+      box(x,roof+2.42,sz,width-.35,.10,.22,'brass');
+      for(let at=rear+1;at<front-1;at+=4)box(sx,roof+1.20,at,.22,2.4,.17,'steel');
+      for(let at=x-width*.5+1;at<x+width*.5-1;at+=4)box(at,roof+1.20,sz,.17,2.4,.22,'steel');
+    }
+    premise({x:x-11.4,z:z+6,y:roof,w:15,d:11,title:'TAÇ GÖZLEMEVİ',
+      small:'CROWN DISTRICT   /   OBSERVATION LOUNGE',theme:'amber',kind:'lounge'});
+    const padX=x+11.5, padZ=z+8, padR=8.1;
+    cyl(padX,roof+.01,padZ,padR*2,.025,padR*2,'dark');
+    for(let i=0;i<16;i++){
+      const angle=i*Math.PI/8;
+      const px=padX+Math.cos(angle)*padR,pz=padZ+Math.sin(angle)*padR;
+      part(px,roof+.035,pz,1.6,.045,.12,mat(i%4===0?'white':'amber'),cube,0,Math.PI*.5-angle,0);
+    }
+    for(const side of [-1,1])box(padX+side*1.2,roof+.034,padZ,.35,.032,3.05,'white');
+    box(padX,roof+.034,padZ,2.4,.032,.35,'white');
+    const plaqueX=x-11,plaqueZ=front-1.45;
+    box(plaqueX,roof+2.71,plaqueZ,6.4,1.24,.20,'panel');
+    panel(plaqueX,roof+2.71,plaqueZ-.12,6.2,1.05,'TAÇ GÖZLEMEVİ','CROWN OBSERVATORY   /   '+roof+' M','amber',Math.PI);
+    for(const side of [-1,1]){
+      box(plaqueX+side*2.1,roof+1.1,plaqueZ,.16,2.2,.17,'brass',true);
+      box(x+side*2.25,roof+.02,front-4.15,.10,.025,7.1,'amber');
+    }
+    for(const side of [-1,1]){
+      for(let i=0;i<3;i++){
+        const px=x+side*(7+i*5);
+        box(px,roof+.35,front-3.1,2.65,.70,1.45,'panel',true);
+        box(px,roof+.64,front-3.1,2.45,.14,1.30,'sage');
+        for(const [dx,dz] of [[-.42,-.17],[.39,.11],[0,.31]])
+          cyl(px+dx,roof+1.05,front-3.1+dz,.68,.77,.58,'leaf');
+      }
+      const px=x+side*17.8;
+      box(px,roof+.52,rear+6,3.6,1.04,1.05,'dark',true);
+      box(px,roof+1.13,rear+6,3.45,.17,.92,'brass');
+      box(px,roof+1.23,rear+6.37,3.08,.10,.11,'amber');
+    }
+    for(let start=3;start<roof;start+=160){
+      const length=Math.min(160,roof-start), y=start+length*.5;
+      for(const side of [-1,1])
+        box(x+side*2.23,y,liftZ-1.98,.045,length,.09,'amber');
+    }
+  }
 
   for(const {geo,m,region,matrices} of packets.values()){
     const mesh=new T.InstancedMesh(geo,m,matrices.length);
@@ -646,7 +715,13 @@ export function makeStreets(scene,T) {
   }
   function interact(x,z,y=0) {
     const a=target(x,z,y);
-    if(a?.lift)return {x:a.lift.x,z:a.lift.z+1,y:a.lift.levels[a.next],ride:true};
+    if(a?.lift){
+      const {lift,next}=a, from=lift.levels[(next+lift.levels.length-1)%lift.levels.length];
+      return {
+        x:lift.x,z:lift.z+1,y:lift.levels[next],from,speed:lift.speed,express:lift.express,
+        cabinY:lift.car.position.y,moveCabin:elevation=>{lift.car.position.y=elevation;},
+      };
+    }
     if(a?.door)a.door.open=!a.door.open;
     return null;
   }
@@ -670,12 +745,11 @@ export function makeStreets(scene,T) {
     }
     for(const lift of lifts){
       lift.car.visible=Math.hypot(x-lift.x,z-lift.z)<110;
-      if(Math.abs(x-lift.x)<2.5 && Math.abs(z-lift.z)<4.5)
-        lift.car.position.y=Math.max(lift.levels[0],Math.min(lift.levels.at(-1),y));
     }
     if(y<-3)fans.forEach((fan,i)=>fan.rotation.z=time*(.95+i*.12));
   }
   return {update,blocked,floor,interact,prompt,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+    liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
     wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;
       ground.material.roughness=roughness;for(const material of quayMaterials)material.roughness=roughness;}};

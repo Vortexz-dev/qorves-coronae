@@ -318,6 +318,7 @@ function describe(i,j) {
   const random=seedStream(blockSeed(i,j)), style=styleOf(i,j)
   const palace=i===1 && j===-1
   const crown=(i===-8 && j===-6)||(i===-6 && j===-9)
+  const observatory=i===-8&&j===-6
   const mainWidth=palace?44:30+random()*18, mainDepth=palace?44:29+random()*18
   const structures=[]
   const x=i*100+50+(random()-.5)*9, z=j*100+50+(random()-.5)*9
@@ -325,7 +326,7 @@ function describe(i,j) {
   if(crown)h=3020+random()*100
   if(palace)h=3350
   const type=palace?3:Math.floor(random()*6)
-  structures.push({x,z,w:mainWidth,d:mainDepth,h,type,style,cut:(type===2?0.30:0.07+random()*.12)*Math.min(mainWidth,mainDepth)})
+  structures.push({x,z,w:mainWidth,d:mainDepth,h,type,style,observatory,cut:(type===2?0.30:0.07+random()*.12)*Math.min(mainWidth,mainDepth)})
   const positions=[[23,23],[77,23],[23,77],[77,77]]
   for(let k=0;k<positions.length;k++){
     const [cx,cz]=positions[k], px=i*100+cx,pz=j*100+cz
@@ -393,8 +394,10 @@ function addMassing(b,batch,detail,neon,ads,random,main,lowDetail) {
       }
     }
     const spire=type===3?Math.min(93,h*.19):5+random()*9
-    detail.tower(x-1,z+1,.65,.65,h+1,spire,.12,[.56,.62,.64],.35)
-    neon.tower(x-1,z+1,.6,.6,h+spire,.66,.18,[1,.28,.16])
+    if(!b.observatory){
+      detail.tower(x-1,z+1,.65,.65,h+1,spire,.12,[.56,.62,.64],.35)
+      neon.tower(x-1,z+1,.6,.6,h+spire,.66,.18,[1,.28,.16])
+    }
     if(type===0 || type===4) {
       const yy=podium+shaft*.69
       detail.tower(x,z,w*.94,d*.94,yy-1.1,1.05,cut,[.29,.32,.37])
@@ -515,8 +518,8 @@ export function makeArchitecture(scene,T) {
       root.add(next.detail);next.base.visible=false;lastTime=time
     }
   }
-  function blocked(x,z,r=.42) {
-    if(Math.abs(x-50)<39+r&&Math.abs(z-50)<39+r){
+  function blocked(x,z,r=.42,y=0) {
+    if(y<121&&Math.abs(x-50)<39+r&&Math.abs(z-50)<39+r){
       const dx=(x-50)/landmarkScale,dz=(z-50)/landmarkScale
       const ux=dx*Math.cos(landmarkYaw)-dz*Math.sin(landmarkYaw)
       const uz=dx*Math.sin(landmarkYaw)+dz*Math.cos(landmarkYaw)
@@ -526,9 +529,9 @@ export function makeArchitecture(scene,T) {
     }
     const lot=cells.get(Math.floor(x/100)+','+Math.floor(z/100))
     if(!lot)return false
-    return lot.some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)
+    return lot.some(b=>y<b.h+3&&Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)
   }
-  return {update,blocked,count,dispose(){
+  return {update,blocked,count,crownTower:{...cells.get('-8,-6')[0]},dispose(){
     root.traverse(item=>item.geometry?.dispose())
     const owned=new Set()
     root.traverse(item=>{if(item.material)owned.add(item.material)})

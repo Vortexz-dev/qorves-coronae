@@ -10,3 +10,5 @@ Desktop keyboard and mouse are required. Visual assets are stylized and modular.
 The Mercek platform announcement uses an original transit message rendered locally with Windows speech synthesis. Its radio filter, volume attenuation and stereo positioning run in Web Audio.
 
 Eastern Quay is accessible through the transit map. Walk east from the stop to reach the loading pier. The cargo ships are moored scenery, and the public quay and pier use guardrails to mark the limits of the walkable waterfront.
+
+Select Crown Express on the transit map and press E inside the station to ride to the Crown Observatory, 3,028 metres above the city. Explore the lounge and landing deck, then take the same lift back down.

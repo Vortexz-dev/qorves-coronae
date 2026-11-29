@@ -1,11 +1,13 @@
 import {vehicleVoices} from './vehicle-audio.js';
 import {platformSpeaker} from './platform-speaker.js';
 import {createStreetVapour} from './vapour.js';
+import {createSmogCanopy} from './smog-canopy.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 export function environment(scene,renderer){
   const vapour=createStreetVapour(scene);
+  const smogCanopy=createSmogCanopy(scene);
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.05);
   scene.environment=env.texture;scene.environmentIntensity=.32;room.dispose();pmrem.dispose();
   const hemi=new T.HemisphereLight(0xbdcbf2,0x7a6256,1.6);
@@ -25,13 +27,17 @@ export function environment(scene,renderer){
   const fogColors={clear:0x4c626e,light:0x526574,heavy:0x3e5363,smog:0x716057};
   const underground=new T.Color(0x1a262b),target=new T.Color();
   return function update(p,weather,quality,dt,inside=false){const deep=p.y< -3;vapour(p,weather,quality,dt,renderer.domElement.height);
+    smogCanopy(p.y,weather,dt);
     target.setHex(fogColors[weather]??fogColors.light);if(deep)target.copy(underground);
-    scene.fog.color.copy(target);scene.fog.density=deep?.022:({clear:.00073,light:.00115,heavy:.0021,smog:.0041}[weather]);
+    const nearFog=({clear:.00073,light:.00115,heavy:.0021,smog:.0041}[weather])??.00115;
+    const aboveSmog=T.MathUtils.smoothstep(p.y,450,2900);
+    scene.fog.color.copy(target);
+    scene.fog.density=deep?.022:nearFog*T.MathUtils.lerp(1,.23,aboveSmog);
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
     moon.position.set(p.x-65,p.y+135,p.z-55);moon.target.position.copy(p);
     const qualityShadow=quality>=2;moon.castShadow=qualityShadow;renderer.shadowMap.enabled=qualityShadow;
     local.forEach((l,i)=>l.position.set(Math.round((p.x+i*9)/16)*16,p.y+3,Math.round((p.z-i*8)/16)*16));
-    rain.visible=!deep&&!inside&&(weather==='light'||weather==='heavy');
+    rain.visible=!deep&&p.y<900&&!inside&&(weather==='light'||weather==='heavy');
     if(rain.visible){const n=Math.floor((weather==='heavy'?600:140)*(1+quality*.65));g.setDrawRange(0,n*2);
       rain.position.set(p.x,p.y-2,p.z);for(let i=0;i<n*6;i+=6){coords[i+1]=(coords[i+1]-dt*19+34)%34;coords[i+4]=coords[i+1]+.7}g.attributes.position.needsUpdate=true}
   }
