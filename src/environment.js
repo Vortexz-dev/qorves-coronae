@@ -15,7 +15,6 @@ export function environment(scene,renderer){
   moon.position.set(-65,135,-55);moon.shadow.mapSize.set(1024,1024);
   Object.assign(moon.shadow.camera,{left:-55,right:55,top:55,bottom:-55,far:300});
   moon.shadow.normalBias=.18;scene.add(hemi,moon,moon.target);
-  const local=[0xff794c,0x26cde1].map(color=>{const l=new T.PointLight(color,58,24,1.45);scene.add(l);return l});
   const sky=new T.Mesh(new T.SphereGeometry(9000,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{haze:{value:new T.Color(0x526574)}},vertexShader:'varying vec3 p; void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;uniform vec3 haze;void main(){vec3 dir=normalize(p);float h=smoothstep(-.07,.59,dir.y);gl_FragColor=vec4(mix(haze,vec3(.008,.015,.04),h),1.);
 #include <colorspace_fragment>
 }`}));
@@ -36,7 +35,6 @@ export function environment(scene,renderer){
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
     moon.position.set(p.x-65,p.y+135,p.z-55);moon.target.position.copy(p);
     const qualityShadow=quality>=2;moon.castShadow=qualityShadow;renderer.shadowMap.enabled=qualityShadow;
-    local.forEach((l,i)=>l.position.set(Math.round((p.x+i*9)/16)*16,p.y+3,Math.round((p.z-i*8)/16)*16));
     rain.visible=!deep&&p.y<900&&!inside&&(weather==='light'||weather==='heavy');
     if(rain.visible){const n=Math.floor((weather==='heavy'?600:140)*(1+quality*.65));g.setDrawRange(0,n*2);
       rain.position.set(p.x,p.y-2,p.z);for(let i=0;i<n*6;i+=6){coords[i+1]=(coords[i+1]-dt*19+34)%34;coords[i+4]=coords[i+1]+.7}g.attributes.position.needsUpdate=true}

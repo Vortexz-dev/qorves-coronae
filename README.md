@@ -12,3 +12,5 @@ The Mercek platform announcement uses an original transit message rendered local
 Eastern Quay is accessible through the transit map. Walk east from the stop to reach the loading pier. The cargo ships are moored scenery, and the public quay and pier use guardrails to mark the limits of the walkable waterfront.
 
 Select Crown Express on the transit map and press E inside the station to ride to the Crown Observatory, 3,028 metres above the city. Explore the lounge and landing deck, then take the same lift back down.
+
+Light and heavy rain add a water film to the street paving. Medium, High, and Ultra capture nearby scenery in its reflection. Low keeps the wet surface shading with no extra scene render. Reflections apply to the main outdoor ground plane.

@@ -1,5 +1,7 @@
 import {createRailService} from './rail.js';
 import {beyondEastQuay,cargoCranes,makeHarbour,pier,shoreX} from './harbour.js';
+import {createWetRoad} from './wet-road.js';
+import {createStreetLights} from './street-lights.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -89,9 +91,11 @@ export function makeStreets(scene,T,crownTower) {
   const paving=roadTexture(T);
   const updateHarbour=makeHarbour(scene,T);
   const ground=new T.Mesh(new T.PlaneGeometry(2300,2300),new T.MeshStandardMaterial({
-    map:paving,bumpMap:paving,bumpScale:.034,roughness:.44,metalness:.22,emissive:0x111b24,emissiveIntensity:.55
+    map:paving,bumpMap:paving,bumpScale:.034,roughness:.68,metalness:.22,emissive:0x111b24,emissiveIntensity:.55,
+    envMap:scene.environment,envMapIntensity:.15,
   }));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.02; ground.receiveShadow=true;group.add(ground);
+  const roadReflections=createWetRoad(ground);
 
   const palette={
     steel:['#465966',.54,.65], panel:['#233843',.55,.35], concrete:['#697178',.86,.08],
@@ -150,7 +154,9 @@ export function makeStreets(scene,T,crownTower) {
   }
   const signPlane=new T.PlaneGeometry(1,1);
   const pools=new Map();
+  const lightFixtures=[];
   function lampPool(x,z,w,d,color,y=0) {
+    lightFixtures.push({x,y:y+3.2,z,color:palette[color][0],intensity:39});
     if(!pools.has(color)){
       const cv=document.createElement('canvas');cv.width=cv.height=128;
       const ctx=cv.getContext('2d');const g=ctx.createRadialGradient(64,64,0,64,64,64);
@@ -725,10 +731,12 @@ export function makeStreets(scene,T,crownTower) {
     if(a?.door)a.door.open=!a.door.open;
     return null;
   }
+  const streetLights=createStreetLights(scene,T,lightFixtures);
   let previous=0;
   function update(x,z,quality,time,y=0,weather='light') {
     updateRail(x,y,z,time);
     updateHarbour(x,z,y,time,weather);
+    streetLights({x,y:y+1.6,z});
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;
     ground.visible=y>-8;
@@ -748,10 +756,10 @@ export function makeStreets(scene,T,crownTower) {
     }
     if(y<-3)fans.forEach((fan,i)=>fan.rotation.z=time*(.95+i*.12));
   }
-  return {update,blocked,floor,interact,prompt,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+  return {update,blocked,floor,interact,prompt,roadReflections,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
     wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;
-      ground.material.roughness=roughness;for(const material of quayMaterials)material.roughness=roughness;}};
+      for(const material of quayMaterials)material.roughness=roughness;}};
 }
 

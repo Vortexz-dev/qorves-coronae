@@ -1,0 +1,69 @@
+import {test,expect} from '@playwright/test';
+import * as T from 'three';
+import {roadWaterFilm} from '../src/wet-road.js';
+import {createStreetLights} from '../src/street-lights.js';
+
+test('road water film responds to rain intensity',()=>{
+  expect(roadWaterFilm('clear')).toBe(0);
+  expect(roadWaterFilm('smog')).toBe(0);
+  expect(roadWaterFilm('light')).toBeGreaterThan(0);
+  expect(roadWaterFilm('heavy')).toBeGreaterThan(roadWaterFilm('light'));
+});
+
+test('local lights keep their fixture positions as the player moves',()=>{
+  const fixtures=[
+    {x:3,y:4,z:4,color:'#80fff0',intensity:39},
+    {x:13,y:3,z:9,color:'#ffc878',intensity:37},
+    {x:24,y:4,z:17,color:'#ff86b9',intensity:30},
+  ];
+  const scene=new T.Scene(),update=createStreetLights(scene,T,fixtures);
+  update({x:0,y:1.7,z:0});
+  const [first,second]=scene.children;
+  expect(first.position.toArray()).toEqual([3,4,4]);
+  expect(second.position.toArray()).toEqual([13,3,9]);
+  update({x:2,y:1.7,z:1});
+  expect(first.position.toArray()).toEqual([3,4,4]);
+  expect(first.intensity).toBe(39);
+  update({x:2,y:3028,z:1});
+  expect(scene.children.map(light=>light.intensity)).toEqual([0,0]);
+});
+
+test('render wet road reflections and suspend captures in dry, low quality and underground views',async({page})=>{
+  const faults=[];
+  page.on('pageerror',error=>faults.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')faults.push(message.text())});
+  await page.goto(process.env.CORONAE_URL||'/');
+  await page.locator('#enter').click();
+  const state=()=>page.evaluate(()=>window.coronaeStatus);
+  await expect.poll(async()=>(await state())?.roadReflections.captures,{timeout:45000}).toBeGreaterThan(1);
+
+  async function change(option,value){
+    await page.keyboard.press('p');
+    await page.getByRole('button',{name:'Settings',exact:true}).click();
+    await page.locator(option).selectOption(value);
+    await page.locator('#close').click();
+    await page.getByRole('button',{name:'RESUME EXPLORATION'}).focus();
+    await page.keyboard.press('Enter');
+  }
+  async function noCaptures(){
+    await expect.poll(async()=>(await state()).roadReflections.active).toBe(false);
+    const before=await state();
+    await expect.poll(async()=>(await state()).frames,{timeout:12000}).toBeGreaterThan(before.frames+2);
+    expect((await state()).roadReflections.captures).toBe(before.roadReflections.captures);
+  }
+  await change('#weather','clear');
+  await noCaptures();
+  await change('#quality','0');
+  await change('#weather','heavy');
+  await noCaptures();
+  const before=(await state()).roadReflections.captures;
+  await change('#quality','2');
+  await expect.poll(async()=>(await state()).roadReflections.captures,{timeout:12000}).toBeGreaterThan(before);
+  await page.keyboard.press('m');
+  await expect.poll(()=>page.evaluate(()=>!document.pointerLockElement)).toBe(true);
+  await page.getByRole('button',{name:/Deepcities/}).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#where')).toHaveText('Deepcities');
+  await noCaptures();
+  expect(faults).toEqual([]);
+});
