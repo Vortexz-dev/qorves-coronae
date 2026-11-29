@@ -23,7 +23,7 @@ export function createGame(host,settings,onHud){
   let yaw=-2.34,pitch=.15,vy=0,speed=0,driving=false,ride=null,active=false,t=0,last=0,dtAvg=.017,hudClock=0,quality=-1,scale=1,resizeDue=true,frames=0,interior='',grounded=true;
   const qualities=['low','medium','high','ultra'];
   function travel(stop){p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-50,stop.z-50);pitch=stop.y<0?0:.13;grounded=true}
-  travel({...streets.spawn,x:-8,z:8});pitch=.38;
+  travel({...streets.spawn,x:9.7,z:24});pitch=.38;
   function resize(){const q=settings.quality;scale=Math.min(devicePixelRatio,[.8,1,1.25,1.5][q]);renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false);composer.setPixelRatio(scale);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();quality=q;resizeDue=false}
   addEventListener('resize',()=>resizeDue=true);
   function blocked(x,z,r,y){return streets.blocked(x,z,r,y)||(y>=0&&arch.blocked(x,z,r))||mob.blocked(x,z,r,y)}
@@ -76,5 +76,6 @@ export function createGame(host,settings,onHud){
   renderer.setAnimationLoop(frame);
   return {stops:streets.stops,travel,key,activate(){active=true;last=performance.now();sound.start()},pause(){active=false;keys.clear();sound.update(0,p,settings.weather,0,t,false)},look(dx,dy){if(active&&!driving){yaw-=dx*.002*settings.sensitivity;pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46)}},state(){return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg)}}}
 }
+
 
 

@@ -271,7 +271,7 @@ export function makeMobility(scene,T) {
     return {...asset,batch:makeBatch(asset.body,32),wheels:makeBatch(asset.wheel,128),low:makeBatch(low.finish(),32)};
   });
   const parked=vehicleKit(kit,2,0x315b66),car=kitObject(parked.body);
-  car.name='Mercek pool car';car.position.set(-5,0,8);scene.add(car);
+  car.name='Mercek pool car';car.position.set(6.7,0,24);scene.add(car);
   const playerWheels=parked.positions.map(([x,y,z])=>{
     const obj=kitObject(parked.wheel);obj.position.set(x,y,z);car.add(obj);return obj;
   });
@@ -592,4 +592,5 @@ export function makeMobility(scene,T) {
   }
   return {update,blocked,car,dispose};
 }
+
 
