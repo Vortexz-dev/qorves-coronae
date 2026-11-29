@@ -1,4 +1,5 @@
 import {createRailService} from './rail.js';
+import {beyondEastQuay,cargoCranes,makeHarbour,pier,shoreX} from './harbour.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const stops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -6,7 +7,8 @@ const stops = [
   {name:'Corporate District', x:309, y:0, z:105},
   {name:'Middle Levels', x:-17, y:18, z:-19},
   {name:'Ground Levels', x:-308, y:0, z:202},
-  {name:'Deepcities', x:17, y:-24, z:-19}
+  {name:'Deepcities', x:17, y:-24, z:-19},
+  {name:'Eastern Quay', x:1126, y:0, z:-34, lookX:1195, lookZ:-34}
 ];
 
 function roadTexture(T) {
@@ -54,6 +56,29 @@ function roadTexture(T) {
   return tex;
 }
 
+function quayPaving(T){
+  const cv=document.createElement('canvas');cv.width=cv.height=256;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#323d44';ctx.fillRect(0,0,256,256);
+  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+    const value=45+(row*17+col*11)%19;
+    ctx.fillStyle=`rgb(${value},${value+7},${value+11})`;
+    ctx.fillRect(col*64+1,row*64+1,63,63);
+  }
+  let seed=203;
+  const next=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+  for(let i=0;i<6400;i++){
+    ctx.fillStyle=next()<.58?'#10192033':'#91a0a119';
+    ctx.fillRect(next()*256,next()*256,1+next()*3,1+next()*2);
+  }
+  ctx.strokeStyle='#252e32';
+  ctx.lineWidth=1;
+  ctx.strokeRect(0,0,256,256);
+  const map=new T.CanvasTexture(cv);
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;map.wrapS=map.wrapT=T.RepeatWrapping;
+  return map;
+}
+
 export function makeStreets(scene,T) {
   const group=new T.Group(); group.name='Coronae civic infrastructure'; scene.add(group);
   const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[];
@@ -61,6 +86,7 @@ export function makeStreets(scene,T) {
   const dummy=new T.Object3D(), packets=new Map(), regions=new Map();
   const materials=new Map(), labels=new Map();
   const paving=roadTexture(T);
+  const updateHarbour=makeHarbour(scene,T);
   const ground=new T.Mesh(new T.PlaneGeometry(2300,2300),new T.MeshStandardMaterial({
     map:paving,bumpMap:paving,bumpScale:.034,roughness:.44,metalness:.22,emissive:0x111b24,emissiveIntensity:.55
   }));
@@ -235,6 +261,92 @@ export function makeStreets(scene,T) {
   premise({x:-64,z:38,title:'YÜK İSKELESİ',small:'MUNICIPAL FREIGHT   /   SERVICE',theme:'amber',kind:'service',face:-1});
   premise({x:-64,z:-62,title:'HÜR LİMAN',small:'CREDIT DESK   /   CONTRACTS',theme:'blue',kind:'office'});
   premise({x:67,z:-59,title:'HAT BAKIM',small:'CORONAE   /   TRANSIT WORKSHOP',theme:'red',kind:'service'});
+  premise({x:1129,z:32,w:21,d:15,title:'YÜK BEYANI',small:'CORONAE PORT   /   FREIGHT INSPECTION',theme:'amber',kind:'service',face:-1});
+  // The seawall extends beyond the original street grid. Only the pier opens onto the water.
+  for(let z=-1100;z<=1100;z+=100){
+    box(shoreX-.7,-1.54,z,1.4,3.06,100,'concrete');
+    box(shoreX-1.95,.035,z,.31,.07,100,'amber');
+    for(const offset of [-30,30]){
+      if(z+offset>pier.north&&z+offset<pier.south)continue;
+      const quayZ=z+offset;
+      cyl(shoreX-3,.45,quayZ,.57,.90,.53,'steel');
+      box(shoreX-3,.72,quayZ,.78,.18,.21,'brass');
+    }
+    if(z!==0)safetyRail(shoreX-2,z,0,100,false);
+  }
+  for(const [a,b] of [[-50,pier.north],[pier.south,50]])
+    safetyRail(shoreX-2,(a+b)/2,0,b-a,false);
+
+  const pierLength=pier.east-pier.west,pierMidX=(pier.west+pier.east)/2;
+  const pierWidth=pier.south-pier.north,pierMidZ=(pier.north+pier.south)/2;
+  box(pierMidX,-.55,pierMidZ,pierLength,1.1,pierWidth,'concrete');
+  box(pierMidX,-1.53,pierMidZ,pierLength-.6,.8,pierWidth-.8,'steel');
+  const quayDecks=new T.Group(),pavingMap=quayPaving(T),quayMaterials=[];
+  group.add(quayDecks);
+  function quayDeck(x,z,width,depth,y){
+    const map=pavingMap.clone();
+    map.repeat.set(width/8,depth/8);
+    const material=new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.045,roughness:.43,metalness:.29});
+    quayMaterials.push(material);
+    const surface=new T.Mesh(new T.PlaneGeometry(width,depth),material);
+    surface.position.set(x,y,z);surface.rotation.x=-Math.PI/2;surface.receiveShadow=true;quayDecks.add(surface);
+  }
+  const quayWest=1109;
+  quayDeck((quayWest+shoreX)/2,0,shoreX-quayWest,2300,-.012);
+  quayDeck(pierMidX,pierMidZ,pierLength,pierWidth,.006);
+  pavingMap.dispose();
+  for(let x=pier.west+3;x<pier.east-3;x+=3){
+    box(x,.014,pierMidZ-2.3,1.8,.013,.08,'amber');
+    box(x,.014,pierMidZ+2.3,1.8,.013,.08,'amber');
+  }
+  safetyRail(pierMidX,pier.north+1,0,pierLength,true);
+  safetyRail(pierMidX,pier.south-1,0,pierLength,true);
+  safetyRail(pier.east-2,pierMidZ,0,pierWidth-2,false);
+  for(let x=pier.west+7;x<pier.east;x+=8){
+    for(const z of [pier.north+1.15,pier.south-1.15]){
+      cyl(x,-2.1,z,1.04,4.2,1.04,'steel');
+      box(x,.05,z,.75,.1,.21,'amber');
+    }
+  }
+  for(const {x,z,span} of cargoCranes){
+    for(const side of [-1,1]){
+      const foot=x+side*span*.5;
+      for(const rail of [-1,1]){
+        box(foot,.34,z+rail*1.56,1.62,.68,1.46,'dark',true);
+        box(foot,6.85,z+rail*1.56,.58,13.32,.56,'panel',true);
+        box(foot,3.22,z+rail*1.56,.62,.23,.58,'amber');
+      }
+      box(foot,11.15,z,.61,.35,3.6,'steel');
+      box(foot,14.45,z,.52,1.12,.54,'panel');
+      box(foot,15.09,z,.26,.16,.26,'red');
+    }
+    for(const side of [-1,1])
+      box(x,13.27,z+side*1.03,span+1,.44,.32,'steel');
+    box(x,14.04,z,span+1,.30,.37,'panel');
+    for(let offset=-span*.5+.6;offset<span*.5;offset+=1.2)
+      box(x+offset,13.68,z,.16,.72,.20,'steel');
+  }
+  for(const [x,z,label] of [[1124,-53,'DOĞU RIHTIMI'],[1144,-40,'İSKELE 01']]){
+    box(x,1.16,z,.22,2.32,.24,'steel',true);
+    box(x,2.98,z,.28,1.51,5.55,'panel');
+    panel(x-.15,2.98,z,5.4,1.40,label,'CORONAE PORT   /   EASTERN QUAY','amber',-Math.PI/2);
+    lampPool(x,z,9,6,'amber');
+  }
+  for(const z of [-93,-69,-16,17,57,78]){
+    box(1144,.22,z,1.38,.44,1.35,'dark',true);
+    cyl(1144,2.0,z,.15,3.62,.15,'steel');
+    box(1143.54,3.8,z,1.18,.18,.25,'steel');
+    box(1143.27,3.67,z,.64,.09,.2,'amber');
+    lampPool(1143,z,10,8,'amber');
+  }
+  for(const [x,z,colour] of [[1128,-87,'brick'],[1132,-96,'panel'],[1134,15,'sage'],[1127,49,'panel']]){
+    box(x,1.39,z,3.02,2.78,7.3,colour,true);
+    for(const side of [-1,1]){
+      box(x+side*1.53,2.62,z,.13,.19,7.38,'steel');
+      for(let offset=-3.1;offset<3.5;offset+=.54)
+        box(x+side*1.53,1.39,z+offset,.10,2.46,.13,'dark');
+    }
+  }
   // Mercek's public optical concourse occupies the west approach to the pyramid.
   // Keep furnishings east of the sidewalk and reserve the centre for pedestrians.
   for(const z of [20,37,71]){
@@ -502,7 +614,7 @@ export function makeStreets(scene,T) {
     return top;
   }
   function blocked(x,z,r=.4,y=0){
-    if(Math.abs(x)>1117-r||Math.abs(z)>1117-r)return true;
+    if(x<-1117+r||Math.abs(z)>1117-r||beyondEastQuay(x,z,r))return true;
     if(y<-7&&(Math.abs(x)>89-r||Math.abs(z)>89-r))return true;
     const a=wallGrid.get(gridKey(x-r,z-r)), b=wallGrid.get(gridKey(x+r,z-r));
     const c=wallGrid.get(gridKey(x-r,z+r)), d=wallGrid.get(gridKey(x+r,z+r));
@@ -539,11 +651,13 @@ export function makeStreets(scene,T) {
     return null;
   }
   let previous=0;
-  function update(x,z,quality,time,y=0) {
+  function update(x,z,quality,time,y=0,weather='light') {
     updateRail(x,y,z,time);
+    updateHarbour(x,z,y,time,weather);
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;
     ground.visible=y>-8;
+    quayDecks.visible=y>-8&&x>660;
     for(const region of regions.values()){
       const dist=Math.hypot(x-region.x,z-region.z);
       region.g.visible=(region.layer==='deep'?y<0:y>-10)&&(dist<range+145||region.layer==='sky'&&dist<700);
@@ -563,6 +677,7 @@ export function makeStreets(scene,T) {
   }
   return {update,blocked,floor,interact,prompt,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
     inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
-    wetness(weather){ground.material.roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;}};
+    wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;
+      ground.material.roughness=roughness;for(const material of quayMaterials)material.roughness=roughness;}};
 }
 

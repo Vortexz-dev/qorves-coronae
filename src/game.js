@@ -22,7 +22,7 @@ export function createGame(host,settings,onHud){
   const sound=ambience(),keys=new Set(),p=new T.Vector3(),end=new T.Vector3(),start=new T.Vector3();
   let yaw=-2.34,pitch=.15,vy=0,speed=0,driving=false,ride=null,active=false,t=0,last=0,dtAvg=.017,hudClock=0,quality=-1,scale=1,resizeDue=true,frames=0,interior='',grounded=true;
   const qualities=['low','medium','high','ultra'];
-  function travel(stop){p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-50,stop.z-50);pitch=stop.y<0?0:.13;grounded=true}
+  function travel(stop){p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-(stop.lookX??50),stop.z-(stop.lookZ??50));pitch=stop.y<0?0:.13;grounded=true}
   travel({...streets.spawn,x:9.7,z:24});pitch=.38;
   function resize(){const q=settings.quality;scale=Math.min(devicePixelRatio,[.8,1,1.25,1.5][q]);renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false);composer.setPixelRatio(scale);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();quality=q;resizeDue=false}
   addEventListener('resize',()=>resizeDue=true);
@@ -64,7 +64,7 @@ export function createGame(host,settings,onHud){
     const elapsed=elapsedSeconds(now,last||now-16),real=Math.min(.22,elapsed);last=Math.max(last,now);
     if(!active)return;
     if(resizeDue||settings.quality!==quality)resize();dtAvg=dtAvg*.95+elapsed*.05;t+=real;frames++;
-    const q=qualities[quality];arch.update(p.x,p.z,q,t);streets.update(p.x,p.z,q,t,p.y);
+    const q=qualities[quality];arch.update(p.x,p.z,q,t);streets.update(p.x,p.z,q,t,p.y,settings.weather);
     mob.update(p.x,p.z,q,t,real,driving,p.y);
     const steps=Math.max(1,Math.ceil(real/.018));for(let i=0;i<steps;i++)input(real/steps);aim();
     interior=streets.inside?.(p.x,p.z,p.y)||'';
