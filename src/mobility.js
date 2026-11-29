@@ -1,5 +1,6 @@
 // Ground routes follow lane centres; each turn uses a quadratic curve contained within its junction.
 import {blockSpan,createCrosswalks,crossingAtCorner,junctionKey,placeOnCrosswalk,sidewalkPose,vehicleHold} from './crosswalks.js';
+import {createDeepResidents,stepResident} from './deep-residents.js';
 
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
@@ -222,7 +223,7 @@ function aircraftKit(k,i){
   return {body:b.finish(),engine:engine.finish()};
 }
 
-export function makeMobility(scene,T) {
+export function makeMobility(scene,T,undergroundVenues=[]) {
   const kit=kitBuilder(T), random=generator(2142026);
   const surface=new T.MeshStandardMaterial({vertexColors:true,roughness:.44,metalness:.29});
   const emission=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false});
@@ -491,6 +492,9 @@ export function makeMobility(scene,T) {
   // Rectangular sidewalk circuits stay between the kerb and the building line.
   const visitors=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   scene.userData.coronaeDoorVisitors=visitors;
+  const residents=createDeepResidents(undergroundVenues);
+  const residentBudgets=[16,23,30,36],residentPatrons=[];
+  let residentCount=0,residentIndoors=0;
   const visitorRoute=[[-7,-10.6],[0,-10.6],[0,-20.5],[0,-27],[0,-20.5],[0,-10.6],[-7,-10.6]];
   function cancelCrossing(actor,time){
     if(!actor?.cross)return;
@@ -545,7 +549,7 @@ export function makeMobility(scene,T) {
     for(let i=0;i<count;i++){
       let a=crowd[i];
       if(!a || (i>=2&&Math.max(Math.abs(a.x-x),Math.abs(a.z-z))>450)) {placePed(i,x,z,time,!a);a=crowd[i];}
-      const oldDistance=Math.hypot(a.x-x,a.z-z),limbRadius=[35,52,75,105][q];
+      const oldDistance=Math.hypot(a.x-x,a.z-z);
       a.budget=(a.budget||0)+dt;
       if(a.budget>=(oldDistance<60?0:.125)){
         const step=Math.min(a.budget,.25);a.budget=0;
@@ -568,20 +572,41 @@ export function makeMobility(scene,T) {
       }
       const distance=Math.hypot(a.x-x,a.z-z);
       if(distance>drawRadius)continue;
-      const profile=people[a.variant],stride=distance<limbRadius&&a.wait<=0&&(!a.cross||a.cross.ticket.allowed)?Math.sin(a.walk):0;
-      const scale=profile.height,ground=i<2&&a.z< -15?.10:.20;
-      const m=pose(a.x,ground+Math.abs(stride)*.032*scale,a.z,a.yaw,scale*profile.wide,scale,scale);
-      if(distance>limbRadius){
-        instance(distantPeople[i%4],m);
-        continue;
-      }
-      instance(profile.batch,m);
-      for(const side of [-1,1]){
-        instance(profile.legs,joint(m,side*.119,.866,0,side*stride*.42));
-        instance(profile.arms,joint(m,side*.259,1.426,0,-side*stride*.44-.08,side*.06));
-      }
+      renderPerson(a,i,a.variant,i<2&&a.z< -15?.10:.20,distance,q,a.wait<=0&&(!a.cross||a.cross.ticket.allowed));
     }
     activePeds=count;
+  }
+  function renderPerson(actor,index,variant,ground,distance,q,moving){
+    const limbRadius=[35,52,75,105][q];
+    const profile=people[variant],stride=distance<limbRadius&&moving?Math.sin(actor.walk):0;
+    const scale=profile.height;
+    const matrix=pose(actor.x,ground+Math.abs(stride)*.032*scale,actor.z,actor.yaw,scale*profile.wide,scale,scale);
+    if(distance>limbRadius){instance(distantPeople[index%4],matrix);return;}
+    instance(profile.batch,matrix);
+    for(const side of [-1,1]){
+      instance(profile.legs,joint(matrix,side*.119,.866,0,side*stride*.42));
+      instance(profile.arms,joint(matrix,side*.259,1.426,0,-side*stride*.44-.08,side*.06));
+    }
+  }
+  function tickDeepResidents(x,z,dt,q){
+    const floor=undergroundVenues[0]?.y??-24;
+    const count=Math.min(residents.length,residentBudgets[q]);
+    residentCount=residentIndoors=0;
+    residentPatrons.length=0;
+    for(let i=0;i<count;i++){
+      const person=residents[i],room=person.room;
+      stepResident(person,dt);
+      if(room){
+        person.y=floor;
+        residentPatrons.push(person);
+        if(Math.abs(person.x-room.x)<room.w*.5&&Math.abs(person.z-room.z)<room.d*.5)residentIndoors++;
+      }
+      const distance=Math.hypot(person.x-x,person.z-z);
+      if(distance>119)continue;
+      renderPerson(person,i,(i*7+5)%people.length,floor+.09,distance,q,person.moving);
+      residentCount++;
+    }
+    scene.userData.coronaeDoorVisitors=residentPatrons;
   }
   function skyRoutePose(a,s){
     // Rounded corners keep all low-altitude traffic in the clear space above roads.
@@ -646,12 +671,18 @@ export function makeMobility(scene,T) {
     const q=qualityIndex(quality),step=clamp(dt,0,.12);
     for(const b of batches)b.count=0;
     const above=y>-5;
+    residentCount=residentIndoors=0;
+    scene.userData.coronaeDoorVisitors=above?visitors:residentPatrons;
     if(above) {
       if(Math.hypot(x-car.position.x,z-car.position.z)<110)lightPool(pose(car.position.x,car.position.y,car.position.z,car.rotation.y),parked.halfWidth,parked.halfLength);
       if(y<165){tickTraffic(x,z,time,step,q,y,playerVehicle);tickCrowd(x,z,time,step,q);drawSignals(x,z,time,q);}
       else if(activeCars||activePeds)resetSurface(time);
       tickAir(x,z,y,time,step,q);
-    } else if(activeCars||activePeds)resetSurface(time);
+    }else{
+      if(activeCars||activePeds)resetSurface(time);
+      if(y< -12)tickDeepResidents(x,z,step,q);
+      else residentPatrons.length=0;
+    }
     const dist=Math.hypot(car.position.x-prevX,car.position.z-prevZ);
     if(playerVehicle&&dist<25)playerRoll+=dist/parked.r;
     for(const w of playerWheels)w.rotation.x=playerRoll;
@@ -684,5 +715,6 @@ export function makeMobility(scene,T) {
       air:aircraft&&{x:aircraft.audioX,y:aircraft.audioY,z:aircraft.audioZ,speed:aircraft.speed*aircraft.throttle},
     };
   }
-  return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,car,dispose,audibleVehicles};
+  return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,
+    deepState:()=>({visible:residentCount,indoors:residentIndoors}),car,dispose,audibleVehicles};
 }

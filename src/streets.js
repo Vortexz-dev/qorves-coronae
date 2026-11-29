@@ -84,7 +84,7 @@ function servicePaving(T){
 export function makeStreets(scene,T,crownTower) {
   const group=new T.Group(); group.name='Coronae civic infrastructure'; scene.add(group);
   const stops=[...baseStops];
-  const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[];
+  const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[],undergroundVenues=[];
   const cube=new T.BoxGeometry(1,1,1), drum=new T.CylinderGeometry(.5,.5,1,16);
   const dummy=new T.Object3D(), packets=new Map(), regions=new Map();
   const materials=new Map(), labels=new Map();
@@ -498,6 +498,13 @@ export function makeStreets(scene,T,crownTower) {
   // and its structural ceiling covers all navigable underground space.
   const deep=-24;
   deck(0,deep,0,180,180,'concrete');
+  const deepPaving=servicePaving(T);
+  deepPaving.repeat.set(22.5,22.5);
+  const deepFinish=new T.MeshStandardMaterial({
+    map:deepPaving,bumpMap:deepPaving,bumpScale:.055,color:0xa5b5b4,
+    roughness:.76,metalness:.22,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+  });
+  part(0,deep+.008,0,180,180,1,deepFinish,signPlane,-Math.PI/2);
   box(0,-16,0,181,.65,181,'dark');
   for(const s of [-1,1]){
     box(s*90,-20,0,.8,8,180,'concrete',true);box(0,-20,s*90,180,8,.8,'concrete',true);
@@ -518,6 +525,33 @@ export function makeStreets(scene,T,crownTower) {
     box(0,deep+.035,z,171,.07,6.5,'dark');
     for(const side of [-1,1])box(0,deep+.085,z+side*3.25,171,.09,.11,'amber');
   }
+  for(const [x,z,title,label,theme] of [
+    [5,-11,'DERİNŞEHİR','LIFT CONCOURSE   /   COMMON LEVEL','cyan'],
+    [-42,12,'KOĞUŞ 08','RESIDENTIAL   /   COMMON ROOM','blue'],
+    [40,12,'MERCEK SERVİS','OPTICAL REPAIR   /   PUBLIC COUNTER','cyan'],
+    [-42,-13,'SENTEZ MUTFAĞI','ARASAKA   /   FOOD DISPENSARY','amber'],
+    [40,-13,'DEVİR DAİRESİ','MILISAN   /   AIR CIRCULATION','amber'],
+  ]){
+    const sy=deep+5.05;
+    box(x,sy,z,7.82,1.35,.49,'steel');
+    for(const side of [-1,1]){
+      box(x+side*2.83,sy+1,z,.10,1.41,.11,'steel');
+      box(x+side*3.83,sy,z,.17,1.33,.50,theme);
+    }
+    panel(x,sy,z+.254,7.49,1.17,title,label,theme);
+    panel(x,sy,z-.254,7.49,1.17,title,label,theme,Math.PI);
+    lampPool(x,z,18,13,theme,deep+.095);
+  }
+  for(const x of [-56,-36,-16,4,24,44,64]){
+    for(const side of [-1,1]){
+      box(x,-17.5,side*6.1,4.7,.29,1.14,'panel');
+      box(x,-17.68,side*6.1,3.70,.085,.20,x%3===0?'amber':'cyan');
+      box(x,-17.87,side*6.1,.18,.16,1.31,'steel');
+      for(const end of [-1,1])box(x+end*1.72,-17.80,side*6.1,.17,.16,1.31,'brass');
+    }
+    for(const side of [-1,1])for(let dash=0;dash<4;dash++)
+      box(x+dash*.53,deep+.031,side*4.9,.32,.034,.08,side<0?'brass':'sage');
+  }
   for(const side of [-1,1])for(let i=0;i<8;i++){
     const z=-66+i*17, x=side*86;
     for(let level=0;level<2;level++){
@@ -535,7 +569,12 @@ export function makeStreets(scene,T,crownTower) {
     [51,-28,'DEVİR DAİRESİ','MILISAN   /   AIR CIRCULATION','service','red'],
     [-50,30,'KOĞUŞ 08','RESIDENTIAL   /   COMMON ROOM','lounge','blue'],
     [52,31,'MERCEK SERVİS','EMTEKK   /   OPTICAL REPAIR','clinic','cyan']
-  ])premise({x:spec[0],z:spec[1],y:deep,w:24,d:17,title:spec[2],small:spec[3],kind:spec[4],theme:spec[5],face:spec[1]>0?-1:1});
+  ]){
+    const [x,z,title,small,kind,theme]=spec;
+    const venue={x,z,y:deep,w:24,d:17,title};
+    premise({...venue,small,kind,theme,face:z>0?-1:1});
+    undergroundVenues.push(venue);
+  }
   for(let i=0;i<5;i++){
     const x=-56+i*25;
     cyl(x,-21.1,73,6.2,5.6,6.2,'steel');
@@ -756,7 +795,7 @@ export function makeStreets(scene,T,crownTower) {
     }
     if(y<-3)fans.forEach((fan,i)=>fan.rotation.z=time*(.95+i*.12));
   }
-  return {update,blocked,floor,interact,prompt,roadReflections,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+  return {update,blocked,floor,interact,prompt,roadReflections,undergroundVenues,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
     wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;

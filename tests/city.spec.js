@@ -25,7 +25,10 @@ test('enter, drive, walk, visit all districts, change atmosphere and ride a lift
   const foot=await state();await page.keyboard.down('KeyA');await expect.poll(async()=>{const s=await state();return Math.hypot(s.x-foot.x,s.z-foot.z)}).toBeGreaterThan(.4);await page.keyboard.up('KeyA');
   for(const name of ['Corporate District','Ground Levels','Middle Levels','Crown District','Deepcities','Mercek Mahallesi']){
     await page.keyboard.press('m');await page.getByRole('button',{name:new RegExp(name)}).click();await expect(page.locator('#where')).toHaveText(name,{timeout:15000});
-    if(name==='Deepcities')await page.screenshot({path:info.outputPath('deep.png')});
+    if(name==='Deepcities'){
+      await expect.poll(async()=>(await state()).deepResidents.visible).toBeGreaterThan(0);
+      await page.screenshot({path:info.outputPath('deep.png')});
+    }
     if(name==='Middle Levels'){
       await page.keyboard.press('e');
       await expect(page.locator('#mode')).toHaveText('LIFT APPROACHING');
