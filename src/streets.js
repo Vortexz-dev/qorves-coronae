@@ -3,6 +3,8 @@ import {beyondEastQuay,cargoCranes,makeHarbour,pier,shoreX} from './harbour.js';
 import {createWetRoad} from './wet-road.js';
 import {createStreetLights} from './street-lights.js';
 import {airStation,buildDeepInfrastructure,deepFloor} from './deep-infrastructure.js';
+import {archiveEntrance,archiveRoom,atArchiveConsole,buildBakisSalonu} from './bakis-salonu.js';
+import {createSurveillanceArchive} from './surveillance-archive.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -11,6 +13,7 @@ const baseStops = [
   {name:'Middle Levels', x:-17, y:18, z:-19},
   {name:'Ground Levels', x:-308, y:0, z:202},
   {name:'Deepcities', x:17, y:deepFloor, z:-19, lookX:airStation.x, lookZ:airStation.z},
+  archiveEntrance,
   {name:'Eastern Quay', x:1126, y:0, z:-34, lookX:1195, lookZ:-34}
 ];
 
@@ -210,6 +213,22 @@ export function makeStreets(scene,T,crownTower) {
     box(-100,6.1,z,1,12.2,1.2,'concrete',true);box(-100,12.7,z,6,.9,1.55,'steel');
   }
 
+  function addDoor(x,y,z,title){
+    const panels=[-1,1].map(side=>{
+      const panel=new T.Mesh(cube,mat('steel'));
+      panel.scale.set(1.98,3.25,.22);
+      panel.position.set(x+side,y+1.65,z);
+      zone(x,z,y).g.add(panel);
+      return panel;
+    });
+    doors.push({x,y,z,open:false,t:0,panels,title});
+  }
+
+  function doorBlocks(door,x,z,y,r,t=door.t){
+    return Math.abs(y-door.y)<=2.5&&Math.abs(z-door.z)<=.12+r&&
+      Math.abs(Math.abs(x-door.x)-(1+1.94*t))<.99+r;
+  }
+
   function premise(spec){
     const {x,z,y=0,w=19,d=15,title,small,theme,kind,face=1}=spec;
     rooms.push({x,z,y,w,d,title});
@@ -232,12 +251,7 @@ export function makeStreets(scene,T,crownTower) {
     panel(x,y+4.82,front+face*.24,w*.69,1.3,title,small,theme,signYaw);
     lampPool(x,front+face*2.28,w*.95,8,theme,y+.025);
     panel(x,y+2.54,back+face*.19,w*.44,1.89,kind==='clinic'?'NEURAL OPTICS':kind==='diner'?'ARASAKA':'SERVICE',small,theme,signYaw);
-    // Door panels slide into their flanking walls when used.
-    const panels=[-1,1].map(s=>{
-      const obj=new T.Mesh(cube,mat('steel'));obj.scale.set(1.98,3.25,.22);
-      obj.position.set(x+s,y+1.65,front);zone(x,z,y).g.add(obj);return obj;
-    });
-    const door={x,y,z:front,open:false,t:0,panels,title};doors.push(door);
+    addDoor(x,y,front,title);
     if(kind==='clinic'){
       for(const side of [-1,1]){
         item(side*w*.32,.82,-.7,2.35,.38,4.05,'ivory',true);
@@ -606,6 +620,17 @@ export function makeStreets(scene,T,crownTower) {
   }
   buildDeepInfrastructure({box,cyl,panel,lampPool,safetyRail,rotor,gripPlate});
   rooms.push(airStation);
+  const archive=createSurveillanceArchive(T);
+  const smokedGlass=new T.MeshStandardMaterial({color:0x459993,opacity:.22,transparent:true,
+    depthWrite:false,roughness:.29,metalness:.08});
+  buildBakisSalonu({box,cyl,panel,lampPool,addDoor,gripPlate,
+    display(x,y,z,w,h){part(x,y,z,w,h,1,archive.material,signPlane);},
+    glaze(x,y,z,w,h,d){
+      part(x,y,z,w,h,d,smokedGlass);
+      solids.push({x,y,z,w,h,d});
+    },
+  });
+  rooms.push(archiveRoom);
 
   function lift(x,z,levels,names,theme,{speed=9,express=false}={}){
     const car=new T.Group();car.position.set(x,levels[0],z);group.add(car);
@@ -748,10 +773,7 @@ export function makeStreets(scene,T,crownTower) {
       if(s.y+s.h/2<=y+.15||s.y-s.h/2>=y+1.72)continue;
       if(Math.abs(x-s.x)<s.w/2+r&&Math.abs(z-s.z)<s.d/2+r)return true;
     }
-    for(const door of doors) {
-      if(Math.abs(door.y-y)>2.5||Math.abs(z-door.z)>.12+r)continue;
-      if(door.panels.some(p=>Math.abs(x-p.position.x)<.99+r))return true;
-    }
+    if(doors.some(door=>doorBlocks(door,x,z,y,r)))return true;
     return false;
   }
   function target(x,z,y){
@@ -762,12 +784,14 @@ export function makeStreets(scene,T,crownTower) {
         return {lift,next:(level+1)%lift.levels.length};
     }
     for(const door of doors)if(Math.abs(y-door.y)<2.7&&Math.abs(x-door.x)<3.25&&Math.abs(z-door.z)<3.3)return {door};
+    if(atArchiveConsole(x,z,y))return {archive};
     return null;
   }
   function prompt(x,z,y=0) {
     const a=target(x,z,y);
     if(a?.lift)return 'Ride to '+a.lift.names[a.next];
     if(a?.door)return (a.door.open?'Close':'Open')+' · '+a.door.title;
+    if(a?.archive)return 'Change archive channel';
     return '';
   }
   function interact(x,z,y=0) {
@@ -780,6 +804,7 @@ export function makeStreets(scene,T,crownTower) {
       };
     }
     if(a?.door)a.door.open=!a.door.open;
+    if(a?.archive)archive.next();
     return null;
   }
   const streetLights=createStreetLights(scene,T,lightFixtures);
@@ -788,6 +813,7 @@ export function makeStreets(scene,T,crownTower) {
     updateRail(x,y,z,time);
     updateHarbour(x,z,y,time,weather);
     streetLights({x,y:y+1.6,z});
+    archive.update(inRoom(archiveRoom,x,z,y),time);
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;
     ground.visible=y>-8;
@@ -799,17 +825,26 @@ export function makeStreets(scene,T,crownTower) {
     for(const door of doors){
       const visitors=scene.userData.coronaeDoorVisitors;
       const nearby=visitors?.some(v=>Math.abs(v.y-door.y)<2.2&&Math.abs(v.x-door.x)<2.6&&Math.abs(v.z-door.z)<3);
-      const old=door.t;door.t=Math.max(0,Math.min(1,door.t+(door.open||nearby?1:-1)*dt*2.2));
-      if(old!==door.t)door.panels.forEach((p,i)=>p.position.x=door.x+(i?1:-1)*(1+1.94*door.t));
+      const next=Math.max(0,Math.min(1,door.t+(door.open||nearby?1:-1)*dt*2.2));
+      const offset=1+1.94*next;
+      const inSweep=next<door.t&&doorBlocks(door,x,z,y,.38,next);
+      if(!inSweep&&next!==door.t){
+        door.t=next;
+        door.panels.forEach((panel,i)=>panel.position.x=door.x+(i?offset:-offset));
+      }
     }
     for(const lift of lifts){
       lift.car.visible=Math.hypot(x-lift.x,z-lift.z)<110;
     }
     if(y<-3)for(const {hub,speed} of fans)hub.rotation.z=time*speed;
   }
+  function inRoom(room,x,z,y){
+    return Math.abs(y-room.y)<3.8&&Math.abs(x-room.x)<room.w/2&&Math.abs(z-room.z)<room.d/2;
+  }
   return {update,blocked,floor,interact,prompt,roadReflections,undergroundVenues,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+    pause:archive.pause,archiveState:archive.state,
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
-    inside(x,z,y=0){return rooms.find(a=>Math.abs(y-a.y)<3.8&&Math.abs(x-a.x)<a.w/2&&Math.abs(z-a.z)<a.d/2)?.title||'';},
+    inside(x,z,y=0){return rooms.find(room=>inRoom(room,x,z,y))?.title||'';},
     wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;
       for(const material of quayMaterials)material.roughness=roughness;}};
 }

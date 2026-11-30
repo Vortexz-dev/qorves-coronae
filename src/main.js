@@ -5,12 +5,13 @@ let settings={...defaults};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('coronae-settings')||'{}'))}catch{}
 if(![0,1,2,3].includes(settings.quality))settings.quality=1;
 const save=()=>{try{localStorage.setItem('coronae-settings',JSON.stringify(settings))}catch{}};
-let game,playing=false,page='',loading=false,drag=false;
+let game,playing=false,page='',loading=false,drag=false,releaseRequested=false;
 function updateHud(h){$('where').textContent=h.name;$('mode').textContent=h.mode;$('prompt').textContent=h.hint;$('stats').textContent=settings.perf?h.fps+' FPS':''}
 function activate(){if(!game)return;$('terminal').hidden=true;$('hud').hidden=false;playing=true;game.activate();
   try{const lock=$('world').firstChild.requestPointerLock?.();lock?.catch(()=>{})}catch{}}
 function openPanel(name){
-  page=name;playing=false;game?.pause();if(document.pointerLockElement)document.exitPointerLock();
+  page=name;playing=false;game?.pause();
+  if(document.pointerLockElement){releaseRequested=true;document.exitPointerLock();}
   const c=$('content');c.replaceChildren();
   const h=document.createElement('h2');h.textContent=({pause:'City paused',settings:'Settings',controls:'Field controls',map:'Transit map',error:'Connection interrupted'})[name];c.append(h);
   const append=html=>c.insertAdjacentHTML('beforeend',html);
@@ -39,7 +40,11 @@ addEventListener('keydown',e=>{if(playing){if(['Tab','Space','ArrowUp','ArrowDow
  if(!e.repeat&&['KeyM','KeyP','Escape'].includes(e.code)){openPanel(e.code==='KeyM'?'map':'pause');return}game.key(e.code,true)}});
 addEventListener('keyup',e=>game?.key(e.code,false));
 addEventListener('blur',()=>{if(playing)openPanel('pause')});
-document.addEventListener('pointerlockchange',()=>{if(playing&&!document.pointerLockElement)openPanel('pause')});
+document.addEventListener('pointerlockchange',()=>{
+  const requested=releaseRequested;
+  releaseRequested=false;
+  if(playing&&!document.pointerLockElement&&!requested)openPanel('pause');
+});
 $('world').onpointerdown=e=>{drag=true;$('world').setPointerCapture(e.pointerId)};addEventListener('pointerup',()=>drag=false);
 addEventListener('mousemove',e=>{if(playing&&(document.pointerLockElement||drag))game.look(e.movementX,e.movementY)});
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();openPanel('error');$('content').insertAdjacentHTML('beforeend','<p>The graphics device lost its connection. Reload to reconnect.</p><button id="reload">Reload city</button>');$('reload').onclick=()=>location.reload()},true);

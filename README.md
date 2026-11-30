@@ -15,4 +15,6 @@ Select Crown Express on the transit map and press E inside the station to ride t
 
 Select Deepcities and walk straight from the lift to Hava Devir İstasyonu. The public aisle runs between operating air intakes and condensate tanks. The separate northern service approach ends at the sealed Level −11 bulkhead.
 
+Select EMTEKK Service Entrance to reach Bakış Salonu beneath the Sleepless Eye. Press E at the entrance and again at the archive console to cycle through Mercek, the Crown transit line, Alt Pazar, and Eastern Quay. The archive loops and fallback stills are original recordings from this project's city renderer. They load on site and playback pauses when you leave the gallery or open a menu.
+
 Light and heavy rain add a water film to the street paving. Medium, High, and Ultra capture nearby scenery in its reflection. Low keeps the wet surface shading with no extra scene render. Reflections apply to the main outdoor ground plane.
