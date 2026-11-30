@@ -35,6 +35,12 @@ const scenes=[
   {id:'weather-switch-high',zone:'Mercek Mahallesi',focus:['shader-transition','reflections','black-glass'],
     startWeather:'clear',weather:'heavy',quality:2},
   {id:'surface-shadows',zone:'Mercek Mahallesi',focus:['shadowing','night-key-light','sleepless-eye'],weather:'clear',quality:2},
+  ...[1,2].flatMap(quality=>[
+    {id:`eye-furniture-${quality}`,zone:'Mercek Mahallesi',focus:['bench','kiosk','surface-contact'],weather:'clear',quality,look:[-615,255]},
+    {id:`pasaj-fixtures-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics-kiosk','canopy','practical-lighting'],weather:'clear',quality,walk:9,look:[365,125]},
+    {id:`station-practicals-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['air-recycling-machinery','steel-aisle','practical-lighting'],weather:'clear',quality,walk:46,sprint:true,look:[166,112],motion:true},
+    {id:`station-intake-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['fan-guard','rail-footing','local-shadow'],weather:'clear',quality,walk:46,sprint:true,look:[946,90],motion:true},
+  ]),
 ];
 const profile=process.env.CORONAE_GPU==='hardware'?['--use-angle=d3d11','--enable-gpu']:['--enable-unsafe-swiftshader'];
 const selected=new Set((process.env.CORONAE_VISUAL_SCENES??'').split(',').filter(Boolean));
@@ -115,7 +121,7 @@ try{
     page.on('response',response=>{if(response.status()>=400)evidence.errors.push(`${response.status()} ${response.url()}`);});
     try{
       await page.addInitScript(profile=>localStorage.setItem('coronae-settings',JSON.stringify(profile)),
-        {quality,weather:scene.startWeather??weather,volume:0});
+        {quality,weather:scene.startWeather??weather,volume:0,sensitivity:1});
       await page.goto(url);
       await page.locator('#enter').click();
       await page.waitForFunction(()=>window.coronaeStatus?.frames>12,null,{timeout:75000});
@@ -126,6 +132,12 @@ try{
       }
       if(scene.walk)await walk(page,scene.walk,scene.sprint);
       if(scene.turn)await turn(page,scene.turn);
+      if(scene.look){
+        await page.waitForFunction(()=>Boolean(document.pointerLockElement));
+        await page.evaluate(([movementX,movementY])=>{
+          dispatchEvent(new MouseEvent('mousemove',{movementX,movementY}));
+        },scene.look);
+      }
       if(scene.startWeather){
         await page.keyboard.press('p');
         await page.waitForFunction(()=>!document.pointerLockElement);

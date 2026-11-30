@@ -1,8 +1,56 @@
 import {test,expect} from '@playwright/test';
 import {elevatedDecks} from '../src/elevated-decks.js';
+import {postProcessSampleCount} from '../src/game.js';
 
 const base=process.env.CORONAE_URL||'/';
 const viewport={width:960,height:600};
+
+test('post-processing chooses only advertised sample counts',()=>{
+  expect(postProcessSampleCount(new Int32Array([4,2]))).toBe(4);
+  expect(postProcessSampleCount(new Int32Array([2]))).toBe(2);
+  expect(postProcessSampleCount(new Int32Array())).toBe(0);
+  expect(postProcessSampleCount(null)).toBe(0);
+});
+
+for(const missing of ['sample counts','float-color targets']){
+  test(`Low reaches the city without ${missing}`,async({page})=>{
+    const faults=[];
+    page.on('pageerror',error=>faults.push(error.message));
+    page.on('console',message=>{
+      if(message.type()==='error'||/GL_INVALID_FRAMEBUFFER|framebuffer incomplete/i.test(message.text()))faults.push(message.text());
+    });
+    await page.addInitScript(unavailable=>{
+      localStorage.setItem('coronae-settings',JSON.stringify({quality:0,weather:'clear',volume:0}));
+      const api=WebGL2RenderingContext.prototype;
+      if(unavailable==='sample counts'){
+        const get=api.getInternalformatParameter;
+        api.getInternalformatParameter=function(target,format,name){
+          return format===this.RGBA16F&&name===this.SAMPLES?null:get.call(this,target,format,name);
+        };
+      }else{
+        const get=api.getExtension;
+        api.getExtension=function(name){
+          return /EXT_color_buffer_(half_)?float/.test(name)?null:get.call(this,name);
+        };
+      }
+    },missing);
+    await page.goto(base);
+    await page.locator('#enter').click();
+    await page.waitForFunction(()=>window.coronaeStatus?.frames>=10);
+    await expect(page.locator('#where')).toHaveText('Mercek Mahallesi');
+    if(missing==='float-color targets'){
+      await page.keyboard.press('p');
+      await page.getByRole('button',{name:'Settings',exact:true}).click();
+      await page.locator('#quality').selectOption('2');
+      await page.locator('#close').click();
+      const before=await page.evaluate(()=>window.coronaeStatus.frames);
+      await page.getByRole('button',{name:'RESUME EXPLORATION'}).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(frames=>window.coronaeStatus.frames>frames+10,before);
+    }
+    expect(faults).toEqual([]);
+  });
+}
 
 test('Middle and Crown deck surfaces meet without duplicate floor planes or traversal gaps',()=>{
   const contains=(rect,x,z)=>Math.abs(x-rect[0])<=rect[2]/2&&Math.abs(z-rect[1])<=rect[3]/2;

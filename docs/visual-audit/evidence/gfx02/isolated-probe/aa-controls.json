@@ -1,0 +1,110 @@
+[
+  {
+    "type": "composer-msaa",
+    "filename": "composer-msaa-bench-static.jpg",
+    "substitution": true,
+    "diagnostics": [],
+    "state": {
+      "x": 9.7,
+      "y": 0,
+      "z": 24,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 23,
+      "time": 0.7533000000000003,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 1,
+      "triangles": 1,
+      "fps": 16,
+      "camera": {
+        "x": 9.7,
+        "y": 1.71,
+        "z": 24,
+        "yaw": -0.9137624696836029,
+        "pitch": -0.13,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": null,
+      "roadReflections": {
+        "active": false,
+        "captures": 0
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 2,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "type": "no-composer",
+    "filename": "no-composer-bench-static.jpg",
+    "substitution": true,
+    "diagnostics": [],
+    "state": {
+      "x": 9.7,
+      "y": 0,
+      "z": 24,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 21,
+      "time": 0.77,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 342,
+      "triangles": 260694,
+      "fps": 14,
+      "camera": {
+        "x": 9.7,
+        "y": 1.71,
+        "z": 24,
+        "yaw": -0.9137624696836029,
+        "pitch": -0.13,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": null,
+      "roadReflections": {
+        "active": false,
+        "captures": 0
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 2,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  }
+]

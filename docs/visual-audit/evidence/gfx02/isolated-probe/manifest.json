@@ -1,0 +1,746 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "report": [
+    {
+      "type": "normal",
+      "filename": "normal-bench-static.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 23,
+        "time": 0.7532999999999997,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 16,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-bench-oblique-1.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 30,
+        "time": 0.8698999999999998,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 20,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9877624696836028,
+          "pitch": -0.114,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-bench-oblique-2.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 37,
+        "time": 0.9865000000000003,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 25,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.8397624696836028,
+          "pitch": -0.14600000000000002,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z27.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.207113668598485,
+        "y": -24,
+        "z": 27.010695468388317,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 383,
+        "time": 7.153400000071558,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.207113668598485,
+          "y": -22.29,
+          "z": 27.010695468388317,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z28.25.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.40893797273738,
+        "y": -24,
+        "z": 28.26131499096857,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 428,
+        "time": 7.903400000071567,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.40893797273738,
+          "y": -22.29,
+          "z": 28.26131499096857,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z28.75.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.488628939685814,
+        "y": -24,
+        "z": 28.755126078113065,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 450,
+        "time": 8.270100000071565,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.488628939685814,
+          "y": -22.29,
+          "z": 28.755126078113065,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z29.2.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.56296681489201,
+        "y": -24,
+        "z": 29.215766328536137,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 471,
+        "time": 8.620100000071563,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.56296681489201,
+          "y": -22.29,
+          "z": 29.215766328536137,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z30.1.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.70632133720349,
+        "y": -24,
+        "z": 30.10407343811754,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 505,
+        "time": 9.186700000071554,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.70632133720349,
+          "y": -22.29,
+          "z": 30.10407343811754,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z31.2.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 17.886860728938725,
+        "y": -24,
+        "z": 31.22279939563881,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 545,
+        "time": 9.853300000071544,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17.886860728938725,
+          "y": -22.29,
+          "z": 31.22279939563881,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-z32.1.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 18.03024711489152,
+        "y": -24,
+        "z": 32.11130395067688,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 580,
+        "time": 10.436600000071534,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 18.03024711489152,
+          "y": -22.29,
+          "z": 32.11130395067688,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 6
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-stationary-1.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 18.03024711489152,
+        "y": -24,
+        "z": 32.11130395067688,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 602,
+        "time": 10.803300000071527,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 18.03024711489152,
+          "y": -22.29,
+          "z": 32.11130395067688,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 5
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "normal",
+      "filename": "normal-station-stationary-2.jpg",
+      "substitution": false,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 18.03024711489152,
+        "y": -24,
+        "z": 32.11130395067688,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 630,
+        "time": 11.269900000071523,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 18.03024711489152,
+          "y": -22.29,
+          "z": 32.11130395067688,
+          "yaw": 3.3015926535897933,
+          "pitch": -0.168,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 4
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "type": "without-moon-shadow",
+      "filename": "without-moon-shadow-bench-static.jpg",
+      "substitution": true,
+      "bundles": [
+        "/assets/game-ha1snctQ.js"
+      ],
+      "diagnostics": [],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 21,
+        "time": 0.6366000000000004,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 16,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    }
+  ]
+}

@@ -36,6 +36,42 @@ test('local lights keep their fixture positions as the player moves',()=>{
   expect(scene.children.map(light=>light.intensity)).toEqual([0,0]);
 });
 
+test('practical lights follow fixture aim and cast one station shadow at High and Ultra',()=>{
+  const scene=new T.Scene();
+  const practicals=[
+    {x:2,y:3.3,z:1,targetX:3,targetZ:1,floor:0,color:0x81d0dd,intensity:46,angle:1},
+    {x:2,y:-19.5,z:1,targetX:2,targetZ:1,floor:-24,color:0xcce9f0,intensity:118,angle:1,shadow:true},
+    {x:2,y:-19.5,z:11,targetX:2,targetZ:11,floor:-24,color:0xcce9f0,intensity:118,angle:1,shadow:true},
+  ];
+  const update=createStreetLights(scene,T,[],practicals);
+  const lights=scene.children.filter(light=>light.isSpotLight);
+  const station={x:2,y:-22.4,z:1};
+  update(station);
+  expect(lights[0].intensity).toBe(118);
+  expect(lights[0].position.toArray()).toEqual([2,-19.5,1]);
+  expect(lights[0].target.position.toArray()).toEqual([2,-24,1]);
+  const casters=()=>lights.filter(light=>light.castShadow);
+  expect(casters()).toEqual([]);
+  update(station,'low');
+  expect(casters()).toEqual([]);
+  update(station,'high');
+  expect(casters()).toEqual([lights[0]]);
+  expect(lights[0].shadow.needsUpdate).toBe(true);
+  lights[0].shadow.needsUpdate=false;
+  update(station,'ultra');
+  expect(casters()).toEqual([lights[0]]);
+  expect(lights[0].shadow.needsUpdate).toBe(false);
+  update({x:2,y:-22.4,z:10},'ultra');
+  expect(casters()).toEqual([lights[0]]);
+  expect(lights[0].shadow.needsUpdate).toBe(true);
+  update({x:2,y:1.6,z:1},'high');
+  expect(lights[0].intensity).toBe(46);
+  expect(lights[0].target.position.toArray()).toEqual([3,0,1]);
+  expect(casters()).toEqual([]);
+  update({x:2,y:3028,z:1},'ultra');
+  expect(lights.every(light=>light.intensity===0)).toBe(true);
+});
+
 test('render wet road reflections and suspend captures in dry, low quality and underground views',async({page})=>{
   const faults=[];
   page.on('pageerror',error=>faults.push(error.message));

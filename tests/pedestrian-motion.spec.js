@@ -3,6 +3,7 @@ import * as T from 'three';
 import {advanceGait,ankleHeight,pedestrianBob,sampleGait} from '../src/pedestrian-motion.js';
 import {pedestrianSpecies} from '../src/pedestrian-models.js';
 import {makeMobility} from '../src/mobility.js';
+import {airStationAisle,onAirStationAisle} from '../src/deep-infrastructure.js';
 
 test('the walk cycle supports the body, lifts the swing foot and respects segment lengths',()=>{
   let maxClearance=0,minAnkle=Infinity;
@@ -56,5 +57,25 @@ test('jointed street and underground rigs fit their instance buffers at every qu
     expect(withinCapacity).toBe(true);
     expect(materialsIntact).toBe(true);
     expect(visible).toBeGreaterThan(150);
+  }finally{mobility.dispose();}
+});
+
+test('moving residents keep foot contact above the raised air station plates',()=>{
+  const scene=new T.Scene(),mobility=makeMobility(scene,T);
+  const shadows=scene.getObjectByName('Pedestrian contact shadows');
+  const matrix=new T.Matrix4(),position=new T.Vector3();
+  let samples=0;
+  try{
+    for(let frame=0;frame<250;frame++){
+      mobility.update(17,28,'high',frame*.1,.1,false,-24);
+      for(let i=0;i<shadows.count;i++){
+        shadows.getMatrixAt(i,matrix);position.setFromMatrixPosition(matrix);
+        if(!onAirStationAisle(position.x,position.z))continue;
+        expect(position.y).toBeGreaterThan(airStationAisle.y);
+        expect(position.y).toBeLessThan(airStationAisle.y+.01);
+        samples++;
+      }
+    }
+    expect(samples).toBeGreaterThan(20);
   }finally{mobility.dispose();}
 });

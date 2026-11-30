@@ -2,8 +2,10 @@
 import {blockSpan,createCrosswalks,crossingAtCorner,junctionKey,placeOnCrosswalk,sidewalkPose,vehicleHold} from './crosswalks.js';
 import {createDeepResidents,stepResident} from './deep-residents.js';
 import {createPedestrianModels} from './pedestrian-models.js';
-import {advanceGait,pedestrianBob,sampleGait} from './pedestrian-motion.js';
+import {advanceGait,ankleHeight,pedestrianBob,sampleGait} from './pedestrian-motion.js';
 import {makePassageCrowds} from './ward-passages.js';
+import {airStationAisle,onAirStationAisle} from './deep-infrastructure.js';
+import {createContactMaterial} from './contact-shadows.js';
 
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
@@ -220,8 +222,8 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     dummy.position.set(x,y,z);dummy.rotation.set(0,yaw,0);dummy.scale.set(sx,sy,sz);
     dummy.updateMatrix();return dummy.matrix;
   }
-  function joint(parent,x,y,z,rx=0,rz=0,stretch=1) {
-    local.position.set(x,y,z);local.rotation.set(rx,0,rz);local.scale.set(1,stretch,1);
+  function joint(parent,x,y,z,rx=0,rz=0,stretch=1,width=1) {
+    local.position.set(x,y,z);local.rotation.set(rx,0,rz);local.scale.set(width,stretch,width);
     local.updateMatrix();return transform.multiplyMatrices(parent,local.matrix);
   }
   function kitObject(pair) {
@@ -280,6 +282,13 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
   const spill=new T.InstancedMesh(spillGeometry,spillMaterial,520);
   spill.frustumCulled=false;spill.count=0;root.add(spill);
   const spillBatch={meshes:[spill],count:0};batches.push(spillBatch);
+  const shoeShadowMaterial=createContactMaterial(T,{oval:true});
+  const shoeShadowGeometry=new T.PlaneGeometry(.201,.364).rotateX(-Math.PI/2);
+  const shoeShadows=new T.InstancedMesh(shoeShadowGeometry,shoeShadowMaterial,640);
+  shoeShadows.name='Pedestrian contact shadows';
+  shoeShadows.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  shoeShadows.frustumCulled=false;shoeShadows.count=0;shoeShadows.renderOrder=2;root.add(shoeShadows);
+  const footContacts={meshes:[shoeShadows],count:0};batches.push(footContacts);
   function lightPool(m,w,z){
     for(const side of [-1,1])instance(spillBatch,joint(m,side*w*.61,.032,z+4));
   }
@@ -577,6 +586,9 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       instance(parts.upper,joint(matrix,hipX,hipY,0,gait.hipPitch));
       instance(parts.lower,joint(matrix,hipX,gait.kneeY,gait.kneeZ,gait.shinPitch));
       instance(parts.boot,joint(matrix,hipX,gait.ankleY,gait.ankleZ));
+      const contact=(1-T.MathUtils.smoothstep(gait.ankleY-ankleHeight,.022,.075))*
+        (1-T.MathUtils.smoothstep(distance,jointRadius-4,jointRadius));
+      if(contact>0)instance(footContacts,joint(matrix,hipX,.002,gait.ankleZ+.047,0,0,1,Math.sqrt(contact)));
       instance(parts.sleeve,joint(matrix,shoulderX,shoulderY,0,gait.shoulderPitch));
       const elbowY=shoulderY-.30*Math.cos(gait.shoulderPitch),elbowZ=-.30*Math.sin(gait.shoulderPitch);
       instance(parts.forearm,joint(matrix,shoulderX,elbowY,elbowZ,gait.shoulderPitch+gait.elbowPitch));
@@ -598,7 +610,8 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       }
       const distance=Math.hypot(person.x-x,person.z-z);
       if(distance>119)continue;
-      renderPerson(person,variant,floor+.015,distance,q,person.moving,time,dt);
+      const ground=onAirStationAisle(person.x,person.z)?airStationAisle.y+.004:floor+.015;
+      renderPerson(person,variant,ground,distance,q,person.moving,time,dt);
       residentCount++;
     }
     scene.userData.coronaeDoorVisitors=residentPatrons;
@@ -704,6 +717,7 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     scene.remove(root,car);delete scene.userData.coronaeDoorVisitors;
     const geometries=new Set();const collect=o=>o.traverse(n=>{if(n.geometry)geometries.add(n.geometry);if(n.isInstancedMesh)n.dispose();});
     collect(root);collect(car);for(const g of geometries)g.dispose();surface.dispose();emission.dispose();spillMaterial.dispose();lightMap.dispose();
+    shoeShadowMaterial.alphaMap.dispose();shoeShadowMaterial.dispose();
   }
   function audibleVehicles(p,quality){
     if(p.y< -3)return null;

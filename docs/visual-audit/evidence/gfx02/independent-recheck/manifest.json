@@ -1,0 +1,2210 @@
+{
+  "url": "http://127.0.0.1:4194/",
+  "capturedAt": "2026-11-30T21:24:09.355Z",
+  "captures": [
+    {
+      "file": "1-clear-bench-match.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 26,
+        "time": 0.94,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 261,
+        "triangles": 182714,
+        "fps": 13,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-pasaj-kiosk.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.0556799999995,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 150,
+        "time": 3.4797999999999965,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 255,
+        "triangles": 203921,
+        "fps": 30,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.0556799999995,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-station-intake.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.04940000000002,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 471,
+        "time": 9.017400000071545,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 122,
+        "triangles": 68128,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.04940000000002,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-station-intake-motion.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.04940000000002,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 499,
+        "time": 9.484000000071541,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 122,
+        "triangles": 68128,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.04940000000002,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-22.00.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1480,
+        "time": 25.83330000007124,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72046,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 4
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-22.52.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1512,
+        "time": 26.366600000071216,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72044,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-23.04.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1543,
+        "time": 26.883200000071188,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72046,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-23.56.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1573,
+        "time": 27.383300000071177,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72044,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-24.08.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1604,
+        "time": 27.899800000071156,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72046,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-24.60.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1637,
+        "time": 28.449900000071132,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72046,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-25.12.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1668,
+        "time": 28.9665000000711,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 72044,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-25.64.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1699,
+        "time": 29.48320000007107,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 71686,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-26.16.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1730,
+        "time": 29.999800000071048,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 133,
+        "triangles": 71684,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 2
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-26.68.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1760,
+        "time": 30.49980000007103,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 138,
+        "triangles": 71978,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-27.20.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1793,
+        "time": 31.049700000071024,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 138,
+        "triangles": 71976,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-27.72.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1824,
+        "time": 31.56640000007102,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 138,
+        "triangles": 71974,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-28.24.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1854,
+        "time": 32.066400000071006,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 138,
+        "triangles": 71978,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "1-clear-medium-crossing-28.76.jpg",
+      "quality": 1,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 32.16908,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 1886,
+        "time": 32.59970000007103,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 138,
+        "triangles": 71976,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 32.16908,
+          "yaw": -0.1344073464102068,
+          "pitch": -0.272,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 3
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-bench-match.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 21,
+        "time": 0.7034000000000001,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 17,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-bench-oblique-near.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 28,
+        "time": 0.8201,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 21,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -1.007762469683603,
+          "pitch": -0.162,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-bench-oblique-far.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 35,
+        "time": 0.9368000000000004,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 27,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.819762469683603,
+          "pitch": -0.098,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-pasaj-kiosk.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.05567999999961,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 149,
+        "time": 3.261000000023841,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 38,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.05567999999961,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-station-intake.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 457,
+        "time": 8.788200000000026,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-station-intake-motion.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 486,
+        "time": 9.271500000000016,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-0.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 497,
+        "time": 9.454800000000017,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-1.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 514,
+        "time": 9.73820000000001,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-2.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 532,
+        "time": 10.038100000000005,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-3.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 550,
+        "time": 10.338199999999999,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-4.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 567,
+        "time": 10.621399999999998,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-5.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 585,
+        "time": 10.921499999999993,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-6.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 601,
+        "time": 11.188099999999988,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-7.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 619,
+        "time": 11.488099999999982,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-8.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 637,
+        "time": 11.788099999999975,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-clear-high-crossing-9.jpg",
+      "quality": 2,
+      "weather": "clear",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.07639999999997,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 655,
+        "time": 12.088099999999969,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.07639999999997,
+          "yaw": 3.257592653589793,
+          "pitch": -0.27,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-heavy-bench-match.jpg",
+      "quality": 2,
+      "weather": "heavy",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 21,
+        "time": 0.57,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 34,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 8
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-heavy-bench-oblique-near.jpg",
+      "quality": 2,
+      "weather": "heavy",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 29,
+        "time": 0.7034000000000001,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 40,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -1.007762469683603,
+          "pitch": -0.162,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 11
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-heavy-bench-oblique-far.jpg",
+      "quality": 2,
+      "weather": "heavy",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 37,
+        "time": 0.8367000000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 45,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.819762469683603,
+          "pitch": -0.098,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 13
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "file": "2-heavy-pasaj-kiosk.jpg",
+      "quality": 2,
+      "weather": "heavy",
+      "warnings": [],
+      "errors": [],
+      "bundles": [
+        "/assets/game-BjPRXJSn.js"
+      ],
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.0393599999998,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 162,
+        "time": 2.993300000023842,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 51,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.0393599999998,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 56
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import {passageStop,wardPassages} from './ward-passages.js';
 import {buildWardStreetKits} from './ward-street-kit.js';
 import {mappedSurface} from './scanned-surfaces.js';
 import {elevatedDecks} from './elevated-decks.js';
+import {createContactMaterial} from './contact-shadows.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -108,10 +109,11 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   const palette={
     steel:['#465966',.54,.65], panel:['#233843',.55,.35], concrete:['#697178',.86,.08],
     dark:['#18232c',.72,.25], brass:['#b18b59',.4,.67], ivory:['#abb6ac',.45,.21],
-    wood:['#845d40',.75,.1], brick:['#6c534a',.84,.1], rubber:['#273036',.87,.06],
+    wood:['#845d40',.75,.1], brick:['#6c534a',.84,.1], rubber:['#273036',.87,.06], zinc:['#879491',.69,.42],
     sage:['#3c6a5f',.65,.1], rose:['#975759',.53,.29], leaf:['#34635a',.93,.04],
     cyan:['#70f9f3',.31,.14,1.75], amber:['#ffc878',.36,.1,1.5], red:['#ff6458',.35,.1,1.45],
-    pink:['#ff86b9',.38,.1,1.5], white:['#def3ff',.36,.08,1.3], blue:['#79b1f1',.36,.12,1.5]
+    pink:['#ff86b9',.38,.1,1.5], white:['#def3ff',.36,.08,1.3], blue:['#79b1f1',.36,.12,1.5],
+    lens:['#448f95',.46,.05,.71], lensFrost:['#81b2bc',.51,.03,.76],
   };
   function mat(id) {
     if(!materials.has(id)){
@@ -130,15 +132,15 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     }
     return regions.get(key);
   }
-  function part(x,y,z,w,h,d,m,geo=cube,ax=0,ay=0,az=0) {
+  function part(x,y,z,w,h,d,m,geo=cube,ax=0,ay=0,az=0,cast=false) {
     const region=zone(x,z,y);
-    const key=region.g.uuid+':'+geo.uuid+':'+m.uuid;
-    if(!packets.has(key))packets.set(key,{geo,m,region,matrices:[]});
+    const key=region.g.uuid+':'+geo.uuid+':'+m.uuid+':'+cast;
+    if(!packets.has(key))packets.set(key,{geo,m,region,cast,matrices:[]});
     dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(ax,ay,az);dummy.updateMatrix();
     packets.get(key).matrices.push(dummy.matrix.clone());
   }
-  function box(x,y,z,w,h,d,m,solid=false) {
-    part(x,y,z,w,h,d,mat(m));
+  function box(x,y,z,w,h,d,m,solid=false,cast=false) {
+    part(x,y,z,w,h,d,mat(m),cube,0,0,0,cast);
     if(solid)solids.push({x,z,w,h,d,y});
   }
   function cyl(x,y,z,w,h,d,m,ax=0,az=0) {
@@ -161,8 +163,16 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     part(x,y,z,w,h,1,labels.get(key),signPlane,0,rotation,0);
   }
   const signPlane=new T.PlaneGeometry(1,1);
+  const contactMaterial=createContactMaterial(T);
+  function contact(x,y,z,w,d){
+    const spread=Math.min(.9,Math.max(.15,Math.min(w,d)*.56));
+    part(x,y+.006,z,w+spread,d+spread,1,contactMaterial,signPlane,-Math.PI/2);
+  }
   const pools=new Map();
-  const lightFixtures=[];
+  const lightFixtures=[], practicals=[];
+  function practical(x,y,z,floor,color,intensity,{targetX=x,targetZ=z,angle=Math.PI*.29,shadow=false}={}){
+    practicals.push({x,y,z,floor,color,intensity,targetX,targetZ,angle,shadow});
+  }
   function lampPool(x,z,w,d,color,y=0) {
     lightFixtures.push({x,y:y+3.2,z,color:palette[color][0],intensity:39});
     if(!pools.has(color)){
@@ -185,8 +195,16 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   }
   function safetyRail(x,z,y,len,alongX) {
     const w=alongX?len:.16,d=alongX?.16:len;
-    box(x,y+1.07,z,w,.14,d,'steel',true);box(x,y+.56,z,w,.09,d,'brass');
-    for(let s=-len/2+.25;s<len/2;s+=3.7)box(x+(alongX?s:0),y+.54,z+(alongX?0:s),.14,1.08,.14,'steel');
+    const enclosed=y<-4;
+    box(x,y+1.07,z,w,.14,d,'steel',true,enclosed);box(x,y+.56,z,w,.09,d,'brass',false,enclosed);
+    for(let s=-len/2+.25;s<len/2;s+=3.7){
+      const px=x+(alongX?s:0),pz=z+(alongX?0:s);
+      box(px,y+.54,pz,.14,1.08,.14,'steel',false,enclosed);
+      if(enclosed){
+        box(px,y+.051,pz,.24,.09,.24,'steel',false,true);
+        contact(px,y+.008,pz,.24,.24);
+      }
+    }
   }
 
   // A repeating service network along the arterials. Decorative instances are
@@ -402,29 +420,43 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   for(const z of [20,37,71])part(18.7,.019,z,6.8,6.8,1,wayfinding,signPlane,-Math.PI/2);
   for(const [z,theme] of [[20,'cyan'],[38,'amber'],[67,'cyan']]){
     const x=14.75;
-    box(x,.24,z,1.55,.48,3.6,'dark',true);
-    box(x,.54,z,.91,.15,3.04,'steel');
-    box(x+.46,.88,z,.15,.53,3.04,'panel',true);
-    box(x+.08,.19,z,1.31,.085,3.11,theme);
-    lampPool(x+1.1,z,5.2,6,theme);
+    for(const end of [-1,1]){
+      const foot=z+end*1.23;
+      box(x,.032,foot,1.28,.064,.31,'dark',false,true);
+      box(x,.246,foot,.81,.43,.19,'steel',false,true);
+      part(x+.43,.66,foot,.12,.82,.14,mat('steel'),cube,0,0,-.14,true);
+      contact(x,.004,foot,1.28,.31);
+      for(const side of [-1,1])cyl(x+side*.49,.071,foot,.094,.022,.094,'brass');
+    }
+    box(x,.435,z,1.36,.14,3.6,'dark',true,true);
+    for(let slat=0;slat<7;slat++){
+      box(x-.56+slat*.18,.52,z,.164,.05,3.42,'panel',false,true);
+    }
+    for(const band of [0,1,2]){
+      box(x+.461+band*.023,.68+band*.146,z,.065,.132,3.34,'panel',true,true);
+    }
+    box(x-.659,.451,z,.051,.048,3.12,'steel');
+    box(x-.683,.443,z,.018,.020,2.91,theme);
   }
   for(const z of [25,70]){
     const x=23;
-    box(x,.25,z,1.75,.5,2.2,'dark',true);
-    box(x,1.11,z,.56,1.32,.72,'steel',true);
-    box(x,2.55,z,.54,1.65,3.3,'panel',true);
+    box(x,.25,z,1.75,.5,2.2,'dark',true,true);
+    box(x,1.11,z,.56,1.32,.72,'steel',true,true);
+    box(x,2.55,z,.54,1.65,3.3,'panel',true,true);
     box(x-.29,3.42,z,.08,.10,3.33,'cyan');
     panel(x-.28,2.57,z,3.09,1.33,'EMTEKK','ALGI DENETİMDİR   /   PERCEPTION IS CONTROL','cyan',-Math.PI/2);
     panel(x+.28,2.57,z,3.09,1.33,'MERCEK','IMPLANTS   /   PERCEPTION SALONS','cyan',Math.PI/2);
-    lampPool(x-.8,z,7,7,'cyan');
+    contact(x,.004,z,1.75,2.2);
+    practical(x-.35,3.36,z,0,0x81d0dd,46,{targetX:x-1.75});
   }
   for(const z of [13,46,74]){
     const x=13.55;
-    box(x,.16,z,.57,.32,.57,'dark',true);
+    box(x,.16,z,.57,.32,.57,'dark',true,true);
     cyl(x,1.65,z,.19,3.02,.19,'steel');
     box(x+.32,3.09,z,.82,.18,.22,'panel');
     box(x+.68,3.05,z,.27,.21,.28,'steel');
     box(x+.83,3.05,z,.055,.14,.17,'cyan');
+    contact(x,.004,z,.57,.57);
   }
   // Outer wards announce themselves along the actual pedestrian approach.
   for(const ward of [
@@ -451,7 +483,7 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     }
   }
   const laneTexture=servicePaving(T),laneMaterials=[];
-  buildWardStreetKits({box,cyl,panel,lampPool,fixture(kind,x,y,z,yaw,scale){
+  buildWardStreetKits({box,cyl,panel,practical,contact,fixture(kind,x,y,z,yaw,scale){
     const source=scannedProps[kind];
     if(!source)return;
     const prop=source.clone();
@@ -464,6 +496,7 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     if(kind==='cabinet'){
       const bounds=new T.Box3().setFromObject(prop),centre=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
       solids.push({x:centre.x,y:centre.y,z:centre.z,w:size.x,h:size.y,d:size.z});
+      contact(centre.x,.012,centre.z,size.x,size.z);
     }
   },paving(ward,x,z,w,d){
     const map=laneTexture.clone();
@@ -547,12 +580,19 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   part(0,deep+.008,0,180,180,1,deepFinish,signPlane,-Math.PI/2);
   const grip=deepPaving.clone();grip.repeat.set(1.6,11);
   const gripMaterials=new Map();
-  function gripPlate(x,y,z,w,d){
-    const key=`${w}:${d}`;
+  function gripPlate(x,y,z,w,d,matte=false){
+    const key=`${w}:${d}:${matte}`;
     if(!gripMaterials.has(key)){
       const plates=mappedSurface(T,surfaces.steel,w,d,{metal:true});
-      gripMaterials.set(key,new T.MeshStandardMaterial({map:grip,bumpMap:plates.map?null:grip,bumpScale:.032,
-        color:0x9ca8ad,roughness:.81,metalness:.68,...plates}));
+      const material=new T.MeshStandardMaterial({map:grip,bumpMap:plates.map?null:grip,bumpScale:.032,
+        color:0x9ca8ad,roughness:.81,metalness:.68,...plates});
+      if(matte)material.onBeforeCompile=shader=>{
+        shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+          #include <roughnessmap_fragment>
+          roughnessFactor = mix(0.57, 0.90, roughnessFactor);
+        `);
+      };
+      gripMaterials.set(key,material);
     }
     part(x,y,z,w,d,1,gripMaterials.get(key),signPlane,-Math.PI/2);
   }
@@ -633,12 +673,12 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     solids.push({x,z:73,y:-21.1,w:6.2,h:5.6,d:6.2});
     box(x,-21,69.8,1.1,1.35,.2,'panel');box(x,-20.91,69.67,.76,.57,.08,'amber');
   }
-  function rotor(x,y,z,r,yaw,speed){
+  function rotor(x,y,z,r,yaw,speed,finish='steel'){
     const frame=new T.Group(),hub=new T.Group();
     frame.position.set(x,y,z);frame.rotation.y=yaw;frame.add(hub);zone(x,z,y).g.add(frame);
     for(let i=0;i<6;i++){
       const angle=i*Math.PI/3;
-      const blade=new T.Mesh(cube,mat('steel'));
+      const blade=new T.Mesh(cube,mat(finish));
       blade.scale.set(r*.28,r*.55,.09);blade.rotation.z=angle-.3;
       blade.position.set(-Math.sin(angle)*r*.56,Math.cos(angle)*r*.56,0);hub.add(blade);
     }
@@ -651,7 +691,7 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     cyl(x,-19.2,87.4,5.2,1.1,5.2,'dark',Math.PI/2);
     rotor(x,-19.2,86.75,2.21,Math.PI,-(.95+i*.12));
   }
-  buildDeepInfrastructure({box,cyl,panel,lampPool,safetyRail,rotor,gripPlate});
+  buildDeepInfrastructure({box,cyl,panel,lampPool,practical,contact,safetyRail,rotor,gripPlate});
   rooms.push(airStation);
   const archive=createSurveillanceArchive(T);
   const smokedGlass=new T.MeshStandardMaterial({color:0x459993,opacity:.22,transparent:true,
@@ -765,9 +805,12 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     }
   }
 
-  for(const {geo,m,region,matrices} of packets.values()){
+  for(const {geo,m,region,cast,matrices} of packets.values()){
     const mesh=new T.InstancedMesh(geo,m,matrices.length);
-    matrices.forEach((mx,i)=>mesh.setMatrixAt(i,mx));mesh.computeBoundingSphere();mesh.receiveShadow=true;
+    matrices.forEach((mx,i)=>mesh.setMatrixAt(i,mx));mesh.computeBoundingSphere();
+    const isContact=m===contactMaterial;
+    mesh.receiveShadow=!isContact;mesh.castShadow=cast;
+    if(isContact)mesh.renderOrder=2;
     region.g.add(mesh);
   }
   packets.clear();
@@ -841,12 +884,12 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     if(a?.archive)archive.next();
     return null;
   }
-  const streetLights=createStreetLights(scene,T,lightFixtures);
+  const streetLights=createStreetLights(scene,T,lightFixtures,practicals);
   let previous=0;
   function update(x,z,quality,time,y=0,weather='light') {
     updateRail(x,y,z,time);
     updateHarbour(x,z,y,time,weather);
-    streetLights({x,y:y+1.6,z});
+    streetLights({x,y:y+1.6,z},quality);
     archive.update(inRoom(archiveRoom,x,z,y),time);
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;

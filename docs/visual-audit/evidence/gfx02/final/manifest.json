@@ -1,0 +1,912 @@
+{
+  "version": 1,
+  "capturedAt": "2026-11-30T21:23:10.844Z",
+  "url": "http://127.0.0.1:4194/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "db451f531b4c3f6df6e53118bc0b4814343b816a",
+  "dirty": true,
+  "views": [
+    {
+      "id": "heavy-rain",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "rain",
+        "reflections",
+        "road-markings"
+      ],
+      "weather": "heavy",
+      "quality": 2,
+      "errors": [],
+      "warnings": [],
+      "file": "heavy-rain.jpg",
+      "sha256": "0bc1a908e4e4f6de558dd650ec97dad84ef87aa724a92d9a6a40e57ec53a05cf",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 18,
+        "time": 0.8033000000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 10,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -2.143762469683603,
+          "pitch": 0.38,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 3
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      }
+    },
+    {
+      "id": "eye-furniture-1",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "bench",
+        "kiosk",
+        "surface-contact"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "look": [
+        -615,
+        255
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "eye-furniture-1.jpg",
+      "sha256": "bde9a2798f20a25dd9c617ed90d9e5a1203443ba8bff1eb23dc3e7536761c9b0",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 18,
+        "time": 0.6033000000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 261,
+        "triangles": 183322,
+        "fps": 14,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      }
+    },
+    {
+      "id": "pasaj-fixtures-1",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optics-kiosk",
+        "canopy",
+        "practical-lighting"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "walk": 9,
+      "look": [
+        365,
+        125
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "pasaj-fixtures-1.jpg",
+      "sha256": "18e54ebb8caa2838376df59904ad53c8ef66d9cb1b59d71df80c6ba844289072",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.0556799999999,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 125,
+        "time": 2.671799999976158,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 255,
+        "triangles": 204109,
+        "fps": 33,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.0556799999999,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      }
+    },
+    {
+      "id": "station-practicals-1",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "air-recycling-machinery",
+        "steel-aisle",
+        "practical-lighting"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "walk": 46,
+      "sprint": true,
+      "look": [
+        166,
+        112
+      ],
+      "motion": true,
+      "errors": [],
+      "warnings": [],
+      "file": "station-practicals-1.jpg",
+      "sha256": "bf922a5fa821d35a23d54414ee04980e4b48b82938440d0e8e32afc95a52189a",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.046700000000023,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 331,
+        "time": 5.9049000000238605,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 115,
+        "triangles": 62002,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.046700000000023,
+          "yaw": 2.8095926535897933,
+          "pitch": -0.224,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      },
+      "followup": {
+        "file": "station-practicals-1-followup.jpg",
+        "sha256": "b4c8a14136783d32a2a91bb13c5ed684293862e4fb7c53c127d4b4ebf4f22c41",
+        "state": {
+          "x": 17,
+          "y": -24,
+          "z": 27.046700000000023,
+          "driving": false,
+          "speed": 0,
+          "interior": "Hava Devir İstasyonu",
+          "frames": 416,
+          "time": 7.321500000023876,
+          "buildings": 1984,
+          "architectureVisible": false,
+          "calls": 115,
+          "triangles": 62002,
+          "fps": 60,
+          "camera": {
+            "x": 17,
+            "y": -22.29,
+            "z": 27.046700000000023,
+            "yaw": 2.8095926535897933,
+            "pitch": -0.224,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 0,
+            "walking": 0,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 23,
+            "indoors": 7
+          },
+          "passagePedestrians": 0,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "station-intake-1",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "fan-guard",
+        "rail-footing",
+        "local-shadow"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "walk": 46,
+      "sprint": true,
+      "look": [
+        946,
+        90
+      ],
+      "motion": true,
+      "errors": [],
+      "warnings": [],
+      "file": "station-intake-1.jpg",
+      "sha256": "8a23c3bacc13431d527c3b30845fb556698b5f559345ac8bdeb26d6e8335f411",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.04850000000001,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 331,
+        "time": 5.9177000000000195,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 122,
+        "triangles": 68128,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.04850000000001,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      },
+      "followup": {
+        "file": "station-intake-1-followup.jpg",
+        "sha256": "5509b5a214397b3a0991b5094c792a1783e7f9eea0e68cdfb0376407b93af449",
+        "state": {
+          "x": 17,
+          "y": -24,
+          "z": 27.04850000000001,
+          "driving": false,
+          "speed": 0,
+          "interior": "Hava Devir İstasyonu",
+          "frames": 416,
+          "time": 7.334300000000034,
+          "buildings": 1984,
+          "architectureVisible": false,
+          "calls": 122,
+          "triangles": 68128,
+          "fps": 60,
+          "camera": {
+            "x": 17,
+            "y": -22.29,
+            "z": 27.04850000000001,
+            "yaw": 1.249592653589793,
+            "pitch": -0.18,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 0,
+            "walking": 0,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 23,
+            "indoors": 7
+          },
+          "passagePedestrians": 0,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "eye-furniture-2",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "bench",
+        "kiosk",
+        "surface-contact"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "look": [
+        -615,
+        255
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "eye-furniture-2.jpg",
+      "sha256": "21babd56c30ca3fe19b5c32b18359f716a5967457e96fdb39e26a422f927f0bb",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 18,
+        "time": 0.62,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 29,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -0.9137624696836029,
+          "pitch": -0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      }
+    },
+    {
+      "id": "pasaj-fixtures-2",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optics-kiosk",
+        "canopy",
+        "practical-lighting"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 9,
+      "look": [
+        365,
+        125
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "pasaj-fixtures-2.jpg",
+      "sha256": "a40836fd7b3b88312c0ef575fb2a67914010b9b2af04b5ac908783c23336ba2e",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.0551999999998,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 125,
+        "time": 2.653299999952314,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 35,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.0551999999998,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      }
+    },
+    {
+      "id": "station-practicals-2",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "air-recycling-machinery",
+        "steel-aisle",
+        "practical-lighting"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 46,
+      "sprint": true,
+      "look": [
+        166,
+        112
+      ],
+      "motion": true,
+      "errors": [],
+      "warnings": [],
+      "file": "station-practicals-2.jpg",
+      "sha256": "11ed6e6d9ef344aaeee59a591421592e1d34ebc09233fb771a4cbaf693d375df",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.078199999999992,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 319,
+        "time": 5.923999999976174,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.078199999999992,
+          "yaw": 2.8095926535897933,
+          "pitch": -0.224,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      },
+      "followup": {
+        "file": "station-practicals-2-followup.jpg",
+        "sha256": "e86c0f04391a74479be6a53f2433f76e054b11110532fa6c8329485de514b4ab",
+        "state": {
+          "x": 17,
+          "y": -24,
+          "z": 27.078199999999992,
+          "driving": false,
+          "speed": 0,
+          "interior": "Hava Devir İstasyonu",
+          "frames": 403,
+          "time": 7.323999999976194,
+          "buildings": 1984,
+          "architectureVisible": false,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 17,
+            "y": -22.29,
+            "z": 27.078199999999992,
+            "yaw": 2.8095926535897933,
+            "pitch": -0.224,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 0,
+            "walking": 0,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 30,
+            "indoors": 7
+          },
+          "passagePedestrians": 0,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "station-intake-2",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "fan-guard",
+        "rail-footing",
+        "local-shadow"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 46,
+      "sprint": true,
+      "look": [
+        946,
+        90
+      ],
+      "motion": true,
+      "errors": [],
+      "warnings": [],
+      "file": "station-intake-2.jpg",
+      "sha256": "79c32bf3475f2b74e95aec0be4054cc8e520ed5ccdd14abbf1ecf974d762c244",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.04850000000001,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 328,
+        "time": 5.9012000000477025,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 17,
+          "y": -22.29,
+          "z": 27.04850000000001,
+          "yaw": 1.249592653589793,
+          "pitch": -0.18,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 30,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BjPRXJSn.js"
+      },
+      "followup": {
+        "file": "station-intake-2-followup.jpg",
+        "sha256": "e035676570e65052c705d3849bdba559a6d9fa0c2b472b7e255276ee221e0cd4",
+        "state": {
+          "x": 17,
+          "y": -24,
+          "z": 27.04850000000001,
+          "driving": false,
+          "speed": 0,
+          "interior": "Hava Devir İstasyonu",
+          "frames": 413,
+          "time": 7.317900000047717,
+          "buildings": 1984,
+          "architectureVisible": false,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 17,
+            "y": -22.29,
+            "z": 27.04850000000001,
+            "yaw": 1.249592653589793,
+            "pitch": -0.18,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 0,
+            "walking": 0,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 30,
+            "indoors": 7
+          },
+          "passagePedestrians": 0,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -17,6 +17,23 @@ import {environment,ambience} from './environment.js';
 const easeLift=u=>u*u*(3-2*u);
 const standingEye=1.71;
 
+export function postProcessSampleCount(supported){
+  return supported?.includes(4)?4:supported?.includes(2)?2:0;
+}
+
+function createComposer(renderer,scene,camera){
+  const gl=renderer.getContext();
+  const supported=gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES);
+  const target=new T.WebGLRenderTarget(1,1,{
+    type:T.HalfFloatType,samples:postProcessSampleCount(supported),resolveDepthBuffer:false,
+  });
+  const composer=new EffectComposer(renderer,target);
+  composer.addPass(new RenderPass(scene,camera));
+  composer.addPass(new UnrealBloomPass(new T.Vector2(1,1),.19,.32,1.12));
+  composer.addPass(new OutputPass());
+  return composer;
+}
+
 export async function createGame(host,settings,onHud){
   const [surfaces,props]=await Promise.all([loadScannedSurfaces(T),loadScannedProps()]);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -24,17 +41,17 @@ export async function createGame(host,settings,onHud){
   renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(74,1,.12,12000);
   camera.rotation.order='YXZ';
-  const env=environment(scene,renderer),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
+  const hdr=renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float');
+  const env=environment(scene,renderer,hdr),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
   const mob=makeMobility(scene,T,streets.undergroundVenues);
   const roadReflections=streets.roadReflections;
-  const composer=new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new T.Vector2(1,1),.19,.32,1.12));composer.addPass(new OutputPass());
+  const composer=hdr?createComposer(renderer,scene,camera):null;
   const sound=ambience(),keys=new Set(),p=new T.Vector3(),end=new T.Vector3(),start=new T.Vector3();
   let yaw=-2.34,pitch=.15,vy=0,speed=0,driving=false,ride=null,active=false,t=0,last=0,dtAvg=.017,hudClock=0,quality=-1,scale=1,resizeDue=true,frames=0,interior='',grounded=true;
   const qualities=['low','medium','high','ultra'];
   function travel(stop){if(ride)ride.moveCabin(end.y);p.set(stop.x,stop.y,stop.z);vy=speed=0;ride=null;driving=false;yaw=Math.atan2(stop.x-(stop.lookX??50),stop.z-(stop.lookZ??50));pitch=stop.y<0?0:.13;grounded=true}
   travel({...streets.spawn,x:9.7,z:24});pitch=.38;
-  function resize(){const q=settings.quality;scale=Math.min(devicePixelRatio,[.8,1,1.25,1.5][q]);renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false);composer.setPixelRatio(scale);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();quality=q;resizeDue=false}
+  function resize(){const q=settings.quality;scale=Math.min(devicePixelRatio,[.8,1,1.25,1.5][q]);renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false);composer?.setPixelRatio(scale);composer?.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();quality=q;resizeDue=false}
   addEventListener('resize',()=>resizeDue=true);
   function blocked(x,z,r,y){return streets.blocked(x,z,r,y)||(y>=0&&arch.blocked(x,z,r,y))||mob.blocked(x,z,r,y)}
   function carNear(){return p.y<2&&p.y>=-.2&&p.distanceTo(mob.car.position)<4.8}
@@ -111,7 +128,7 @@ export async function createGame(host,settings,onHud){
     interior=streets.inside?.(p.x,p.z,p.y)||'';
     streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior,camera.rotation.y,settings.volume>0&&!interior?mob.audibleVehicles(p,q):null);
     roadReflections.update(renderer,scene,camera,{quality,weather:settings.weather,time:t,wallTime:now/1000,frameDuration:dtAvg,inside:interior});
-    if(quality>=2)composer.render();else renderer.render(scene,camera);
+    if(quality>=2&&composer)composer.render();else renderer.render(scene,camera);
     if(now>hudClock){hudClock=now+150;
       onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?(ride.elapsed<ride.callTime?'LIFT APPROACHING':'LIFT IN TRANSIT'):'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
   }

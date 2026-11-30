@@ -46,7 +46,7 @@ test('each market or courtyard circuit clears all ground-level structures and fu
   const fixtures=[];
   buildWardStreetKits({box(x,y,z,w,h,d,material,solid){
     if(solid&&y-h/2<1.72)fixtures.push({x,z,w,d});
-  },cyl(){},panel(){},lampPool(){},paving(){}});
+  },cyl(){},panel(){},practical(){},contact(){},paving(){}});
   const societies=makePassageCrowds();
   for(const [index,ward] of wardPassages.entries()){
     const solids=[...passageLots(ward),...fixtures];

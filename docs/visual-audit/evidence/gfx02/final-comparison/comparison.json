@@ -1,0 +1,78 @@
+{
+  "before": "2026-11-30T21:11:16.593Z",
+  "after": "2026-11-30T21:23:10.844Z",
+  "views": [
+    {
+      "id": "heavy-rain",
+      "file": "heavy-rain.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.010351593641571856,
+      "status": "comparable"
+    },
+    {
+      "id": "eye-furniture-1",
+      "file": "eye-furniture-1.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.031531925280400226,
+      "status": "comparable"
+    },
+    {
+      "id": "pasaj-fixtures-1",
+      "file": "pasaj-fixtures-1.jpg",
+      "positionDeltaMetres": 5.684341886080802e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.1082121600903736,
+      "status": "comparable"
+    },
+    {
+      "id": "station-practicals-1",
+      "file": "station-practicals-1.jpg",
+      "positionDeltaMetres": 0.0018000000000029104,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.1765957153231663,
+      "status": "comparable"
+    },
+    {
+      "id": "station-intake-1",
+      "file": "station-intake-1.jpg",
+      "positionDeltaMetres": 1.0658141036401503e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.10472257726135721,
+      "status": "comparable"
+    },
+    {
+      "id": "eye-furniture-2",
+      "file": "eye-furniture-2.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.033472189945937224,
+      "status": "comparable"
+    },
+    {
+      "id": "pasaj-fixtures-2",
+      "file": "pasaj-fixtures-2.jpg",
+      "positionDeltaMetres": 0.015840000000110876,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.11611136125231986,
+      "status": "comparable"
+    },
+    {
+      "id": "station-practicals-2",
+      "file": "station-practicals-2.jpg",
+      "positionDeltaMetres": 0.02970000000000894,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.2002678366819979,
+      "status": "comparable"
+    },
+    {
+      "id": "station-intake-2",
+      "file": "station-intake-2.jpg",
+      "positionDeltaMetres": 1.4210854715202004e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.10456855886387477,
+      "status": "comparable"
+    }
+  ]
+}

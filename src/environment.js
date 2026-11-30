@@ -3,14 +3,17 @@ import {platformSpeaker} from './platform-speaker.js';
 import {createStreetVapour} from './vapour.js';
 import {createSmogCanopy} from './smog-canopy.js';
 import {createAirStationAudio} from './air-station-audio.js';
+import {airStation} from './deep-infrastructure.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-export function environment(scene,renderer){
+export function environment(scene,renderer,hdr){
   const vapour=createStreetVapour(scene);
   const smogCanopy=createSmogCanopy(scene);
-  const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.05);
-  scene.environment=env.texture;scene.environmentIntensity=.32;room.dispose();pmrem.dispose();
+  if(hdr){
+    const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.05);
+    scene.environment=env.texture;scene.environmentIntensity=.32;room.dispose();pmrem.dispose();
+  }
   const hemi=new T.HemisphereLight(0xc1cffa,0x806b60,1.18);
   const moon=new T.DirectionalLight(0xcbd9ff,1.12);
   moon.position.set(-65,135,-55);moon.shadow.mapSize.set(1024,1024);
@@ -34,8 +37,12 @@ export function environment(scene,renderer){
     scene.fog.color.copy(target);
     scene.fog.density=deep?.022:nearFog*T.MathUtils.lerp(1,.23,aboveSmog);
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
-    hemi.intensity=deep?1.19:weather==='heavy'?1.08:1.18;
-    moon.intensity=deep?.92:weather==='heavy'?.61:weather==='smog'?.74:1.12;
+    const station=deep?
+      (1-T.MathUtils.smoothstep(Math.abs(p.x-airStation.x),airStation.w/2-3,airStation.w/2+3))*
+      (1-T.MathUtils.smoothstep(Math.abs(p.z-airStation.z),airStation.d/2-3,airStation.d/2+5)):0;
+    hemi.intensity=deep?T.MathUtils.lerp(1.19,.77,station):weather==='heavy'?1.08:1.18;
+    moon.intensity=deep?T.MathUtils.lerp(.92,.13,station):weather==='heavy'?.61:weather==='smog'?.74:1.12;
+    scene.environmentIntensity=T.MathUtils.lerp(.32,.19,station);
     moon.color.setHex(deep?0xffc4ae:0xcbd9ff);
     moon.position.set(p.x-65,p.y+135,p.z-55);moon.target.position.copy(p);
     const qualityShadow=quality>=2;moon.castShadow=qualityShadow;renderer.shadowMap.enabled=qualityShadow;
