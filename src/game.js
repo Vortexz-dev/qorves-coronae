@@ -10,18 +10,21 @@ import {makeMobility} from './mobility.js';
 import {makeStreets} from './streets.js';
 import {deepCeiling} from './deep-infrastructure.js';
 import {passageAt} from './ward-passages.js';
+import {loadScannedSurfaces} from './scanned-surfaces.js';
+import {loadScannedProps} from './scanned-props.js';
 import {environment,ambience} from './environment.js';
 
 const easeLift=u=>u*u*(3-2*u);
 const standingEye=1.71;
 
-export function createGame(host,settings,onHud){
+export async function createGame(host,settings,onHud){
+  const [surfaces,props]=await Promise.all([loadScannedSurfaces(T),loadScannedProps()]);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   host.replaceChildren(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(74,1,.12,12000);
   camera.rotation.order='YXZ';
-  const env=environment(scene,renderer),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower);
+  const env=environment(scene,renderer),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
   const mob=makeMobility(scene,T,streets.undergroundVenues);
   const roadReflections=streets.roadReflections;
   const composer=new EffectComposer(renderer);
@@ -130,6 +133,10 @@ export function createGame(host,settings,onHud){
     state(){
       return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,architectureVisible:arch.visible(),
         calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),
+        camera:{x:camera.position.x,y:camera.position.y,z:camera.position.z,
+          yaw:camera.rotation.y,pitch:camera.rotation.x,fov:camera.fov},
+        scannedSurfaces:Object.values(surfaces).filter(Boolean).length,
+        scannedProps:Object.values(props).filter(Boolean).length,
         liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),
         crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),passagePedestrians:mob.passageCount(),archive:streets.archiveState()};
     },

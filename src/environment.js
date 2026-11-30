@@ -11,11 +11,11 @@ export function environment(scene,renderer){
   const smogCanopy=createSmogCanopy(scene);
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.05);
   scene.environment=env.texture;scene.environmentIntensity=.32;room.dispose();pmrem.dispose();
-  const hemi=new T.HemisphereLight(0xbdcbf2,0x7a6256,1.6);
-  const moon=new T.DirectionalLight(0xffc4ae,2.25);
+  const hemi=new T.HemisphereLight(0xc1cffa,0x806b60,1.18);
+  const moon=new T.DirectionalLight(0xcbd9ff,1.12);
   moon.position.set(-65,135,-55);moon.shadow.mapSize.set(1024,1024);
   Object.assign(moon.shadow.camera,{left:-55,right:55,top:55,bottom:-55,far:300});
-  moon.shadow.normalBias=.18;scene.add(hemi,moon,moon.target);
+  moon.shadow.normalBias=.16;moon.shadow.bias=-.0002;moon.shadow.radius=2.2;scene.add(hemi,moon,moon.target);
   const sky=new T.Mesh(new T.SphereGeometry(9000,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{haze:{value:new T.Color(0x526574)}},vertexShader:'varying vec3 p; void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;uniform vec3 haze;void main(){vec3 dir=normalize(p);float h=smoothstep(-.07,.59,dir.y);gl_FragColor=vec4(mix(haze,vec3(.008,.015,.04),h),1.);
 #include <colorspace_fragment>
 }`}));
@@ -34,7 +34,9 @@ export function environment(scene,renderer){
     scene.fog.color.copy(target);
     scene.fog.density=deep?.022:nearFog*T.MathUtils.lerp(1,.23,aboveSmog);
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
-    hemi.intensity=deep?1.19:1.6;moon.intensity=deep?.92:2.25;
+    hemi.intensity=deep?1.19:weather==='heavy'?1.08:1.18;
+    moon.intensity=deep?.92:weather==='heavy'?.61:weather==='smog'?.74:1.12;
+    moon.color.setHex(deep?0xffc4ae:0xcbd9ff);
     moon.position.set(p.x-65,p.y+135,p.z-55);moon.target.position.copy(p);
     const qualityShadow=quality>=2;moon.castShadow=qualityShadow;renderer.shadowMap.enabled=qualityShadow;
     rain.visible=!deep&&p.y<900&&!inside&&(weather==='light'||weather==='heavy');

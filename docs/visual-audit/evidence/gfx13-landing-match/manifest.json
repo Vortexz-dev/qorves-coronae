@@ -1,0 +1,638 @@
+[
+  {
+    "label": "baseline",
+    "id": "middle",
+    "frame": "match",
+    "file": "baseline-middle-match.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991281342458382,
+      "y": 18,
+      "z": -15.762891740708326,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 52,
+      "time": 1.2277000000953673,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 269,
+      "triangles": 174652,
+      "fps": 35,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "id": "middle",
+    "frame": "pan-1",
+    "file": "baseline-middle-pan-1.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991281342458382,
+      "y": 18,
+      "z": -15.762891740708326,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 59,
+      "time": 1.3444000000953669,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 268,
+      "triangles": 175360,
+      "fps": 40,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "id": "middle",
+    "frame": "pan-2",
+    "file": "baseline-middle-pan-2.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991281342458382,
+      "y": 18,
+      "z": -15.762891740708326,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 65,
+      "time": 1.4443000000953672,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 262,
+      "triangles": 174204,
+      "fps": 44,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "id": "crown",
+    "frame": "match",
+    "file": "baseline-crown-match.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113275,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 113,
+      "time": 2.227900000095365,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 269,
+      "triangles": 170210,
+      "fps": 58,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "id": "crown",
+    "frame": "pan-1",
+    "file": "baseline-crown-pan-1.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113275,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 119,
+      "time": 2.3279000000953647,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 270,
+      "triangles": 172200,
+      "fps": 59,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "baseline",
+    "id": "crown",
+    "frame": "pan-2",
+    "file": "baseline-crown-pan-2.jpg",
+    "bundle": [
+      "/qorves-coronae/assets/game-kNcFpdA9.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113275,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 125,
+      "time": 2.4279000000953643,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 261,
+      "triangles": 169904,
+      "fps": 59,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 2
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "middle",
+    "frame": "match",
+    "file": "candidate-middle-match.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991295563283014,
+      "y": 18,
+      "z": -15.768171722015328,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 55,
+      "time": 1.2100000000000002,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 267,
+      "triangles": 174444,
+      "fps": 47,
+      "camera": {
+        "x": -16.991295563283014,
+        "y": 19.71,
+        "z": -15.768171722015328,
+        "yaw": -5.558899312570197,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "middle",
+    "frame": "pan-1",
+    "file": "candidate-middle-pan-1.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991295563283014,
+      "y": 18,
+      "z": -15.768171722015328,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 61,
+      "time": 1.3100000000000003,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 266,
+      "triangles": 175336,
+      "fps": 50,
+      "camera": {
+        "x": -16.991295563283014,
+        "y": 19.71,
+        "z": -15.768171722015328,
+        "yaw": -5.464899312570196,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "middle",
+    "frame": "pan-2",
+    "file": "candidate-middle-pan-2.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.991295563283014,
+      "y": 18,
+      "z": -15.768171722015328,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 67,
+      "time": 1.4099000000000004,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 261,
+      "triangles": 174300,
+      "fps": 52,
+      "camera": {
+        "x": -16.991295563283014,
+        "y": 19.71,
+        "z": -15.768171722015328,
+        "yaw": -5.652899312570196,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 0,
+        "walking": 1,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "crown",
+    "frame": "match",
+    "file": "candidate-crown-match.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113278,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 115,
+      "time": 2.1936999999761575,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 269,
+      "triangles": 170330,
+      "fps": 59,
+      "camera": {
+        "x": -16.99116628307036,
+        "y": 49.71,
+        "z": -15.720171896113278,
+        "yaw": -5.558899312570197,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "crown",
+    "frame": "pan-1",
+    "file": "candidate-crown-pan-1.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113278,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 121,
+      "time": 2.293799999976157,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 270,
+      "triangles": 172320,
+      "fps": 60,
+      "camera": {
+        "x": -16.99116628307036,
+        "y": 49.71,
+        "z": -15.720171896113278,
+        "yaw": -5.464899312570196,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  },
+  {
+    "label": "candidate",
+    "id": "crown",
+    "frame": "pan-2",
+    "file": "candidate-crown-pan-2.jpg",
+    "bundle": [
+      "/assets/game-DUqdMV8S.js"
+    ],
+    "warnings": [],
+    "app": {
+      "x": -16.99116628307036,
+      "y": 48,
+      "z": -15.720171896113278,
+      "driving": false,
+      "speed": 0,
+      "interior": "",
+      "frames": 127,
+      "time": 2.3937999999761566,
+      "buildings": 1984,
+      "architectureVisible": true,
+      "calls": 261,
+      "triangles": 170024,
+      "fps": 60,
+      "camera": {
+        "x": -16.99116628307036,
+        "y": 49.71,
+        "z": -15.720171896113278,
+        "yaw": -5.652899312570196,
+        "pitch": -0.27,
+        "fov": 74
+      },
+      "scannedSurfaces": 4,
+      "scannedProps": 2,
+      "liftHeight": 0,
+      "roadReflections": {
+        "active": false,
+        "captures": 3
+      },
+      "crosswalks": {
+        "waiting": 1,
+        "walking": 3,
+        "completed": 0
+      },
+      "deepResidents": {
+        "visible": 0,
+        "indoors": 0
+      },
+      "passagePedestrians": 0,
+      "archive": {
+        "channel": "mercek",
+        "active": false,
+        "frame": "standby",
+        "playing": false,
+        "position": 0,
+        "duration": 0
+      }
+    }
+  }
+]

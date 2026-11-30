@@ -1,0 +1,978 @@
+{
+  "version": 1,
+  "capturedAt": "2026-11-30T19:48:53.343Z",
+  "url": "https://vortexz-dev.github.io/qorves-coronae/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "cb80f90e8f6f04dc5ee8e63a6af42b70c1241303",
+  "dirty": true,
+  "views": [
+    {
+      "id": "mercek-street",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "road",
+        "pedestrians",
+        "facades",
+        "sleepless-eye"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "mercek-street.jpg",
+      "sha256": "ac56bb334bcef5fe1f625636f5c43361e7a2ceac7303ef274a407f19c5030501",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 24,
+        "time": 0.6367,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 252,
+        "triangles": 176578,
+        "fps": 17,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 3
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "sleepless-eye",
+      "stop": "Mercek Mahallesi",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "sleepless-eye",
+        "animated-billboards",
+        "glass"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "sleepless-eye.jpg",
+      "sha256": "839e8fb3c8f10c3e30b1690c097eda5c600e889f71111a05dae3b3ee3ee9b5c2",
+      "state": {
+        "x": -9,
+        "y": 0,
+        "z": -8,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 27,
+        "time": 0.6414999999523164,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 278,
+        "triangles": 189464,
+        "fps": 42,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 7
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "ground-traffic",
+      "zone": "Ground Levels",
+      "focus": [
+        "player-vehicle",
+        "traffic",
+        "road"
+      ],
+      "action": "drive",
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "ground-traffic.jpg",
+      "sha256": "d26a8f0271bff5a6f7a186fd8cfa3912697100c63f85b47fa5c64ed107c1e87e",
+      "state": {
+        "x": 6.7,
+        "y": 0,
+        "z": 32.92750767467825,
+        "driving": true,
+        "speed": 14.408416265686007,
+        "interior": "",
+        "frames": 68,
+        "time": 1.3366,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 261,
+        "triangles": 179506,
+        "fps": 57,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 15
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "alt-pazar",
+      "stop": "Alt Pazar Geçidi",
+      "zone": "Ground Levels",
+      "focus": [
+        "market",
+        "storefronts",
+        "pedestrians"
+      ],
+      "walk": 20,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "alt-pazar.jpg",
+      "sha256": "749b9fca1d28207d5c941a89ea3b06b493f0ff7092d58c5d49146c29691801ad",
+      "state": {
+        "x": -332.0793599999969,
+        "y": 0,
+        "z": 271,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 278,
+        "time": 4.802600000095369,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 209,
+        "triangles": 145190,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 57
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 5,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "mercek-pasaji",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optics",
+        "facades",
+        "signage"
+      ],
+      "walk": 18,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "mercek-pasaji.jpg",
+      "sha256": "ecfffa9ef93e89347231baea27253daa6008c5d4bad597d1c65a8dbeecc59107",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 130.07967999999948,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 253,
+        "time": 4.417700000047686,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 231,
+        "triangles": 177178,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 52
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "contracts-court",
+      "stop": "Sözleşme Avlusu",
+      "zone": "Corporate District",
+      "focus": [
+        "contract-court",
+        "street-models",
+        "lighting"
+      ],
+      "walk": 20,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "contracts-court.jpg",
+      "sha256": "86345385158f1fce3b661c1e1d2086dd4d8ba02154be4456dd68767157479eeb",
+      "state": {
+        "x": 332.0788799999967,
+        "y": 0,
+        "z": 170,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 278,
+        "time": 4.81780000007153,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 206,
+        "triangles": 132682,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 57
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "corporate-street",
+      "stop": "Corporate District",
+      "zone": "Corporate District",
+      "focus": [
+        "corporate-towers",
+        "public-architecture"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "corporate-street.jpg",
+      "sha256": "e4ab2c643b557f10b9d830654d254bab4ff99606978325b954c093bc8d5c6b07",
+      "state": {
+        "x": 309,
+        "y": 0,
+        "z": 105,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 27,
+        "time": 0.8542000000953675,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 314,
+        "triangles": 186880,
+        "fps": 33,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 8
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "middle-levels",
+      "stop": "Middle Levels",
+      "zone": "Middle Levels",
+      "focus": [
+        "elevated-walkway",
+        "transit",
+        "city-composition"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "middle-levels.jpg",
+      "sha256": "e33aa0c442e4720099a98fac378585a2da7427eda304987800db7d7ac291dd39",
+      "state": {
+        "x": -17,
+        "y": 18,
+        "z": -19,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 26,
+        "time": 0.6032000000238417,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 294,
+        "triangles": 186138,
+        "fps": 45,
+        "liftHeight": 0,
+        "roadReflections": {
+          "active": false,
+          "captures": 4
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "crown-terraces",
+      "stop": "Crown District",
+      "zone": "Crown District",
+      "focus": [
+        "skybridges",
+        "terraces",
+        "aircraft"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "crown-terraces.jpg",
+      "sha256": "fc5e37e4fc25b3cd2833bc240890e1f08567c044c2e1e7912d69efeeb537b957",
+      "state": {
+        "x": -17,
+        "y": 48,
+        "z": -19,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 27,
+        "time": 0.6353000000238417,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 273,
+        "triangles": 183838,
+        "fps": 45,
+        "liftHeight": 0,
+        "roadReflections": {
+          "active": false,
+          "captures": 4
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "deepcities-lift",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "underground-concourse",
+        "residents",
+        "ceiling-lighting"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "deepcities-lift.jpg",
+      "sha256": "96bba4d484c6a603fe41efd20b5d17f637becaea420312ac539a301844c7806e",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": -19,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 26,
+        "time": 0.719600000023842,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 176,
+        "triangles": 66286,
+        "fps": 38,
+        "liftHeight": -24,
+        "roadReflections": {
+          "active": false,
+          "captures": 4
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 4
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "air-station",
+      "stop": "Deepcities",
+      "zone": "Deepcities",
+      "focus": [
+        "air-recycling-machinery",
+        "floor-material",
+        "fans"
+      ],
+      "walk": 46,
+      "sprint": true,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "air-station.jpg",
+      "sha256": "06a91d142a4e25eff5ea5443e1f2bb256c1e6b386dd9826b6f9e7fa8a2f9f77c",
+      "state": {
+        "x": 17,
+        "y": -24,
+        "z": 27.0476,
+        "driving": false,
+        "speed": 0,
+        "interior": "Hava Devir İstasyonu",
+        "frames": 334,
+        "time": 5.769600000047698,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 116,
+        "triangles": 51986,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 4
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 23,
+          "indoors": 7
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "bakis-salonu",
+      "stop": "EMTEKK Service Entrance",
+      "zone": "Deepcities",
+      "focus": [
+        "surveillance-archive",
+        "glass",
+        "server-banks"
+      ],
+      "action": "archive",
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "bakis-salonu.jpg",
+      "sha256": "ae7ad73feaca21160a452fbda42d4ac4756751be83d25baaca65d98e5aeec0d5",
+      "state": {
+        "x": 50,
+        "y": -24,
+        "z": 58.93096000000016,
+        "driving": false,
+        "speed": 0,
+        "interior": "Bakış Salonu",
+        "frames": 171,
+        "time": 3.0701999999523144,
+        "buildings": 1984,
+        "architectureVisible": false,
+        "calls": 123,
+        "triangles": 35488,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 4
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 20,
+          "indoors": 4
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": true,
+          "frame": "video",
+          "playing": true,
+          "position": 1.7544,
+          "duration": 6.448
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "eastern-quay",
+      "stop": "Eastern Quay",
+      "zone": "Eastern Quay",
+      "focus": [
+        "ships",
+        "cranes",
+        "water"
+      ],
+      "walk": 21,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "eastern-quay.jpg",
+      "sha256": "e871d6b8031c58d2501476d496e5c411d6791a2dbf00e2a191035479a700e35c",
+      "state": {
+        "x": 1147.0388800000003,
+        "y": 0,
+        "z": -34,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 290,
+        "time": 5.2040000000238535,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 204,
+        "triangles": 41490,
+        "fps": 60,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 60
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 1,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "crown-observatory",
+      "stop": "Crown Express",
+      "zone": "Crown District",
+      "focus": [
+        "observatory",
+        "smog-layer",
+        "skyline"
+      ],
+      "action": "crown",
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "file": "crown-observatory.jpg",
+      "sha256": "2ea7a1dfdb22abea3f568b632f0b2da16e44e46ce423ca2290b10d055e5d211c",
+      "state": {
+        "x": -750.7135904871393,
+        "y": 3028,
+        "z": -527.1390694170259,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1199,
+        "time": 20.25229999999981,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 41,
+        "triangles": 32022,
+        "fps": 60,
+        "liftHeight": 3028,
+        "roadReflections": {
+          "active": false,
+          "captures": 12
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 0,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "heavy-rain",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "rain",
+        "reflections",
+        "road-markings"
+      ],
+      "weather": "heavy",
+      "quality": 2,
+      "errors": [],
+      "file": "heavy-rain.jpg",
+      "sha256": "cd6665e95acfc7b72932087de2b89ed2bd171fd2f0bf559f3f38efdf161a4eae",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 21,
+        "time": 0.6533000000000003,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 23,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 5
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "surface-shadows",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "shadowing",
+        "night-key-light",
+        "sleepless-eye"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "errors": [],
+      "file": "surface-shadows.jpg",
+      "sha256": "20ca2da5102a618564a0f575c35008fce386cd2b8394bca4fa61eaa3acdae6e3",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 21,
+        "time": 0.5367,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 28,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    }
+  ]
+}

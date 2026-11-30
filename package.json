@@ -6,7 +6,9 @@
   "scripts": {
     "test": "playwright test",
     "dev": "vite",
-    "build": "vite build --base=./"
+    "build": "vite build --base=./",
+    "visual:capture": "node scripts/visual-capture.mjs",
+    "visual:compare": "node scripts/visual-compare.mjs"
   },
   "repository": {
     "type": "git",

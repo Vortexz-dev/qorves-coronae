@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {applyScannedGround} from './scanned-surfaces.js';
 
 export function roadWaterFilm(weather){
   if(weather==='heavy')return 1;
@@ -32,7 +33,14 @@ function makeAsphaltGrain(){
   return texture;
 }
 
-export function createWetRoad(ground){
+function groundPosition(shader){
+  shader.vertexShader='varying vec3 wetWorld;\n'+shader.vertexShader;
+  shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>',
+    '#include <worldpos_vertex>\nwetWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+  shader.fragmentShader='varying vec3 wetWorld;\n'+shader.fragmentShader;
+}
+
+export function createWetRoad(ground,surfaces){
   const reflection={
     wetMap:{value:null},
     wetMatrix:{value:new T.Matrix4()},
@@ -44,13 +52,14 @@ export function createWetRoad(ground){
   };
   const basic=ground.material;
   const material=basic.clone();
+  basic.onBeforeCompile=shader=>{
+    groundPosition(shader);
+    applyScannedGround(shader,surfaces,false);
+  };
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,reflection);
-    shader.vertexShader='varying vec3 wetWorld;\n'+shader.vertexShader;
-    shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>',
-      '#include <worldpos_vertex>\nwetWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+    groundPosition(shader);
     shader.fragmentShader=`
-      varying vec3 wetWorld;
       uniform sampler2D wetMap,asphaltGrain;
       uniform mat4 wetMatrix;
       uniform vec2 wetTexel;
@@ -103,6 +112,7 @@ export function createWetRoad(ground){
       }
       #include <opaque_fragment>
     `);
+    applyScannedGround(shader,surfaces,true);
   };
   const camera=new T.PerspectiveCamera(),inversePlane=new T.Matrix4();
   const capturePosition=new T.Vector3();

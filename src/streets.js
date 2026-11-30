@@ -7,6 +7,8 @@ import {archiveEntrance,archiveRoom,atArchiveConsole,buildBakisSalonu} from './b
 import {createSurveillanceArchive} from './surveillance-archive.js';
 import {passageStop,wardPassages} from './ward-passages.js';
 import {buildWardStreetKits} from './ward-street-kit.js';
+import {mappedSurface} from './scanned-surfaces.js';
+import {elevatedDecks} from './elevated-decks.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -87,21 +89,21 @@ function servicePaving(T){
   return map;
 }
 
-export function makeStreets(scene,T,crownTower) {
+export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   const group=new T.Group(); group.name='Coronae civic infrastructure'; scene.add(group);
   const stops=[...baseStops,...wardPassages.map(passageStop)];
-  const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[],undergroundVenues=[];
+  const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[],undergroundVenues=[],streetProps=[];
   const cube=new T.BoxGeometry(1,1,1), drum=new T.CylinderGeometry(.5,.5,1,16);
   const dummy=new T.Object3D(), packets=new Map(), regions=new Map();
   const materials=new Map(), labels=new Map();
   const paving=roadTexture(T);
   const updateHarbour=makeHarbour(scene,T);
   const ground=new T.Mesh(new T.PlaneGeometry(2300,2300),new T.MeshStandardMaterial({
-    map:paving,bumpMap:paving,bumpScale:.034,roughness:.68,metalness:.22,emissive:0x111b24,emissiveIntensity:.55,
+    map:paving,bumpMap:paving,bumpScale:.034,roughness:.68,metalness:.06,emissive:0x111b24,emissiveIntensity:.30,
     envMap:scene.environment,envMapIntensity:.15,
   }));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.02; ground.receiveShadow=true;group.add(ground);
-  const roadReflections=createWetRoad(ground);
+  const roadReflections=createWetRoad(ground,surfaces);
 
   const palette={
     steel:['#465966',.54,.65], panel:['#233843',.55,.35], concrete:['#697178',.86,.08],
@@ -449,11 +451,27 @@ export function makeStreets(scene,T,crownTower) {
     }
   }
   const laneTexture=servicePaving(T),laneMaterials=[];
-  buildWardStreetKits({box,cyl,panel,lampPool,paving(ward,x,z,w,d){
+  buildWardStreetKits({box,cyl,panel,lampPool,fixture(kind,x,y,z,yaw,scale){
+    const source=scannedProps[kind];
+    if(!source)return;
+    const prop=source.clone();
+    prop.position.set(x,y,z);
+    prop.rotation.y=yaw;
+    prop.scale.setScalar(scale);
+    prop.traverse(mesh=>{if(mesh.isMesh){mesh.castShadow=true;mesh.receiveShadow=true;}});
+    zone(x,z,y).g.add(prop);
+    streetProps.push(prop);
+    if(kind==='cabinet'){
+      const bounds=new T.Box3().setFromObject(prop),centre=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
+      solids.push({x:centre.x,y:centre.y,z:centre.z,w:size.x,h:size.y,d:size.z});
+    }
+  },paving(ward,x,z,w,d){
     const map=laneTexture.clone();
     map.repeat.set(w/4,d/4);
     const color={market:0x998176,optics:0x749296,contracts:0x929da4}[ward.id];
-    const material=new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.028,color,
+    const scanned=mappedSurface(T,ward.id==='market'?surfaces.concrete:surfaces.paving,w,d);
+    const material=new T.MeshStandardMaterial({map,bumpMap:scanned.map?null:map,bumpScale:.028,
+      color:scanned.map?0x9ca8ab:color,...scanned,
       roughness:.64,metalness:.13,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
     laneMaterials.push(material);
     part(x,.012,z,w,d,1,material,signPlane,-Math.PI/2);
@@ -468,18 +486,14 @@ export function makeStreets(scene,T,crownTower) {
   }
   const spineX=-16,spineZ=-16;
   for(const h of [18,48]) {
-    deck(spineX,h,0,6,168,h===18?'steel':'ivory');
-    deck(0,h,spineZ,168,6,h===18?'steel':'ivory');
+    for(const [x,z,w,d,finish] of elevatedDecks(h))deck(x,h,z,w,d,finish);
     for(const side of [-1,1]){
       for(const [a,b] of [[-84,-56],[-44,-22],[-10,17],[31,75]])
         safetyRail(spineX+side*3,(a+b)/2,h,b-a,false);
       for(const [a,b] of [[-84,-57],[-42,-22],[-10,17],[31,75]])
         safetyRail((a+b)/2,spineZ+side*3,h,b-a,true);
     }
-    deck(-16,h,-16,12,12,'steel');
-    deck(-16,h,81,8,7);deck(-51,h,81,70,5);deck(-84,h,81,7,8);
     for(const s of [-1,1])safetyRail(-50,81+s*2.5,h,58,true);
-    deck(28,h,-16,17,10);deck(-16,h,25,11,17);
     for(let i=0;i<8;i++){
       const v=-77+i*21;
       for(const s of [-1,1]){
@@ -501,7 +515,6 @@ export function makeStreets(scene,T,crownTower) {
     box(steps.x,top-.12,steps.z0+(i+.5)*depth,steps.w,.24,depth,'concrete');
     if(i%6===0)box(steps.x,top+.009,steps.z0+(i+.12)*depth,steps.w-.16,.018,.08,'amber');
   }
-  deck(-87,18,81,8,4);
   const incline=Math.atan2(ramp.y1,ramp.z1-ramp.z0);
   part(ramp.x,8.84,36,4.8,.32,Math.hypot(86,18),mat('steel'),cube,-incline);
   for(const side of [-1,1]) {
@@ -510,7 +523,6 @@ export function makeStreets(scene,T,crownTower) {
       const fraction=i/14;box(-84+side*2.35,.5+18*fraction,-7+86*fraction,.12,1,.12,'steel');
     }
   }
-  deck(-56,18,-16,26,24);deck(-56,48,-16,26,24,'ivory');
   premise({x:-56,z:-19,y:18,w:19,d:12,title:'AKTARMA',small:'MIDDLE LEVELS   /   TRANSFER HALL',theme:'blue',kind:'office'});
   premise({x:-56,z:-19,y:48,w:19,d:12,title:'TAÇ TERASI',small:'CROWN DISTRICT   /   OBSERVATION LOUNGE',theme:'amber',kind:'lounge'});
   for(let i=0;i<8;i++){
@@ -527,14 +539,23 @@ export function makeStreets(scene,T,crownTower) {
   deck(0,deep,0,180,180,'concrete');
   const deepPaving=servicePaving(T);
   deepPaving.repeat.set(22.5,22.5);
+  const scannedConcrete=mappedSurface(T,surfaces.concrete,180,180,{normalStrength:.64});
   const deepFinish=new T.MeshStandardMaterial({
-    map:deepPaving,bumpMap:deepPaving,bumpScale:.055,color:0xa5b5b4,
+    map:deepPaving,bumpMap:scannedConcrete.map?null:deepPaving,bumpScale:.055,color:0xa5b5b4,...scannedConcrete,
     roughness:.76,metalness:.22,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
   });
   part(0,deep+.008,0,180,180,1,deepFinish,signPlane,-Math.PI/2);
   const grip=deepPaving.clone();grip.repeat.set(1.6,11);
-  const gripMaterial=new T.MeshStandardMaterial({map:grip,bumpMap:grip,bumpScale:.032,color:0x788d8e,roughness:.64,metalness:.22});
-  const gripPlate=(x,y,z,w,d)=>part(x,y,z,w,d,1,gripMaterial,signPlane,-Math.PI/2);
+  const gripMaterials=new Map();
+  function gripPlate(x,y,z,w,d){
+    const key=`${w}:${d}`;
+    if(!gripMaterials.has(key)){
+      const plates=mappedSurface(T,surfaces.steel,w,d,{metal:true});
+      gripMaterials.set(key,new T.MeshStandardMaterial({map:grip,bumpMap:plates.map?null:grip,bumpScale:.032,
+        color:0x9ca8ad,roughness:.81,metalness:.68,...plates}));
+    }
+    part(x,y,z,w,d,1,gripMaterials.get(key),signPlane,-Math.PI/2);
+  }
   box(0,deepCeiling.y,0,181,deepCeiling.h,181,'dark');
   for(const s of [-1,1]){
     box(s*90,-20,0,.8,8,180,'concrete',true);box(0,-20,s*90,180,8,.8,'concrete',true);
@@ -644,7 +665,7 @@ export function makeStreets(scene,T,crownTower) {
   });
   rooms.push(archiveRoom);
 
-  function lift(x,z,levels,names,theme,{speed=9,express=false}={}){
+  function lift(x,z,levels,names,theme,{speed=9,express=false,raisedLanding=false}={}){
     const car=new T.Group();car.position.set(x,levels[0],z);group.add(car);
     const frame=(dx,h,dz,w,hh,d,m)=>{
       const piece=new T.Mesh(cube,mat(m));piece.position.set(dx,h,dz);piece.scale.set(w,hh,d);car.add(piece);
@@ -658,7 +679,8 @@ export function makeStreets(scene,T,crownTower) {
     lifts.push({x,z,levels,names,car,speed,express});
     for(let i=0;i<levels.length;i++) {
       const h=levels[i];
-      deck(x,h,z,4.4,4.4,'dark');
+      if(raisedLanding&&h>0)box(x,h+.009,z,4.4,.018,4.4,'dark');
+      else deck(x,h,z,4.4,4.4,'dark');
       for(const side of [-1,1]){
         box(x+side*2.12,h+1.4,z,.2,2.8,4.25,'panel',true);
         box(x+side*1.98,h+1.31,z+1.78,.08,2.4,.1,theme);
@@ -672,7 +694,7 @@ export function makeStreets(scene,T,crownTower) {
     const mid=(levels[0]+levels[levels.length-1])/2,height=levels[levels.length-1]-levels[0];
     for(const s of [-1,1])box(x+s*2.17,mid,z-2.28,.25,height,.24,'steel',true);
   }
-  lift(-16,-19,[0,18,48],['Mercek Mahallesi','Middle Levels','Crown District'],'cyan');
+  lift(-16,-19,[0,18,48],['Mercek Mahallesi','Middle Levels','Crown District'],'cyan',{raisedLanding:true});
   lift(17,-19,[deepFloor,0],['Deepcities','Mercek Mahallesi'],'amber');
 
   if(crownTower){
@@ -833,6 +855,10 @@ export function makeStreets(scene,T,crownTower) {
     for(const region of regions.values()){
       const dist=Math.hypot(x-region.x,z-region.z);
       region.g.visible=(region.layer==='deep'?y<0:y>-10)&&(dist<range+145||region.layer==='sky'&&dist<700);
+    }
+    for(const prop of streetProps){
+      const p=prop.position;
+      prop.visible=y>=-2&&Math.hypot(p.x-x,p.y-y,p.z-z)<65;
     }
     for(const door of doors){
       const visitors=scene.userData.coronaeDoorVisitors;

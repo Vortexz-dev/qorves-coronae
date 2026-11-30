@@ -6,7 +6,7 @@ const signs={
   contracts:{title:'SÖZLEŞME AVLUSU',operator:'HÜR LİMAN  /  CONTRACT EXCHANGE'},
 };
 
-export function buildWardStreetKits({box,cyl,panel,lampPool,paving}){
+export function buildWardStreetKits({box,cyl,panel,lampPool,paving,fixture}){
   for(const ward of wardPassages){
     const {axis,lane,halfWidth:half,theme}=ward;
     const alongX=axis==='x';
@@ -54,6 +54,13 @@ export function buildWardStreetKits({box,cyl,panel,lampPool,paving}){
       label(u+(near?-.197:.197),0,4.76,7.97,.97,title,operator,
         alongX?(near?-Math.PI/2:Math.PI/2):(near?Math.PI:0));
       light(u+(near?4:-4),0,13,half*2);
+      const camera=passagePoint(ward,u,lane-half+.84);
+      const angle=alongX?Math.atan2(near?1:-1,.42):Math.atan2(.42,near?1:-1);
+      fixture?.('camera',camera.x,3.53,camera.z,angle,1.22);
+    }
+    for(const u of [31,65]){
+      const cabinet=passagePoint(ward,u,lane+half-1.05);
+      fixture?.('cabinet',cabinet.x,.024,cabinet.z,alongX?Math.PI:-Math.PI/2,1.12);
     }
 
     for(const [index,u] of [26,40,55,70,77].entries()){

@@ -20,3 +20,9 @@ Select EMTEKK Service Entrance to reach Bakış Salonu beneath the Sleepless Eye
 Alt Pazar Geçidi, Mercek Pasajı, and Sözleşme Avlusu connect streets through the middle of their blocks. Use the transit map to find their entrances. Each passage has its own storefronts, street furniture, and pedestrian circuit.
 
 Light and heavy rain add a water film to the street paving. Medium, High, and Ultra capture nearby scenery in its reflection. Low keeps the wet surface shading with no extra scene render. Reflections apply to the main outdoor ground plane.
+
+## Visual review and asset provenance
+
+The [visual audit workflow](docs/visual-audit/README.md) documents the screenshot matrix, independent graphical review and evidence history.
+
+Coronae uses photo-scanned [Asphalt Floor](https://polyhaven.com/a/asphalt_floor), [Floor Pavement](https://polyhaven.com/a/floor_pavement), [Worn Concrete Floor](https://polyhaven.com/a/worn_concrete_floor), and [Blue Metal Plate](https://polyhaven.com/a/blue_metal_plate) materials from Poly Haven. [Utility Box 02](https://polyhaven.com/a/utility_box_02) and [Security Camera 01](https://polyhaven.com/a/security_camera_01) supply the detailed ward props. The scans and models are redistributed under [Poly Haven's CC0 license](https://polyhaven.com/license). The browser build uses resized or re-encoded maps and bundled GLB files from those assets.

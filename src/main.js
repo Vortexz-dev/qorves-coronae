@@ -28,7 +28,7 @@ function resume(){$('panel').close();page='';activate()}
 function close(){if(game&&$('terminal').hidden){if(page==='pause')resume();else openPanel('pause')}else{$('panel').close();page=''}}
 $('enter').onclick=async()=>{
   if(loading)return;loading=true;const b=$('enter');b.textContent='CONNECTING…';b.disabled=true;
-  try{if(!game){const {createGame}=await import('./game.js');game=createGame($('world'),settings,updateHud);
+  try{if(!game){const {createGame}=await import('./game.js');game=await createGame($('world'),settings,updateHud);
     Object.defineProperty(window,'coronaeStatus',{get:()=>game.state()})}activate()}
   catch(err){console.error(err);openPanel('error');const msg=document.createElement('p');msg.id='error';msg.textContent='The city requires desktop WebGL 2 with hardware acceleration. '+err.message;$('content').append(msg)}
   finally{b.textContent=game?'ENTER CITY':'RETRY CONNECTION';b.disabled=false;loading=false}

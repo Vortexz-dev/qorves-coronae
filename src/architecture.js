@@ -388,7 +388,18 @@ function makeChunk(T,chunk,materials,detailed) {
       if(detailed)addFrontages(building,cell.i,cell.j,index,batches[7],batches[4],batches[5])
     })
   }
-  return meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:materials.far)
+  const group=meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:materials.far)
+  if(detailed){
+    group.userData.shadowWalls=group.children.filter(mesh=>materials.walls.includes(mesh.material))
+    for(const mesh of group.children)mesh.receiveShadow=true
+  }
+  return group
+}
+
+function setChunkShadows(chunk,quality){
+  if(!chunk.detail)return
+  const cast=quality>=2&&chunk.distance<104
+  for(const mesh of chunk.detail.userData.shadowWalls)mesh.castShadow=cast
 }
 
 function disposeGroup(group){
@@ -462,12 +473,14 @@ export function makeArchitecture(scene,T) {
         if(chunk.detail&&chunk.distance>radius+140){
           disposeGroup(chunk.detail);chunk.detail=null;chunk.base.visible=chunk.distance<1850
         }
+        setChunkShadows(chunk,q)
       }
     }
     if(active.size && (time!==lastTime || time===0)){
       const next=[...active].sort((a,b)=>a.distance-b.distance)[0]
       active.delete(next)
       next.detail=makeChunk(T,next,materials,true)
+      setChunkShadows(next,q)
       root.add(next.detail);next.base.visible=false;lastTime=time
     }
   }
