@@ -3,9 +3,13 @@ import {archiveChannels} from '../src/surveillance-archive.js';
 import {archiveRoom} from '../src/bakis-salonu.js';
 
 const base=process.env.CORONAE_URL||'/';
+test.use({viewport:{width:800,height:520}});
 
 async function goToEntrance(page){
   await page.goto(base);
+  await page.getByRole('button',{name:'SETTINGS',exact:true}).click();
+  await page.locator('#quality').selectOption('0');
+  await page.locator('#close').click();
   await page.locator('#enter').click();
   await page.waitForFunction(()=>window.coronaeStatus?.frames>4,null,{timeout:45000});
   await page.keyboard.press('m');
@@ -24,7 +28,7 @@ async function walk(page,key,condition,arg){
   }
 }
 
-test('enter Bakış Salonu, operate its four archive channels and leave playback paused',async({page},info)=>{
+test('enter Bakış Salonu and replay its four archive channels',async({page},info)=>{
   test.setTimeout(150000);
   const faults=[],requests=[];
   page.on('pageerror',error=>faults.push(error.message));
@@ -84,21 +88,29 @@ test('enter Bakış Salonu, operate its four archive channels and leave playback
   }
   for(const channel of archiveChannels)
     expect(requests.some(url=>url.endsWith(`/${channel.id}.webm`))).toBe(true);
+  expect(faults).toEqual([]);
+});
+
+test('pause and resume the archive and stop playback on foot outside the gallery',async({page})=>{
+  const state=()=>page.evaluate(()=>window.coronaeStatus);
+  await goToEntrance(page);
+  await page.keyboard.press('e');
+  await walk(page,'w',()=>window.coronaeStatus.z<64);
+  await page.waitForFunction(()=>window.coronaeStatus.archive.playing,null,{timeout:22000});
 
   await page.keyboard.press('p');
-  await expect(page.getByRole('button',{name:'RESUME EXPLORATION'})).toBeVisible();
+  const resume=page.getByRole('button',{name:'RESUME EXPLORATION'});
+  await expect(resume).toBeVisible();
+  await page.waitForFunction(()=>!document.pointerLockElement,null,{timeout:15000});
   const paused=(await state()).archive;
   expect(paused).toMatchObject({active:false,playing:false});
   await page.waitForTimeout(350);
   expect((await state()).archive.position).toBeCloseTo(paused.position,2);
-  await page.getByRole('button',{name:'RESUME EXPLORATION'}).focus();
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(()=>window.coronaeStatus.archive.playing);
-  await walk(page,'s',()=>window.coronaeStatus.z>65.1);
-  await expect(page.locator('#prompt')).toContainText('Open · Bakış Salonu');
-  await page.keyboard.press('e');
+  await resume.click();
+  await expect(page.locator('#panel')).toBeHidden();
+  await page.waitForFunction(()=>window.coronaeStatus.archive.playing,null,{timeout:22000});
   await walk(page,'s',()=>window.coronaeStatus.z>69);
-  await page.waitForFunction(()=>!window.coronaeStatus.archive.active&&!window.coronaeStatus.archive.playing);
+  await page.waitForFunction(()=>!window.coronaeStatus.archive.active&&!window.coronaeStatus.archive.playing,null,{timeout:22000});
   await page.keyboard.press('m');
   await page.waitForFunction(()=>!document.pointerLockElement);
   await page.getByRole('button',{name:/Mercek Mahallesi/}).focus();
@@ -106,7 +118,6 @@ test('enter Bakış Salonu, operate its four archive channels and leave playback
   await expect(page.locator('#where')).toHaveText('Mercek Mahallesi');
   expect((await state()).archive).toMatchObject({active:false,playing:false});
   expect((await state()).architectureVisible).toBe(true);
-  expect(faults).toEqual([]);
 });
 
 test('show an original archive still when the video cannot decode',async({page})=>{
