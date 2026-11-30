@@ -1,12 +1,20 @@
 const shops=[
   {name:'NÖRAL OPTİK',sub:'EMTEKK   /   MERCEK',ink:'#87ffe6',body:'#15272e',frame:[.17,.30,.32],type:0},
   {name:'GÖRÜŞ BAKIMI',sub:'LENS SERVİSİ   /   CORONAE',ink:'#88c8ff',body:'#202c40',frame:[.19,.28,.38],type:0},
+  {name:'ODAK ODASI',sub:'HOLOGRAFİ   /   GÖRÜŞ TESTİ',ink:'#b2e9fb',body:'#28303d',frame:[.25,.35,.44],type:0},
+  {name:'GECE MERCEĞİ',sub:'OPTİK YÜZEYLER   /   SERVİS',ink:'#82e8bc',body:'#192f30',frame:[.22,.37,.33],type:0},
   {name:'GECE TEZGÂHI',sub:'GIDA   /   ALT PAZAR',ink:'#ffc272',body:'#402c34',frame:[.51,.29,.26],type:1},
   {name:'SOKAK ONARIM',sub:'PARÇA   /   TEKNİK SERVİS',ink:'#ff89be',body:'#352238',frame:[.43,.24,.39],type:1},
+  {name:'AÇIK KİLER',sub:'ARASAKA   /   GIDA DAĞITIMI',ink:'#f8cc95',body:'#39352b',frame:[.44,.35,.25],type:1},
+  {name:'TENCERE 214',sub:'SENTEZ MUTFAĞI   /   SICAK',ink:'#ffa97b',body:'#402b28',frame:[.47,.29,.24],type:1},
   {name:'HÜR LİMAN',sub:'SÖZLEŞMELER   /   KREDİ',ink:'#efcc9a',body:'#272d32',frame:[.44,.40,.29],type:2},
   {name:'İDARİ GİRİŞ',sub:'CORONAE   /   KURUMSAL BLOK',ink:'#c4e0ee',body:'#26323a',frame:[.34,.42,.46],type:2},
+  {name:'SÖZLEŞME BÜROSU',sub:'HÜR LİMAN   /   BELGE KAYDI',ink:'#f4ddc0',body:'#292e38',frame:[.43,.38,.34],type:2},
+  {name:'TAHSİLAT BANKOSU',sub:'KREDİ HİZMETLERİ   /   NO. 6',ink:'#bcdedc',body:'#203034',frame:[.30,.40,.42],type:2},
   {name:'YÜK HATTI',sub:'ARASAKA   /   KENT TEDARİĞİ',ink:'#ebad5a',body:'#3d322c',frame:[.47,.33,.22],type:3},
   {name:'BAKIM BİRİMİ',sub:'MILISAN   /   TEKNİK LOJİSTİK',ink:'#ff9f7a',body:'#392b2c',frame:[.43,.26,.22],type:3},
+  {name:'DEPO GİRİŞİ',sub:'ARASAKA   /   MAL KABUL',ink:'#edc178',body:'#352c26',frame:[.47,.36,.24],type:3},
+  {name:'PARÇA SEVKİYATI',sub:'MILISAN   /   KENT İKMALİ',ink:'#ffb289',body:'#382d30',frame:[.42,.29,.26],type:3},
 ];
 
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -15,6 +23,10 @@ export function frontageFaces(building,i,j,main){
   const {x,z,w,d}=building;
   const gaps=[z-d/2-j*100,(i+1)*100-(x+w/2),(j+1)*100-(z+d/2),x-w/2-i*100];
   const order=[0,1,2,3].sort((a,b)=>gaps[a]-gaps[b]);
+  if(building.laneFace!==undefined){
+    const roadFace=order.find(face=>face!==building.laneFace&&gaps[face]<22);
+    return roadFace===undefined?[building.laneFace]:[building.laneFace,roadFace];
+  }
   return order.slice(0,!main&&gaps[order[1]]<22?2:1);
 }
 
@@ -33,8 +45,8 @@ export function addFrontages(building,i,j,index,picture,metal,emission){
     const [nx,nz]=directions[face];
     const span=nx?d:w, depth=nx?w:d;
     const width=Math.min(span*.79,span-building.cut-.35,main?26:14.8);
-    const height=Math.min(5.15,h*.24-(type===1||type===3?.64:0));
-    const half=width*.5, id=type*2+((i+j+index+face)&1);
+    const height=building.infill?Math.min(4.2,h*.48):Math.min(5.15,h*.24-(type===1||type===3?.64:0));
+    const half=width*.5, id=type*4+((i*3+j*5+index*7+face)&3);
     const {frame}=shops[id];
     const baseX=x+nx*depth*.5,baseZ=z+nz*depth*.5;
     const point=(u,v,offset)=>[baseX-nz*u+nx*offset,v,baseZ+nx*u+nz*offset];
@@ -42,8 +54,8 @@ export function addFrontages(building,i,j,index,picture,metal,emission){
       batch.quad(point(a,low,offset),point(a,high,offset),point(b,high,offset),
         point(b,low,offset),1,1,color,uv);
     }
-    const col=id%2,row=Math.floor(id/2);
-    const u=(col*512+4)/1024,U=((col+1)*512-4)/1024;
+    const col=id%4,row=Math.floor(id/4);
+    const u=(col*512+4)/2048,U=((col+1)*512-4)/2048;
     const v=(3-row)*.25+4/1024,V=(4-row)*.25-4/1024;
     band(picture,-half,half,.21,height,.055,[1,1,1],[U,v,U,V,u,V,u,v]);
     for(const side of [-1,1]){
@@ -125,10 +137,10 @@ function drawShop(ctx,spec,id,emission){
 
 export function createFrontageMaterial(T,surface){
   function atlas(emission){
-    return surface(T,1024,1024,ctx=>{
+    return surface(T,2048,1024,ctx=>{
       shops.forEach((spec,i)=>{
         ctx.save();
-        ctx.translate((i%2)*512,Math.floor(i/2)*256);
+        ctx.translate((i%4)*512,Math.floor(i/4)*256);
         drawShop(ctx,spec,i,emission);
         ctx.restore();
       });

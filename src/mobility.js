@@ -3,6 +3,7 @@ import {blockSpan,createCrosswalks,crossingAtCorner,junctionKey,placeOnCrosswalk
 import {createDeepResidents,stepResident} from './deep-residents.js';
 import {createPedestrianModels} from './pedestrian-models.js';
 import {advanceGait,pedestrianBob,sampleGait} from './pedestrian-motion.js';
+import {makePassageCrowds} from './ward-passages.js';
 
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
@@ -464,8 +465,9 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
   const visitors=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   scene.userData.coronaeDoorVisitors=visitors;
   const residents=createDeepResidents(undergroundVenues);
+  const passageCrowds=makePassageCrowds();
   const residentBudgets=[16,23,30,36],residentPatrons=[];
-  let residentCount=0,residentIndoors=0;
+  let residentCount=0,residentIndoors=0,passagePedestrians=0;
   const visitorRoute=[[-7,-10.6],[0,-10.6],[0,-20.5],[0,-27],[0,-20.5],[0,-10.6],[-7,-10.6]];
   function cancelCrossing(actor,time){
     if(!actor?.cross)return;
@@ -601,6 +603,19 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     }
     scene.userData.coronaeDoorVisitors=residentPatrons;
   }
+  function tickPassageCrowds(x,z,time,dt,q){
+    for(const {centre,people:visitors} of passageCrowds){
+      if(Math.hypot(x-centre.x,z-centre.z)>110)continue;
+      const count=[6,8,10,10][q];
+      for(let index=0;index<count;index++){
+        const person=visitors[index],variant=person.variant%people.length;
+        const travelled=stepResident(person,dt);
+        person.walk=advanceGait(person.walk,travelled,people[variant].height);
+        renderPerson(person,variant,.022,Math.hypot(x-person.x,z-person.z),q,person.moving,time,dt);
+        passagePedestrians++;
+      }
+    }
+  }
   function skyRoutePose(a,s){
     // Rounded corners keep all low-altitude traffic in the clear space above roads.
     const r=6.5,quarter=Math.PI*r*.5, w=a.w-2*r,d=a.d-2*r,total=2*(w+d)+4*quarter;
@@ -664,12 +679,13 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     const q=qualityIndex(quality),step=clamp(dt,0,.12);
     for(const b of batches)b.count=0;
     const above=y>-5;
-    residentCount=residentIndoors=0;
+    residentCount=residentIndoors=passagePedestrians=0;
     scene.userData.coronaeDoorVisitors=above?visitors:residentPatrons;
     if(above) {
       if(Math.hypot(x-car.position.x,z-car.position.z)<110)lightPool(pose(car.position.x,car.position.y,car.position.z,car.rotation.y),parked.halfWidth,parked.halfLength);
       if(y<165){tickTraffic(x,z,time,step,q,y,playerVehicle);tickCrowd(x,z,time,step,q);drawSignals(x,z,time,q);}
       else if(activeCars||activePeds)resetSurface(time);
+      if(y<14)tickPassageCrowds(x,z,time,step,q);
       tickAir(x,z,y,time,step,q);
     }else{
       if(activeCars||activePeds)resetSurface(time);
@@ -709,5 +725,5 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     };
   }
   return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,
-    deepState:()=>({visible:residentCount,indoors:residentIndoors}),car,dispose,audibleVehicles};
+    deepState:()=>({visible:residentCount,indoors:residentIndoors}),passageCount:()=>passagePedestrians,car,dispose,audibleVehicles};
 }

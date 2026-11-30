@@ -9,6 +9,7 @@ import {makeArchitecture} from './architecture.js';
 import {makeMobility} from './mobility.js';
 import {makeStreets} from './streets.js';
 import {deepCeiling} from './deep-infrastructure.js';
+import {passageAt} from './ward-passages.js';
 import {environment,ambience} from './environment.js';
 
 const easeLift=u=>u*u*(3-2*u);
@@ -90,7 +91,9 @@ export function createGame(host,settings,onHud){
     else{camera.position.copy(p);camera.position.y+=(keys.has('ControlLeft')?1.04:standingEye)+(grounded&&(keys.has('KeyW')||keys.has('KeyS'))?.035*Math.sin(t*10):0);camera.rotation.set(pitch,yaw,0,'YXZ')}
   }
   function district(){if(p.y< -5)return 'Deepcities';if(p.y>=arch.crownTower.h+2)return 'Crown Observatory';if(p.y>=46)return 'Crown District';if(p.y>=13)return 'Middle Levels';
-    let nearest=streets.stops.filter(s=>Math.abs(s.y-p.y)<6).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0];
+    const passage=p.y<3&&passageAt(p.x,p.z);
+    if(passage)return passage.name;
+    const nearest=streets.stops.filter(s=>!s.waypoint&&Math.abs(s.y-p.y)<6).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0];
     return nearest?.name||'Mercek Mahallesi'}
   function frame(now){
     const elapsed=elapsedSeconds(now,last||now-16),real=Math.min(.22,elapsed);last=Math.max(last,now);
@@ -128,7 +131,7 @@ export function createGame(host,settings,onHud){
       return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,architectureVisible:arch.visible(),
         calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),
         liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),
-        crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),archive:streets.archiveState()};
+        crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),passagePedestrians:mob.passageCount(),archive:streets.archiveState()};
     },
   };
 }

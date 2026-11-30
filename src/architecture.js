@@ -1,5 +1,6 @@
 // Coronae's modular architecture. Geometry is batched by block and generated in metres.
 import {addFrontages,createFrontageMaterial,frontageProjection} from './frontages.js'
+import {addStreetwallInfill,passageLots,wardPassages} from './ward-passages.js'
 import {createFacade} from './facade-textures.js'
 
 function seedStream(seed) {
@@ -243,6 +244,7 @@ const tones=[
   [.60,.73,.78],[.70,.69,.68],[.62,.66,.74],[.69,.61,.69]
 ]
 const trimColor=[[.21,.62,.59],[.77,.52,.29],[.32,.53,.75],[.71,.30,.59]]
+const passageByBlock=new Map(wardPassages.map(ward=>[`${ward.i},${ward.j}`,ward]))
 
 function styleOf(i,j) {
   if(i>=7||i>3&&j>2)return 3
@@ -252,6 +254,8 @@ function styleOf(i,j) {
 }
 
 function describe(i,j) {
+  const passage=passageByBlock.get(i+','+j)
+  if(passage)return passageLots(passage)
   const random=seedStream(blockSeed(i,j)), style=styleOf(i,j)
   const palace=i===1 && j===-1
   const crown=(i===-8 && j===-6)||(i===-6 && j===-9)
@@ -271,6 +275,8 @@ function describe(i,j) {
     if(Math.abs(px-x)<(w+mainWidth)/2+.7 && Math.abs(pz-z)<(d+mainDepth)/2+.7)continue
     structures.push({x:px,z:pz,w,d,h:10+random()*(type===5?64:32),type:k%3,style,cut:1+random()*2})
   }
+  if(!palace&&!crown&&(Math.abs(i)>1||Math.abs(j)>1)&&random()<[.34,.54,.39,.27][style])
+    addStreetwallInfill(structures,i,j,style,random)
   return structures
 }
 
@@ -281,6 +287,16 @@ function addMassing(b,batch,detail,neon,ads,random,main,lowDetail) {
   const podium=Math.min(10,h*.24), shaft=h-podium
   const shell=(width,depth,y,height,bevel,topScale=1,dx=0,dz=0)=>{
     batch.tower(x,z,width,depth,y,height,bevel,color,topScale,dx,dz)
+  }
+  if(b.infill){
+    const setback=[.88,.96,.76][type],base=h*.74
+    shell(w,d,0,base,cut)
+    shell(w*setback,d*setback,base,h-base,cut*.68)
+    if(!lowDetail){
+      detail.tower(x,z,w*.42,d*.37,h-.04,1.14,.24,[.31,.36,.39])
+      detail.tower(x,z,w*.98,d*.981,base-.25,.48,cut,[.24,.30,.33])
+    }
+    return
   }
   shell(w,d,0,podium,cut*.5)
   if(type===0||type===4) {

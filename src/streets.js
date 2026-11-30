@@ -5,6 +5,8 @@ import {createStreetLights} from './street-lights.js';
 import {airStation,buildDeepInfrastructure,deepCeiling,deepFloor} from './deep-infrastructure.js';
 import {archiveEntrance,archiveRoom,atArchiveConsole,buildBakisSalonu} from './bakis-salonu.js';
 import {createSurveillanceArchive} from './surveillance-archive.js';
+import {passageStop,wardPassages} from './ward-passages.js';
+import {buildWardStreetKits} from './ward-street-kit.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
 const baseStops = [
   {name:'Mercek Mahallesi', x:-9, y:0, z:-8},
@@ -87,7 +89,7 @@ function servicePaving(T){
 
 export function makeStreets(scene,T,crownTower) {
   const group=new T.Group(); group.name='Coronae civic infrastructure'; scene.add(group);
-  const stops=[...baseStops];
+  const stops=[...baseStops,...wardPassages.map(passageStop)];
   const solids=[],doors=[],lifts=[],floors=[],ramps=[],fans=[],rooms=[],undergroundVenues=[];
   const cube=new T.BoxGeometry(1,1,1), drum=new T.CylinderGeometry(.5,.5,1,16);
   const dummy=new T.Object3D(), packets=new Map(), regions=new Map();
@@ -446,6 +448,16 @@ export function makeStreets(scene,T,crownTower) {
       }
     }
   }
+  const laneTexture=servicePaving(T),laneMaterials=[];
+  buildWardStreetKits({box,cyl,panel,lampPool,paving(ward,x,z,w,d){
+    const map=laneTexture.clone();
+    map.repeat.set(w/4,d/4);
+    const color={market:0x998176,optics:0x749296,contracts:0x929da4}[ward.id];
+    const material=new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.028,color,
+      roughness:.64,metalness:.13,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+    laneMaterials.push(material);
+    part(x,.012,z,w,d,1,material,signPlane,-Math.PI/2);
+  }});
   // Covered market awnings and reference-distance lighting around the Eye.
   for(let i=0;i<6;i++){
     const x=-75+i*10,z=14;
@@ -846,6 +858,7 @@ export function makeStreets(scene,T,crownTower) {
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(room=>inRoom(room,x,z,y))?.title||'';},
     wetness(weather){const roughness=({clear:.7,smog:.68,light:.44,heavy:.24})[weather]??.5;
-      for(const material of quayMaterials)material.roughness=roughness;}};
+      for(const material of quayMaterials)material.roughness=roughness;
+      for(const material of laneMaterials)material.roughness=.22+roughness*.74;}};
 }
 

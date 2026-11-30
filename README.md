@@ -17,4 +17,6 @@ Select Deepcities and walk straight from the lift to Hava Devir İstasyonu. The 
 
 Select EMTEKK Service Entrance to reach Bakış Salonu beneath the Sleepless Eye. Press E at the entrance and again at the archive console to cycle through Mercek, the Crown transit line, Alt Pazar, and Eastern Quay. The archive loops and fallback stills are original recordings from this project's city renderer. They load on site and playback pauses when you leave the gallery or open a menu.
 
+Alt Pazar Geçidi, Mercek Pasajı, and Sözleşme Avlusu connect streets through the middle of their blocks. Use the transit map to find their entrances. Each passage has its own storefronts, street furniture, and pedestrian circuit.
+
 Light and heavy rain add a water film to the street paving. Medium, High, and Ultra capture nearby scenery in its reflection. Low keeps the wet surface shading with no extra scene render. Reflections apply to the main outdoor ground plane.
