@@ -2,6 +2,7 @@ import {vehicleVoices} from './vehicle-audio.js';
 import {platformSpeaker} from './platform-speaker.js';
 import {createStreetVapour} from './vapour.js';
 import {createSmogCanopy} from './smog-canopy.js';
+import {createAirStationAudio} from './air-station-audio.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
@@ -33,6 +34,7 @@ export function environment(scene,renderer){
     scene.fog.color.copy(target);
     scene.fog.density=deep?.022:nearFog*T.MathUtils.lerp(1,.23,aboveSmog);
     sky.position.copy(p);sky.material.uniforms.haze.value.copy(target);sky.visible=!deep;scene.background=target;
+    hemi.intensity=deep?1.19:1.6;moon.intensity=deep?.92:2.25;
     moon.position.set(p.x-65,p.y+135,p.z-55);moon.target.position.copy(p);
     const qualityShadow=quality>=2;moon.castShadow=qualityShadow;renderer.shadowMap.enabled=qualityShadow;
     rain.visible=!deep&&p.y<900&&!inside&&(weather==='light'||weather==='heavy');
@@ -41,9 +43,10 @@ export function environment(scene,renderer){
   }
 }
 export function ambience(){
-  let ctx,master,wind,engine,harmonic,panner,osc,speaker,vehicles;
+  let ctx,master,wind,engine,harmonic,panner,osc,speaker,vehicles,airStationAudio;
   function start(){
     if(ctx){ctx.resume().catch(()=>{});return}ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);speaker=platformSpeaker(ctx,master);vehicles=vehicleVoices(ctx,master);
+    airStationAudio=createAirStationAudio(ctx,master);
     const noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=noise.getChannelData(0);let last=0;
     for(let i=0;i<data.length;i++){last=last*.94+Math.random()*.12-.06;data[i]=last}
     const source=ctx.createBufferSource();source.buffer=noise;source.loop=true;wind=ctx.createBiquadFilter();wind.type='lowpass';source.connect(wind).connect(master);source.start();
@@ -51,6 +54,7 @@ export function ambience(){
     harmonic=ctx.createOscillator();const hg=ctx.createGain();hg.gain.value=.009;harmonic.frequency.value=71;harmonic.connect(hg).connect(master);harmonic.start()
   }
   return {start,update(vol,p,weather,speed,t,active,inside,yaw=0,sources=null){if(!ctx)return;vehicles(active&&!inside&&vol>0?sources:null,p,yaw);speaker(p,yaw,t,active&&vol>0);master.gain.setTargetAtTime(active?vol:0,ctx.currentTime,.12);
+    airStationAudio(p,yaw,active&&vol>0,t);
     wind.frequency.value=p.y<0||inside?450:weather==='heavy'?4900:weather==='light'?2850:1200;
     osc.frequency.value=38+Math.abs(speed)*1.6+5*Math.sin(t*.33);panner.pan.value=speed?0:Math.sin(t*.17)*.85;
     engine.gain.value=speed?.05:.012+.008*Math.cos(t*.33);harmonic.frequency.value=p.y<0?49:71}}

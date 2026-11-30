@@ -1,3 +1,5 @@
+import {airStation} from './deep-infrastructure.js';
+
 export function undergroundRoutes(venues){
   return venues.map((room,i)=>{
     const face=room.z>0?-1:1;
@@ -24,7 +26,9 @@ export function createDeepResidents(venues){
     [26,-13,2],[35,-13,2],[38,-1,1],[35,8,3],[26,11,5],[22,5,0],[23,-5,2],
   ];
   const promenade=[
-    [-35,-7,3],[-9,-7,0],[16,-7,1],[33,-7,2],[34,6,2],[8,6,0],[-22,6,1],[-35,5,3],
+    [-35,-7,3],[-9,-7,0],[16,-7,1],[33,-7,2],[34,6,2],
+    [airStation.x+1,6,0],[airStation.x+1,35,3.5],[airStation.x-1.3,35,1],
+    [airStation.x-1.3,7,0],[-22,6,1],[-35,5,3],
   ];
   const people=[];
   function append(points,room,offset,index){

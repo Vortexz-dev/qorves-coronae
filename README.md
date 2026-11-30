@@ -13,4 +13,6 @@ Eastern Quay is accessible through the transit map. Walk east from the stop to r
 
 Select Crown Express on the transit map and press E inside the station to ride to the Crown Observatory, 3,028 metres above the city. Explore the lounge and landing deck, then take the same lift back down.
 
+Select Deepcities and walk straight from the lift to Hava Devir İstasyonu. The public aisle runs between operating air intakes and condensate tanks. The separate northern service approach ends at the sealed Level −11 bulkhead.
+
 Light and heavy rain add a water film to the street paving. Medium, High, and Ultra capture nearby scenery in its reflection. Low keeps the wet surface shading with no extra scene render. Reflections apply to the main outdoor ground plane.
