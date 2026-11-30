@@ -87,7 +87,8 @@ test('walk from the Deepcities lift through the air station and to the sealed lo
   expect(atRail.y).toBe(deepFloor);
 
   await walk('d',s=>s.x<17.2);
-  await walk('w',s=>s.z>51,{sprint:true});
+  // Leave the protected aisle at its near end before crossing the concourse.
+  await walk('s',s=>s.z<9,{sprint:true});
   await walk('d',s=>s.x<-7.6);
   await walk('s',s=>s.z<-85,{sprint:true,timeout:65000});
   const beforeGate=await state();
@@ -97,8 +98,4 @@ test('walk from the Deepcities lift through the air station and to the sealed lo
   expect(gate.z).toBeGreaterThanOrEqual(-87.53);
   expect(gate.y).toBe(deepFloor);
   expect(faults).toEqual([]);
-  await walk('w',s=>s.z>-81.5);
-  const beforeTurn=await state();
-  await walk('ArrowLeft',s=>s.time>beforeTurn.time+Math.PI/1.65);
-  await page.screenshot({path:info.outputPath('restricted-approach.png')});
 });
