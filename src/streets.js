@@ -2,7 +2,7 @@ import {createRailService} from './rail.js';
 import {beyondEastQuay,cargoCranes,makeHarbour,pier,shoreX} from './harbour.js';
 import {createWetRoad} from './wet-road.js';
 import {createStreetLights} from './street-lights.js';
-import {airStation,buildDeepInfrastructure,deepFloor} from './deep-infrastructure.js';
+import {airStation,buildDeepInfrastructure,deepCeiling,deepFloor} from './deep-infrastructure.js';
 import {archiveEntrance,archiveRoom,atArchiveConsole,buildBakisSalonu} from './bakis-salonu.js';
 import {createSurveillanceArchive} from './surveillance-archive.js';
 /** Public realm, concourses, premises and local vertical transit. All coordinates are metres. */
@@ -523,7 +523,7 @@ export function makeStreets(scene,T,crownTower) {
   const grip=deepPaving.clone();grip.repeat.set(1.6,11);
   const gripMaterial=new T.MeshStandardMaterial({map:grip,bumpMap:grip,bumpScale:.032,color:0x788d8e,roughness:.64,metalness:.22});
   const gripPlate=(x,y,z,w,d)=>part(x,y,z,w,d,1,gripMaterial,signPlane,-Math.PI/2);
-  box(0,-16,0,181,.65,181,'dark');
+  box(0,deepCeiling.y,0,181,deepCeiling.h,181,'dark');
   for(const s of [-1,1]){
     box(s*90,-20,0,.8,8,180,'concrete',true);box(0,-20,s*90,180,8,.8,'concrete',true);
   }

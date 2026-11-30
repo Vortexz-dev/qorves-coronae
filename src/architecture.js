@@ -428,7 +428,9 @@ export function makeArchitecture(scene,T) {
     root.add(chunk.base);chunks.push(chunk)
   }
   let previousX=Infinity,previousZ=Infinity,previousQ='',lastTime=-1
-  function update(x,z,quality='medium',time=0){
+  function update(x,z,quality='medium',time=0,occluded=false){
+    root.visible=!occluded
+    if(occluded)return
     displayClock.value=time
     if(Math.abs(x-previousX)<14&&Math.abs(z-previousZ)<14&&quality===previousQ&&active.size===0)return
     const q=typeof quality==='number'?quality:({low:0,medium:1,high:2,ultra:3})[String(quality).toLowerCase()]??1
@@ -466,7 +468,7 @@ export function makeArchitecture(scene,T) {
     if(!lot)return false
     return lot.some(b=>y<b.h+3&&Math.abs(x-b.x)<b.w/2+r+frontageProjection&&Math.abs(z-b.z)<b.d/2+r+frontageProjection)
   }
-  return {update,blocked,count,crownTower:{...cells.get('-8,-6')[0]},dispose(){
+  return {update,blocked,count,visible:()=>root.visible,crownTower:{...cells.get('-8,-6')[0]},dispose(){
     root.traverse(item=>item.geometry?.dispose())
     const owned=new Set()
     root.traverse(item=>{if(item.material)owned.add(item.material)})

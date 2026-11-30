@@ -8,9 +8,11 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {makeArchitecture} from './architecture.js';
 import {makeMobility} from './mobility.js';
 import {makeStreets} from './streets.js';
+import {deepCeiling} from './deep-infrastructure.js';
 import {environment,ambience} from './environment.js';
 
 const easeLift=u=>u*u*(3-2*u);
+const standingEye=1.71;
 
 export function createGame(host,settings,onHud){
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -85,7 +87,7 @@ export function createGame(host,settings,onHud){
   }
   function aim(){
     if(driving){const a=mob.car.rotation.y;camera.position.set(p.x-Math.sin(a)*6,p.y+3.1,p.z-Math.cos(a)*6);camera.lookAt(p.x+Math.sin(a)*6,p.y+1.0,p.z+Math.cos(a)*6)}
-    else{camera.position.copy(p);camera.position.y+=(keys.has('ControlLeft')?1.04:1.71)+(grounded&&(keys.has('KeyW')||keys.has('KeyS'))?.035*Math.sin(t*10):0);camera.rotation.set(pitch,yaw,0,'YXZ')}
+    else{camera.position.copy(p);camera.position.y+=(keys.has('ControlLeft')?1.04:standingEye)+(grounded&&(keys.has('KeyW')||keys.has('KeyS'))?.035*Math.sin(t*10):0);camera.rotation.set(pitch,yaw,0,'YXZ')}
   }
   function district(){if(p.y< -5)return 'Deepcities';if(p.y>=arch.crownTower.h+2)return 'Crown Observatory';if(p.y>=46)return 'Crown District';if(p.y>=13)return 'Middle Levels';
     let nearest=streets.stops.filter(s=>Math.abs(s.y-p.y)<6).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0];
@@ -94,7 +96,10 @@ export function createGame(host,settings,onHud){
     const elapsed=elapsedSeconds(now,last||now-16),real=Math.min(.22,elapsed);last=Math.max(last,now);
     if(!active)return;
     if(resizeDue||settings.quality!==quality)resize();dtAvg=dtAvg*.95+elapsed*.05;t+=real;frames++;
-    const q=qualities[quality];arch.update(p.x,p.z,q,t);streets.update(p.x,p.z,q,t,p.y,settings.weather);
+    const q=qualities[quality];
+    const ceilingOccludesSurface=p.y+standingEye+.04<deepCeiling.y-deepCeiling.h/2;
+    arch.update(p.x,p.z,q,t,ceilingOccludesSurface);
+    streets.update(p.x,p.z,q,t,p.y,settings.weather);
     mob.update(p.x,p.z,q,t,real,driving,p.y);
     const steps=Math.ceil(real/.018);for(let i=0;i<steps;i++)input(real/steps);aim();
     interior=streets.inside?.(p.x,p.z,p.y)||'';
@@ -120,7 +125,7 @@ export function createGame(host,settings,onHud){
       pitch=T.MathUtils.clamp(pitch-dy*.002*settings.sensitivity,-1.46,1.46);
     },
     state(){
-      return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,
+      return {x:p.x,y:p.y,z:p.z,driving,speed,interior,frames,time:t,buildings:arch.count,architectureVisible:arch.visible(),
         calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,fps:Math.round(1/dtAvg),
         liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),
         crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),archive:streets.archiveState()};

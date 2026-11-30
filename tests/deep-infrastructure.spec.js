@@ -64,6 +64,7 @@ test('walk from the Deepcities lift through the air station and to the sealed lo
   await page.getByRole('button',{name:/Deepcities/}).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#where')).toHaveText('Deepcities');
+  expect((await state()).architectureVisible).toBe(false);
 
   async function walk(key,condition,{sprint=false,timeout=35000}={}){
     if(sprint)await page.keyboard.down('Shift');
@@ -89,7 +90,7 @@ test('walk from the Deepcities lift through the air station and to the sealed lo
   await walk('d',s=>s.x<17.2);
   // Leave the protected aisle at its near end before crossing the concourse.
   await walk('s',s=>s.z<9,{sprint:true});
-  await walk('d',s=>s.x<-7.6);
+  await walk('d',s=>s.x<-7.6,{sprint:true});
   await walk('s',s=>s.z<-85,{sprint:true,timeout:65000});
   const beforeGate=await state();
   await walk('s',s=>s.time>beforeGate.time+1.4);

@@ -1,4 +1,5 @@
 export const deepFloor = -24;
+export const deepCeiling = {y:-16,h:.65};
 export const airStation = {x:17,z:30,y:deepFloor,w:32,d:38,title:'Hava Devir İstasyonu'};
 export const airIntakes = [
   {x:airStation.x-7.3,y:deepFloor+1.93,z:23.7,rotationSpeed:2.4,frequency:47},

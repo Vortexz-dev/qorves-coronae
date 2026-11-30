@@ -125,7 +125,9 @@ export function createSurveillanceArchive(T) {
     },
     state() {
       const frame=frameKind();
-      return {channel:archiveChannels[selected].id,active,frame,playing:frame==='video'&&!video.paused,position:video.currentTime};
+      const duration=Number.isFinite(video.duration)?video.duration:0;
+      return {channel:archiveChannels[selected].id,active,frame,playing:frame==='video'&&!video.paused,
+        position:video.currentTime,duration};
     },
   };
 }

@@ -65,11 +65,14 @@ test('enter Bakış Salonu, operate its four archive channels and leave playback
   expect((await state()).y).toBe(archiveRoom.y);
   await expect(page.locator('#prompt')).toContainText('Change archive channel');
 
-  await page.waitForFunction(()=>window.coronaeStatus.archive.position>5.7,null,{timeout:25000});
   await page.waitForFunction(()=>{
-    const {playing,position}=window.coronaeStatus.archive;
-    return playing&&position>.06&&position<1.5;
-  },null,{timeout:12000});
+    const {playing,position,duration}=window.coronaeStatus.archive;
+    return playing&&duration>5&&position>duration*.64;
+  },null,{timeout:25000});
+  await page.waitForFunction(()=>{
+    const {playing,position,duration}=window.coronaeStatus.archive;
+    return playing&&position<duration*.43;
+  },null,{timeout:16000});
   await page.screenshot({path:info.outputPath('bakis-salonu.png')});
 
   for(const channel of [...archiveChannels.slice(1),archiveChannels[0]]){
@@ -102,6 +105,7 @@ test('enter Bakış Salonu, operate its four archive channels and leave playback
   await page.keyboard.press('Enter');
   await expect(page.locator('#where')).toHaveText('Mercek Mahallesi');
   expect((await state()).archive).toMatchObject({active:false,playing:false});
+  expect((await state()).architectureVisible).toBe(true);
   expect(faults).toEqual([]);
 });
 
