@@ -1,3 +1,5 @@
+import {pedestrianHeadLooks} from './pedestrian-heads.js';
+
 const outfits=[
   {coat:0x314d59,trim:0x4e767e,trousers:0x263640,lining:0x5ca99f,kind:'rain'},
   {coat:0x84523e,trim:0xa16f47,trousers:0x3d4141,lining:0xc49b60,kind:'dock'},
@@ -34,10 +36,15 @@ function limbModels(T,k){
     tailored(T,[[-.435,.071,.062],[-.34,.081,.078],[-.16,.096,.091],[.04,.093,.082]]),
     tailored(T,[[-.439,.047,.050],[-.32,.055,.058],[-.16,.064,.067],[.024,.071,.062]]),
   ];
-  const boot=k.loft([[-.069,.047,-.083,.035],[-.028,.062,-.087,.038],
-    [.108,.064,-.084,-.006],[.164,.059,-.077,-.042]]);
-  const sleeve=tailored(T,[[-.314,.050,.054],[-.23,.057,.060],[-.08,.071,.066],[.035,.073,.074]]);
-  const forearm=tailored(T,[[-.246,.039,.042],[-.14,.046,.048],[-.04,.052,.052],[.018,.052,.052]]);
+  const boot=k.loft([[-.075,.038,-.087,.010,.29],[-.050,.054,-.087,.044,.27],
+    [.012,.058,-.087,.034,.28],[.078,.057,-.087,.002,.34],
+    [.130,.050,-.087,-.025,.40],[.162,.029,-.084,-.043,.45]]);
+  const sole=k.loft([[-.072,.038,-.089,-.076],[-.045,.054,-.089,-.073],
+    [.086,.057,-.089,-.074],[.139,.043,-.089,-.075],[.163,.028,-.083,-.076]]);
+  const sleeve=tailored(T,[[-.314,.050,.052],[-.23,.052,.056],[-.11,.061,.062],[-.035,.068,.070],[.032,.046,.057]],16);
+  const forearm=tailored(T,[[-.247,.036,.039],[-.16,.043,.048],[-.08,.048,.052],[-.025,.048,.048],[.025,.035,.040]],16);
+  const elbowFold=tailored(T,[[-.323,.042,.045],[-.307,.055,.058],[-.276,.056,.061],[-.249,.052,.057]],16);
+  const wristCuff=tailored(T,[[-.251,.043,.047],[-.238,.050,.051],[-.209,.050,.053],[-.192,.044,.047]],16);
   const models=outfits.map(({coat,trim,trousers,lining,kind})=>{
     const upper=k.make(),lower=k.make(),foot=k.make(),nearLeg=k.make(),arm=k.make(),elbow=k.make(),nearArm=k.make();
     upper.part(leg[0],trousers);
@@ -48,16 +55,17 @@ function limbModels(T,k){
     lower.part(leg[1],trousers);
     if(kind==='dock')lower.part(k.drum,lining,0,-.245,0,.116,.036,.135);
     foot.part(boot,kind==='office'?0x151b23:0x24272a);
-    foot.rect(0x11171a,0,-.074,.044,.122,.020,.212);
+    foot.part(sole,0x11171a);
     if(kind!=='office')for(let i=0;i<3;i++)foot.rect(trim,0,-.018-i*.007,.04+i*.021,.077,.008,.008);
     nearLeg.part(leg[0],trousers);
     nearLeg.part(leg[1],trousers,0,-.43,0);
     nearLeg.part(boot,0x20272c,0,-.779,0);
     arm.part(sleeve,coat);
-    arm.part(k.drum,trim,0,-.08,0,.139,.032,.140);
+    arm.part(elbowFold,coat);
+    arm.rect(trim,.019,-.095,.067,.056,.028,.010,0,0,.14);
     elbow.part(forearm,kind==='service'?0x637a7b:coat);
-    elbow.part(k.drum,trim,0,-.219,0,.080,.043,.087);
-    elbow.part(k.head,0x293139,0,-.280,.009,.077,.104,.063);
+    elbow.part(wristCuff,trim);
+    elbow.part(k.head,0x293139,0,-.277,.009,.068,.091,.058);
     if(kind==='service')elbow.lamp(0x70d7d2,0,-.137,.047,.033,.052,.012);
     nearArm.part(sleeve,coat);
     nearArm.part(forearm,coat,0,-.30,0);
@@ -67,7 +75,7 @@ function limbModels(T,k){
       sleeve:arm.finish(),forearm:elbow.finish(),arm:nearArm.finish(),
     };
   });
-  for(const geometry of [...leg,boot,sleeve,forearm])geometry.dispose();
+  for(const geometry of [...leg,boot,sole,sleeve,forearm,elbowFold,wristCuff])geometry.dispose();
   return models;
 }
 
@@ -75,29 +83,33 @@ export function pedestrianSpecies(index){
   return ({11:'goblin',18:'cüce',23:'tabaxi',27:'ork'})[index]??'human';
 }
 
-export function createPedestrianModels(T,k){
+export function createPedestrianModels(T,k,detailedHeads=false){
   const lengths={rain:.63,dock:.84,street:.76,office:.79,service:.87,casual:.80};
   const coatShells=outfits.map(({kind})=>tailored(T,[
     [lengths[kind],.178,.128,-.018],[.887,.163,.112,-.009],
-    [1.065,.151,.109],[1.29,.191,.125],[1.425,.222,.117,-.015],[1.485,.139,.098,-.014],
-  ].sort((a,b)=>a[0]-b[0]),12));
+    [1.065,.151,.109],[1.29,.181,.125],[1.382,.199,.119,-.012],
+    [1.435,.190,.101,-.018],[1.485,.126,.093,-.014],
+  ].sort((a,b)=>a[0]-b[0]),16));
   const face=new T.SphereGeometry(.5,14,10),headwear=new T.SphereGeometry(.5,12,8);
   const people=[];
   for(let index=0;index<28;index++){
     const species=pedestrianSpecies(index);
     const id=(index*5+Math.floor(index/6))%outfits.length;
     const {coat,trim,trousers,lining,kind}=outfits[id],body=k.make();
+    const headIndex=species==='human'?(index+Math.floor(index/5))%pedestrianHeadLooks.length:null;
+    const look=headIndex===null?null:pedestrianHeadLooks[headIndex];
     const skin=species==='goblin'?0x87956a:species==='tabaxi'?0xb58b68:
-      species==='ork'?0x78906c:skinTones[id];
-    const hair=hairTones[(index*5+2)%hairTones.length],chin=kind==='office'?0x5b4137:0x68483d;
+      species==='ork'?0x78906c:look?.skin??skinTones[id];
+    const hair=look?.hair??hairTones[(index*5+2)%hairTones.length],chin=kind==='office'?0x5b4137:0x68483d;
     body.part(coatShells[id],coat);
     body.part(k.drum,0x202b30,0,1.449,-.006,.26,.07,.199);
-    body.rect(lining,.009,1.17,.123,.023,.353,.015,-.08);
+    body.rect(lining,.009,1.17,.123,.009,.347,.009,-.08);
     body.rect(0x222c30,0,.927,.006,.322,.042,.223);
     body.rect(0x95a39e,.024,.927,.126,.063,.037,.031);
     for(const side of [-1,1]){
-      body.rect(trim,side*.107,1.356,.105,.052,.240,.019,-.12,0,side*-.38);
-      body.rect(trim,side*.103,1.056,.113,.093,.039,.019,-.075);
+      body.rect(trim,side*.087,1.349,.110,.037,.223,.013,-.12,0,side*-.32);
+      body.rect(trim,side*.101,1.057,.114,.095,.019,.013,-.075);
+      body.rect(coat,side*.101,1.030,.121,.092,.030,.009,-.075);
       if(kind==='dock'||kind==='service'){
         body.rect(lining,side*.169,1.385,.086,.069,.030,.034);
         body.rect(0x1c272c,side*.128,.978,.096,.067,.108,.030);
@@ -112,13 +124,20 @@ export function createPedestrianModels(T,k){
       body.rect(lining,0,1.167,.168,.247,.025,.012);
       body.rect(trim,-.097,1.351,.092,.057,.221,.026,-.12);
     }else if(kind==='office'){
-      body.rect(0xa2a5a4,0,1.377,.115,.108,.196,.022,-.14);
-      body.rect(0x643e50,0,1.324,.128,.031,.182,.014,-.13);
+      body.rect(0xa2a5a4,0,1.373,.117,.081,.178,.017,-.14);
+      body.rect(0x643e50,0,1.322,.128,.022,.169,.012,-.13);
     }
+    const jacket=species==='human'&&detailedHeads?body.finish():null;
     body.part(k.drum,skin,0,1.48,0,.107,.153,.105);
     body.part(face,skin,0,1.637,.019,.22,.278,.219);
     body.part(headwear,hair,0,1.724,-.017,.228,.151,.215,-.05);
-    if(index%5===1||species==='cüce'){
+    if(headIndex===0){
+      body.part(headwear,hair,0,1.746,-.024,.237,.161,.218);
+    }else if(headIndex===1){
+      body.part(headwear,hair,-.058,1.662,.008,.142,.24,.163,0,0,-.22);
+    }else if(headIndex===2){
+      body.part(headwear,hair,-.041,1.710,.071,.153,.110,.134,-.22,0,.32);
+    }else if(index%5===1||species==='cüce'){
       body.part(headwear,hair,0,1.563,.039,.202,.167,.206,.16);
     }else if(kind==='rain'){
       body.part(headwear,trim,0,1.732,-.034,.248,.171,.232);
@@ -154,7 +173,7 @@ export function createPedestrianModels(T,k){
     }
     const height=species==='goblin'?.78:species==='cüce'?.81:species==='ork'?1.10:.96+index%7*.018;
     const wide=species==='cüce'?1.24:species==='ork'?1.14:.94+index%3*.065;
-    people.push({body:body.finish(),id,coat,trousers,height,wide,species});
+    people.push({body:body.finish(),jacket,id,coat,trousers,height,wide,species,headIndex});
   }
   face.dispose();headwear.dispose();coatShells.forEach(shell=>shell.dispose());
   return {people,limbs:limbModels(T,k)};

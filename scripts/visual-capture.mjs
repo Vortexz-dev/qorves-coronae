@@ -35,6 +35,10 @@ const scenes=[
   {id:'weather-switch-high',zone:'Mercek Mahallesi',focus:['shader-transition','reflections','black-glass'],
     startWeather:'clear',weather:'heavy',quality:2},
   {id:'surface-shadows',zone:'Mercek Mahallesi',focus:['shadowing','night-key-light','sleepless-eye'],weather:'clear',quality:2},
+  {id:'portrait-ash',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['close-human-face','hair','outfit'],
+    weather:'clear',quality:2,walk:21.3,look:[140,110],captureAt:7,motion:true,motionInterval:.35},
+  {id:'portrait-blink',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['eyelids','gaze','upper-body-motion'],
+    weather:'clear',quality:2,walk:12,look:[85,100],captureAt:7.923,motion:true,motionInterval:.26},
   ...[1,2].flatMap(quality=>[
     {id:`eye-furniture-${quality}`,zone:'Mercek Mahallesi',focus:['bench','kiosk','surface-contact'],weather:'clear',quality,look:[-615,255]},
     {id:`pasaj-fixtures-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics-kiosk','canopy','practical-lighting'],weather:'clear',quality,walk:9,look:[365,125]},

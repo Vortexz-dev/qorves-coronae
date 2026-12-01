@@ -1,0 +1,1331 @@
+{
+  "bundle": "game-uufrqpMg.js",
+  "scope": "High. Normal close crossing with four or five fixed phases; four extra diagnostic view angles change only camera after actual gameplay pose/capacity selection.",
+  "cams": [
+    {
+      "id": "copper",
+      "captures": [
+        {
+          "pose": 0,
+          "time": 5.75,
+          "png": "copper-motion-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 126.00975999988528,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 308,
+            "time": 5.75,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 126.00975999988528,
+              "yaw": 3.141592653589793,
+              "pitch": -0.20400000000000001,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.169870824881436,
+            "z": 128.80344309065333,
+            "y": 0.022,
+            "yaw": -2.933232620862041,
+            "variant": 17,
+            "look": 2,
+            "kind": 3,
+            "height": 1.014,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.015148421828343653,
+            "feet": [
+              0.08899999999999997,
+              0.08900000000000008,
+              0.19258901104756238,
+              -0.27515292443630845
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 57.169870824881436,
+              "z": 128.80344309065333,
+              "y": 0.022,
+              "yaw": -2.933232620862041,
+              "variant": 17,
+              "look": 2,
+              "kind": 3,
+              "height": 1.014,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.015148421828343653,
+              "feet": [
+                0.08899999999999997,
+                0.08900000000000008,
+                0.19258901104756238,
+                -0.27515292443630845
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 1,
+          "time": 5.91,
+          "png": "copper-motion-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 126.00975999988528,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 338,
+            "time": 5.91,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 126.00975999988528,
+              "yaw": 3.141592653589793,
+              "pitch": -0.20400000000000001,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.137435854014726,
+            "z": 128.65003444466205,
+            "y": 0.022,
+            "yaw": -2.9332326208620376,
+            "variant": 17,
+            "look": 2,
+            "kind": 3,
+            "height": 1.014,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": -0.004525502642905591,
+            "feet": [
+              0.08899999999999986,
+              0.23452544000067788,
+              0.037953902566299574,
+              -0.09147540072049946
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 57.137435854014726,
+              "z": 128.65003444466205,
+              "y": 0.022,
+              "yaw": -2.9332326208620376,
+              "variant": 17,
+              "look": 2,
+              "kind": 3,
+              "height": 1.014,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": -0.004525502642905591,
+              "feet": [
+                0.08899999999999986,
+                0.23452544000067788,
+                0.037953902566299574,
+                -0.09147540072049946
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 2,
+          "time": 6.1,
+          "png": "copper-motion-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 126.00975999988528,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 369,
+            "time": 6.1,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 126.00975999988528,
+              "yaw": 3.141592653589793,
+              "pitch": -0.20400000000000001,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.098919326110504,
+            "z": 128.46786167754738,
+            "y": 0.022,
+            "yaw": -2.9332326208620323,
+            "variant": 17,
+            "look": 2,
+            "kind": 3,
+            "height": 1.014,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.025538433387895854,
+            "feet": [
+              0.08899999999999997,
+              0.12715417501045356,
+              -0.14567528875519783,
+              0.2766929725069375
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 57.098919326110504,
+              "z": 128.46786167754738,
+              "y": 0.022,
+              "yaw": -2.9332326208620323,
+              "variant": 17,
+              "look": 2,
+              "kind": 3,
+              "height": 1.014,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.025538433387895854,
+              "feet": [
+                0.08899999999999997,
+                0.12715417501045356,
+                -0.14567528875519783,
+                0.2766929725069375
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 3,
+          "time": 6.29,
+          "png": "copper-motion-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 126.00975999988528,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 480,
+            "time": 6.29,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 56,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 126.00975999988528,
+              "yaw": 3.141592653589793,
+              "pitch": -0.20400000000000001,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.06040279820628,
+            "z": 128.28568891043273,
+            "y": 0.022,
+            "yaw": -2.9332326208620283,
+            "variant": 17,
+            "look": 2,
+            "kind": 3,
+            "height": 1.014,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.0038231488503921163,
+            "feet": [
+              0.13637349126472909,
+              0.08899999999999997,
+              -0.27029664523134483,
+              0.1384374554071739
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 57.06040279820628,
+              "z": 128.28568891043273,
+              "y": 0.022,
+              "yaw": -2.9332326208620283,
+              "variant": 17,
+              "look": 2,
+              "kind": 3,
+              "height": 1.014,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.0038231488503921163,
+              "feet": [
+                0.13637349126472909,
+                0.08899999999999997,
+                -0.27029664523134483,
+                0.1384374554071739
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "amber",
+      "captures": [
+        {
+          "pose": 0,
+          "time": 27.65,
+          "png": "amber-motion-0.png",
+          "p": {
+            "x": 15.319999999999997,
+            "y": -24,
+            "z": 34.12879999999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "Hava Devir İstasyonu",
+            "frames": 1623,
+            "time": 27.65,
+            "buildings": 1984,
+            "architectureVisible": false,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 15.319999999999997,
+              "y": -22.29,
+              "z": 34.12879999999997,
+              "yaw": -0.5584073464102071,
+              "pitch": -0.36,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 0,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 30,
+              "indoors": 4
+            },
+            "passagePedestrians": 0,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 18,
+            "z": 30.944425000073316,
+            "y": -23.913999999999998,
+            "yaw": 0,
+            "variant": 20,
+            "look": 0,
+            "kind": 1,
+            "height": 1.068,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": -0.0043835877692148945,
+            "feet": [
+              0.08899999999999986,
+              0.2066076633082421,
+              0.07686008316152773,
+              -0.1763802647193769
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 18,
+              "z": 30.944425000073316,
+              "y": -23.913999999999998,
+              "yaw": 0,
+              "variant": 20,
+              "look": 0,
+              "kind": 1,
+              "height": 1.068,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": -0.0043835877692148945,
+              "feet": [
+                0.08899999999999986,
+                0.2066076633082421,
+                0.07686008316152773,
+                -0.1763802647193769
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 1,
+          "time": 27.83,
+          "png": "amber-motion-1.png",
+          "p": {
+            "x": 15.319999999999997,
+            "y": -24,
+            "z": 34.12879999999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "Hava Devir İstasyonu",
+            "frames": 1648,
+            "time": 27.83,
+            "buildings": 1984,
+            "architectureVisible": false,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 15.319999999999997,
+              "y": -22.29,
+              "z": 34.12879999999997,
+              "yaw": -0.5584073464102071,
+              "pitch": -0.36,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 0,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 30,
+              "indoors": 4
+            },
+            "passagePedestrians": 0,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 18,
+            "z": 31.218925000073316,
+            "y": -23.913999999999998,
+            "yaw": 0,
+            "variant": 20,
+            "look": 0,
+            "kind": 1,
+            "height": 1.068,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.02699154346891383,
+            "feet": [
+              0.08899999999999997,
+              0.08899999999999997,
+              -0.18016238874859358,
+              0.28757954673527725
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 18,
+              "z": 31.218925000073316,
+              "y": -23.913999999999998,
+              "yaw": 0,
+              "variant": 20,
+              "look": 0,
+              "kind": 1,
+              "height": 1.068,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.02699154346891383,
+              "feet": [
+                0.08899999999999997,
+                0.08899999999999997,
+                -0.18016238874859358,
+                0.28757954673527725
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 2,
+          "time": 28,
+          "png": "amber-motion-2.png",
+          "p": {
+            "x": 15.319999999999997,
+            "y": -24,
+            "z": 34.12879999999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "Hava Devir İstasyonu",
+            "frames": 1675,
+            "time": 28,
+            "buildings": 1984,
+            "architectureVisible": false,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 15.319999999999997,
+              "y": -22.29,
+              "z": 34.12879999999997,
+              "yaw": -0.5584073464102071,
+              "pitch": -0.36,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 0,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 30,
+              "indoors": 4
+            },
+            "passagePedestrians": 0,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 18,
+            "z": 31.478175000073314,
+            "y": -23.913999999999998,
+            "yaw": 0,
+            "variant": 20,
+            "look": 0,
+            "kind": 1,
+            "height": 1.068,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": -0.004816254179595261,
+            "feet": [
+              0.2308418811656674,
+              0.08899999999999997,
+              -0.10740300007070616,
+              0.04483610104237757
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 18,
+              "z": 31.478175000073314,
+              "y": -23.913999999999998,
+              "yaw": 0,
+              "variant": 20,
+              "look": 0,
+              "kind": 1,
+              "height": 1.068,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": -0.004816254179595261,
+              "feet": [
+                0.2308418811656674,
+                0.08899999999999997,
+                -0.10740300007070616,
+                0.04483610104237757
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 3,
+          "time": 28.18,
+          "png": "amber-motion-3.png",
+          "p": {
+            "x": 15.319999999999997,
+            "y": -24,
+            "z": 34.12879999999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "Hava Devir İstasyonu",
+            "frames": 1763,
+            "time": 28.18,
+            "buildings": 1984,
+            "architectureVisible": false,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 15.319999999999997,
+              "y": -22.29,
+              "z": 34.12879999999997,
+              "yaw": -0.5584073464102071,
+              "pitch": -0.36,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 0,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 30,
+              "indoors": 4
+            },
+            "passagePedestrians": 0,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 18,
+            "z": 31.75267500007333,
+            "y": -23.913999999999998,
+            "yaw": 0,
+            "variant": 20,
+            "look": 0,
+            "kind": 1,
+            "height": 1.068,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.02531766143594035,
+            "feet": [
+              0.08900000000000008,
+              0.08900000000000008,
+              0.25555556461612705,
+              -0.2121863708677437
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 18,
+              "z": 31.75267500007333,
+              "y": -23.913999999999998,
+              "yaw": 0,
+              "variant": 20,
+              "look": 0,
+              "kind": 1,
+              "height": 1.068,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.02531766143594035,
+              "feet": [
+                0.08900000000000008,
+                0.08900000000000008,
+                0.25555556461612705,
+                -0.2121863708677437
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 4,
+          "time": 28.32,
+          "png": "amber-motion-4.png",
+          "p": {
+            "x": 15.319999999999997,
+            "y": -24,
+            "z": 34.12879999999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "Hava Devir İstasyonu",
+            "frames": 1787,
+            "time": 28.32,
+            "buildings": 1984,
+            "architectureVisible": false,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 15.319999999999997,
+              "y": -22.29,
+              "z": 34.12879999999997,
+              "yaw": -0.5584073464102071,
+              "pitch": -0.36,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 0,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 30,
+              "indoors": 4
+            },
+            "passagePedestrians": 0,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 18,
+            "z": 31.96617500007334,
+            "y": -23.913999999999998,
+            "yaw": 0,
+            "variant": 20,
+            "look": 0,
+            "kind": 1,
+            "height": 1.068,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": -0.00499966763225107,
+            "feet": [
+              0.08899999999999986,
+              0.22391729861346266,
+              0.05564919757492539,
+              -0.13174393514645286
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 18,
+              "z": 31.96617500007334,
+              "y": -23.913999999999998,
+              "yaw": 0,
+              "variant": 20,
+              "look": 0,
+              "kind": 1,
+              "height": 1.068,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": -0.00499966763225107,
+              "feet": [
+                0.08899999999999986,
+                0.22391729861346266,
+                0.05564919757492539,
+                -0.13174393514645286
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "ash",
+      "captures": [
+        {
+          "pose": 0,
+          "time": 7,
+          "png": "ash-motion-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 133.3595199999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 406,
+            "time": 7,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 133.3595199999997,
+              "yaw": 2.861592653589793,
+              "pitch": -0.09,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 4
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.51540000000324,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "kind": 0,
+            "height": 0.96,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.0022682100689751447,
+            "feet": [
+              0.08899999999999997,
+              0.24188838220715525,
+              -0.01783261816834712,
+              0.04349655199901668
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 55.94,
+              "z": 136.51540000000324,
+              "y": 0.022,
+              "yaw": 3.141592653589793,
+              "variant": 14,
+              "look": 1,
+              "kind": 0,
+              "height": 0.96,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.0022682100689751447,
+              "feet": [
+                0.08899999999999997,
+                0.24188838220715525,
+                -0.01783261816834712,
+                0.04349655199901668
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 1,
+          "time": 7.15,
+          "png": "ash-motion-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 133.3595199999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 434,
+            "time": 7.15,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 133.3595199999997,
+              "yaw": 2.861592653589793,
+              "pitch": -0.09,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 4
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.30990000000332,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "kind": 0,
+            "height": 0.96,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.022950059763172347,
+            "feet": [
+              0.08900000000000008,
+              0.08900000000000008,
+              -0.23189511816834577,
+              0.23584681731552498
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 55.94,
+              "z": 136.30990000000332,
+              "y": 0.022,
+              "yaw": 3.141592653589793,
+              "variant": 14,
+              "look": 1,
+              "kind": 0,
+              "height": 0.96,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.022950059763172347,
+              "feet": [
+                0.08900000000000008,
+                0.08900000000000008,
+                -0.23189511816834577,
+                0.23584681731552498
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 2,
+          "time": 7.35,
+          "png": "ash-motion-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 133.3595199999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 464,
+            "time": 7.35,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 133.3595199999997,
+              "yaw": 2.861592653589793,
+              "pitch": -0.09,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 4
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.0359000000034,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "kind": 0,
+            "height": 0.96,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.00859409660619153,
+            "feet": [
+              0.22797800975137728,
+              0.08899999999999997,
+              0.1181704635351983,
+              -0.04956984935113781
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 55.94,
+              "z": 136.0359000000034,
+              "y": 0.022,
+              "yaw": 3.141592653589793,
+              "variant": 14,
+              "look": 1,
+              "kind": 0,
+              "height": 0.96,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.00859409660619153,
+              "feet": [
+                0.22797800975137728,
+                0.08899999999999997,
+                0.1181704635351983,
+                -0.04956984935113781
+              ]
+            }
+          ]
+        },
+        {
+          "pose": 3,
+          "time": 7.55,
+          "png": "ash-motion-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 133.3595199999997,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 575,
+            "time": 7.549900000000001,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 133.3595199999997,
+              "yaw": 2.861592653589793,
+              "pitch": -0.09,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 5
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.7620370000035,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "kind": 0,
+            "height": 0.96,
+            "wide": 1.0699999999999998,
+            "detailed": true,
+            "moving": true,
+            "bob": 0.0027799212393946893,
+            "feet": [
+              0.08899999999999986,
+              0.14339964519748882,
+              0.13289812779940083,
+              -0.26463920299024085
+            ]
+          },
+          "shortlist": [
+            {
+              "x": 55.94,
+              "z": 135.7620370000035,
+              "y": 0.022,
+              "yaw": 3.141592653589793,
+              "variant": 14,
+              "look": 1,
+              "kind": 0,
+              "height": 0.96,
+              "wide": 1.0699999999999998,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.0027799212393946893,
+              "feet": [
+                0.08899999999999986,
+                0.14339964519748882,
+                0.13289812779940083,
+                -0.26463920299024085
+              ]
+            },
+            {
+              "x": 55.94,
+              "z": 146.25581099999673,
+              "y": 0.022,
+              "yaw": 3.141592653589793,
+              "variant": 4,
+              "look": 1,
+              "kind": 2,
+              "height": 1.032,
+              "wide": 1.005,
+              "detailed": true,
+              "moving": true,
+              "bob": 0.0209755580480847,
+              "feet": [
+                0.08899999999999986,
+                0.08899999999999986,
+                0.22317806447461,
+                -0.2445638710092609
+              ]
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

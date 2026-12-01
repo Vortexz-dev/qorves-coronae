@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-01T20:28:27.930Z",
+  "url": "http://127.0.0.1:4198/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "85aa058a25a5028480dae027bb94f169ad1e382b",
+  "dirty": true,
+  "views": [
+    {
+      "id": "portrait-ash",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "close-human-face",
+        "hair",
+        "outfit"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 21.3,
+      "look": [
+        140,
+        110
+      ],
+      "captureAt": 7,
+      "motion": true,
+      "motionInterval": 0.35,
+      "errors": [],
+      "warnings": [],
+      "file": "portrait-ash.jpg",
+      "sha256": "532da6c06f26edacf795706235925c9426a43c1de3486a72f7356443bd2ebfd0",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 133.3753599999994,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 384,
+        "time": 7.005600000023872,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 133.3753599999994,
+          "yaw": 2.861592653589793,
+          "pitch": -0.09,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 4,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-D1BhsBDU.js"
+      },
+      "followup": {
+        "file": "portrait-ash-followup.jpg",
+        "sha256": "223c42607f409348dc5a7705d53860cc0bf5c8d951e352af87134eca33be1779",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 133.3753599999994,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 405,
+          "time": 7.355600000023877,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 57,
+            "y": 1.71,
+            "z": 133.3753599999994,
+            "yaw": 2.861592653589793,
+            "pitch": -0.09,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 4,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    }
+  ]
+}

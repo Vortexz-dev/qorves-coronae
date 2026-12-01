@@ -119,3 +119,43 @@ test('damaged optional material or prop assets preserve existing world entry',as
   expect(await page.evaluate(()=>window.coronaeStatus)).toMatchObject({scannedSurfaces:3,scannedProps:1});
   await expect(page.locator('#where')).toHaveText('Mercek Mahallesi');
 });
+
+async function enterMercekPassage(page){
+  await page.goto(base);
+  await page.locator('#enter').click();
+  await page.waitForFunction(()=>window.coronaeStatus?.frames>=8);
+  await page.keyboard.press('m');
+  await page.waitForFunction(()=>!document.pointerLockElement);
+  await page.getByRole('button',{name:/Mercek Pasajı/}).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#where')).toHaveText('Mercek Pasajı');
+  await page.waitForFunction(()=>window.coronaeStatus.passagePedestrians>0);
+}
+
+test('nearby human pedestrians use three loaded textured appearances',async({page})=>{
+  const faults=[];
+  page.on('pageerror',error=>faults.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')faults.push(message.text())});
+  await page.addInitScript(()=>localStorage.setItem('coronae-settings',JSON.stringify({quality:1,weather:'clear',volume:0})));
+  await enterMercekPassage(page);
+  await page.waitForFunction(()=>window.coronaeStatus.pedestrianDetail?.visible>0);
+  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toMatchObject({looks:3,woven:true});
+  expect(faults).toEqual([]);
+});
+
+test('a damaged head model preserves city entry and coarse crowd rendering',async({page})=>{
+  await page.route('**/assets/pedestrians/pedestrian-heads.glb',route=>route.fulfill({
+    contentType:'model/gltf-binary',body:'damaged character geometry',
+  }));
+  await enterMercekPassage(page);
+  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toEqual({looks:0,visible:0,woven:true});
+});
+
+test('a damaged clothing map preserves detailed faces and matte clothing',async({page})=>{
+  await page.route('**/assets/pedestrians/fabric-normal.webp',route=>route.fulfill({
+    contentType:'image/webp',body:'damaged textile map',
+  }));
+  await enterMercekPassage(page);
+  await page.waitForFunction(()=>window.coronaeStatus.pedestrianDetail?.visible>0);
+  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toMatchObject({looks:3,woven:false});
+});

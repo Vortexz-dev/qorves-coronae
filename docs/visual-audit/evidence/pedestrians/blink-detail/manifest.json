@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-01T20:48:08.668Z",
+  "url": "http://127.0.0.1:4204/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "85aa058a25a5028480dae027bb94f169ad1e382b",
+  "dirty": true,
+  "views": [
+    {
+      "id": "portrait-blink",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "eyelids",
+        "gaze",
+        "upper-body-motion"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 12,
+      "look": [
+        85,
+        100
+      ],
+      "captureAt": 7.923,
+      "motion": true,
+      "motionInterval": 0.26,
+      "errors": [],
+      "warnings": [],
+      "file": "portrait-blink.jpg",
+      "sha256": "c15c75188d220e4c943a7c6c9ee8eef6b0c6e60664a298104fe380054824b27f",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 124.01535999999953,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 443,
+        "time": 7.939099999928517,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 124.01535999999953,
+          "yaw": 2.971592653589793,
+          "pitch": -0.07,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 6,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BbDQ6NQ3.js"
+      },
+      "followup": {
+        "file": "portrait-blink-followup.jpg",
+        "sha256": "15c453eba01ceaea98aa5d270c578b6cad9a568342fe9b2abc24e66cef03a317",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 124.01535999999953,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 459,
+          "time": 8.205799999928512,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 57,
+            "y": 1.71,
+            "z": 124.01535999999953,
+            "yaw": 2.971592653589793,
+            "pitch": -0.07,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 3,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 5,
+            "walking": 8,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    }
+  ]
+}

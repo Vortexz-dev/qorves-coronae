@@ -14,6 +14,20 @@ export function pedestrianBob(phase,time,weight){
   return idle+(walking-idle)*weight;
 }
 
+export function pedestrianBlink(time,seed){
+  const interval=3.45+(seed%7)*.37;
+  const phase=(time+seed*.71)%interval;
+  const smooth=value=>value*value*(3-2*value);
+  if(phase<.072)return .10+.90*smooth(phase/.072);
+  if(phase<.105)return 1;
+  if(phase<.228)return .10+.90*smooth((.228-phase)/.123);
+  return .10;
+}
+
+export function pedestrianGlance(time,seed){
+  return .00095*Math.sin(time*1.13+seed*.88);
+}
+
 export function sampleGait(phase,side,hipY,weight){
   const normalized=phase/cycleLength+(side>0?.5:0);
   const cycle=normalized-Math.floor(normalized);

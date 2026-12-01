@@ -1,0 +1,827 @@
+{
+  "bundle": "game-BbDQ6NQ3.js",
+  "captures": [
+    {
+      "png": "copper-lod-0.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 206,
+        "time": 3.9,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 58,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.52704066968949,
+        "z": 130.49275992420587,
+        "y": 0.022,
+        "yaw": -2.9332326208620696,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": false,
+        "moving": true,
+        "bob": -0.003572468085371344,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0008712129714670197,
+        "torsoYaw": 0.041052494482139545,
+        "headYaw": -0.02663309695275394,
+        "feet": [
+          0.08899999999999997,
+          0.2400418517112377,
+          0.02444375429611757,
+          -0.05944573286054272
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-1.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 263,
+        "time": 4.35,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 59,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.43581731412686,
+        "z": 130.06129810735536,
+        "y": 0.022,
+        "yaw": -2.9332326208620634,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": false,
+        "moving": true,
+        "bob": -0.004998106112361178,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0009454079273944953,
+        "torsoYaw": -0.04199875711784708,
+        "headYaw": 0.03592790517975897,
+        "feet": [
+          0.22276056519462306,
+          0.08900000000000008,
+          -0.13532011783899095,
+          0.05727444717643935
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-2.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 311,
+        "time": 4.7,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 4,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.36486581535593,
+        "z": 129.7257166942494,
+        "y": 0.022,
+        "yaw": -2.933232620862058,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": false,
+        "moving": true,
+        "bob": 0.01392529747236499,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0008364827478071939,
+        "torsoYaw": 0.02684665671617009,
+        "headYaw": -0.032938714701201785,
+        "feet": [
+          0.08899999999999997,
+          0.08900000000000008,
+          0.1867520828575508,
+          -0.28098985262632
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-3.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 349,
+        "time": 4.9,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 58,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.32432210177254,
+        "z": 129.53395588676028,
+        "y": 0.022,
+        "yaw": -2.933232620862054,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": true,
+        "moving": true,
+        "bob": 0.0003427545340197735,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0007143011276287962,
+        "torsoYaw": 0.038333805659132775,
+        "headYaw": -0.0474004822136917,
+        "feet": [
+          0.08900000000000008,
+          0.24371516591780285,
+          -0.006541802744024586,
+          0.016002972246136123
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-4.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 385,
+        "time": 5.05,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 55,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 6,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.293914316584996,
+        "z": 129.39013528114347,
+        "y": 0.022,
+        "yaw": -2.933232620862052,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": true,
+        "moving": true,
+        "bob": 0.026017060699701763,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0005984113989401891,
+        "torsoYaw": 0.00736101412367485,
+        "headYaw": -0.023095899930249686,
+        "feet": [
+          0.08899999999999997,
+          0.11973842808734159,
+          -0.1515122169452061,
+          0.2809927927405564
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-5.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 415,
+        "time": 5.17,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 59,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.26958808843495,
+        "z": 129.27507879665004,
+        "y": 0.022,
+        "yaw": -2.933232620862052,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": true,
+        "moving": true,
+        "bob": 0.016714604664971648,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.000493173820368133,
+        "torsoYaw": -0.023811392606133693,
+        "headYaw": 0.0021911903467706877,
+        "feet": [
+          0.08899999999999997,
+          0.08899999999999986,
+          -0.26748854830615215,
+          0.20025338717771873
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-6.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 450,
+        "time": 5.34,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 58,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.23512593188907,
+        "z": 129.1120821102843,
+        "y": 0.022,
+        "yaw": -2.9332326208620483,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": true,
+        "moving": false,
+        "bob": -0.004415985552621585,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0003290820941839567,
+        "torsoYaw": -0.04161497571293614,
+        "headYaw": 0.015166863995620342,
+        "feet": [
+          0.23548711559367286,
+          0.08899999999999997,
+          -0.08679154658179786,
+          0.03595358441637882
+        ]
+      }
+    },
+    {
+      "png": "copper-lod-7.png",
+      "p": {
+        "x": 57,
+        "y": 0,
+        "z": 116.6900799997709,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 500,
+        "time": 5.65,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.6900799997709,
+          "yaw": 3.0595926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 57.17228317583481,
+        "z": 128.81485285867623,
+        "y": 0.022,
+        "yaw": -2.9332326208620456,
+        "variant": 17,
+        "look": 2,
+        "kind": 3,
+        "height": 1.014,
+        "wide": 1.0699999999999998,
+        "detailed": true,
+        "moving": true,
+        "bob": 0.017476883569857923,
+        "seed": 414,
+        "blink": 0.1,
+        "glance": -0.0000032614610090370106,
+        "torsoYaw": 0.022912044719133693,
+        "headYaw": -0.0453168264043262,
+        "feet": [
+          0.08899999999999986,
+          0.08899999999999986,
+          0.20408999721780458,
+          -0.26365193826606637
+        ]
+      }
+    }
+  ],
+  "textile": [
+    {
+      "label": "on",
+      "png": "copper-fabric-on.png",
+      "state": {
+        "x": 56.23208173597687,
+        "y": 0,
+        "z": 126.03393769717731,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 676,
+        "time": 7.75990000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 56.92899487850105,
+          "y": 1.4747739956526498,
+          "z": 125.8810486509511,
+          "yaw": 2.979952686317568,
+          "pitch": -0.08923299143085331,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 8,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "label": "off",
+      "png": "copper-fabric-off.png",
+      "state": {
+        "x": 56.23208173597687,
+        "y": 0,
+        "z": 126.03393769717731,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 712,
+        "time": 7.75990000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 59,
+        "camera": {
+          "x": 56.92899487850105,
+          "y": 1.4747739956526498,
+          "z": 125.8810486509511,
+          "yaw": 2.979952686317568,
+          "pitch": -0.08923299143085331,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 8,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "label": "restore",
+      "png": "copper-fabric-restore.png",
+      "state": {
+        "x": 56.23208173597687,
+        "y": 0,
+        "z": 126.03393769717731,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 746,
+        "time": 7.75990000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 56.92899487850105,
+          "y": 1.4747739956526498,
+          "z": 125.8810486509511,
+          "yaw": 2.979952686317568,
+          "pitch": -0.08923299143085331,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 8,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    }
+  ],
+  "errors": []
+}

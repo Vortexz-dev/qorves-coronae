@@ -35,7 +35,7 @@ export function createDeepResidents(venues){
     const [x,z]=points[offset], [endX,endZ]=points[(offset+1)%points.length];
     const fraction=.11+(index%5)*.064;
     people.push({
-      points,room,index,x:x+(endX-x)*fraction,z:z+(endZ-z)*fraction,
+      points,room,index,animationSeed:800+index,x:x+(endX-x)*fraction,z:z+(endZ-z)*fraction,
       segment:offset,dwell:points[offset][2],
       speed:.99+(index%6)*.107,yaw:(index%4)*Math.PI*.5,walk:.59*index,moving:false,
     });

@@ -80,6 +80,6 @@ export function makePassageCrowds(){
     const fraction=.13+(index%4)*.16;
     return {points,segment,x:a[0]+(b[0]-a[0])*fraction,z:a[1]+(b[1]-a[1])*fraction,
       yaw:Math.atan2(b[0]-a[0],b[1]-a[1]),dwell:index%3*.52,speed:.98+index%4*.13,walk:index*.61,
-      variant:group*5+index*3};
+      variant:group*5+index*3,animationSeed:400+group*10+index};
   })}));
 }

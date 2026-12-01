@@ -12,6 +12,8 @@ import {deepCeiling} from './deep-infrastructure.js';
 import {passageAt} from './ward-passages.js';
 import {loadScannedSurfaces} from './scanned-surfaces.js';
 import {loadScannedProps} from './scanned-props.js';
+import {loadPedestrianHeads} from './pedestrian-heads.js';
+import {loadPedestrianFabric} from './pedestrian-fabric.js';
 import {environment,ambience} from './environment.js';
 
 const easeLift=u=>u*u*(3-2*u);
@@ -35,7 +37,9 @@ function createComposer(renderer,scene,camera){
 }
 
 export async function createGame(host,settings,onHud){
-  const [surfaces,props]=await Promise.all([loadScannedSurfaces(T),loadScannedProps()]);
+  const [surfaces,props,heads,fabric]=await Promise.all([
+    loadScannedSurfaces(T),loadScannedProps(),loadPedestrianHeads(T),loadPedestrianFabric(T),
+  ]);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   host.replaceChildren(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   renderer.shadowMap.type=T.PCFShadowMap;
@@ -43,7 +47,7 @@ export async function createGame(host,settings,onHud){
   camera.rotation.order='YXZ';
   const hdr=renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float');
   const env=environment(scene,renderer,hdr),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
-  const mob=makeMobility(scene,T,streets.undergroundVenues,streets.projectActorShadows);
+  const mob=makeMobility(scene,T,streets.undergroundVenues,streets.projectActorShadows,{heads,fabric});
   const roadReflections=streets.roadReflections;
   const composer=hdr?createComposer(renderer,scene,camera):null;
   const sound=ambience(),keys=new Set(),p=new T.Vector3(),end=new T.Vector3(),start=new T.Vector3();
@@ -153,7 +157,7 @@ export async function createGame(host,settings,onHud){
         camera:{x:camera.position.x,y:camera.position.y,z:camera.position.z,
           yaw:camera.rotation.y,pitch:camera.rotation.x,fov:camera.fov},
         scannedSurfaces:Object.values(surfaces).filter(Boolean).length,
-        scannedProps:Object.values(props).filter(Boolean).length,
+        scannedProps:Object.values(props).filter(Boolean).length,pedestrianDetail:mob.pedestrianDetail(),
         liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),
         crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),passagePedestrians:mob.passageCount(),archive:streets.archiveState()};
     },

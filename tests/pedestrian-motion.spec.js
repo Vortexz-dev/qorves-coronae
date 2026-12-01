@@ -1,9 +1,10 @@
 import {test,expect} from '@playwright/test';
 import * as T from 'three';
-import {advanceGait,ankleHeight,pedestrianBob,sampleGait} from '../src/pedestrian-motion.js';
+import {advanceGait,ankleHeight,pedestrianBlink,pedestrianBob,pedestrianGlance,sampleGait} from '../src/pedestrian-motion.js';
 import {pedestrianSpecies} from '../src/pedestrian-models.js';
 import {makeMobility} from '../src/mobility.js';
 import {airStationAisle,onAirStationAisle} from '../src/deep-infrastructure.js';
+import {mapGarmentUVs} from '../src/pedestrian-fabric.js';
 
 test('the walk cycle supports the body, lifts the swing foot and respects segment lengths',()=>{
   let maxClearance=0,minAnkle=Infinity;
@@ -31,6 +32,27 @@ test('the walk cycle supports the body, lifts the swing foot and respects segmen
     const after=sampleGait(advanceGait(.70,.125,scale),-1,.869,1);
     expect(.125+(after.ankleZ-before.ankleZ)*scale).toBeCloseTo(0,7);
   }
+});
+
+test('pedestrian eyelids close quickly and reopen',()=>{
+  expect(pedestrianBlink(0,0)).toBeCloseTo(.10);
+  expect(pedestrianBlink(.04,0)).toBeGreaterThan(.5);
+  expect(pedestrianBlink(.09,0)).toBe(1);
+  expect(pedestrianBlink(.17,0)).toBeLessThan(.7);
+  expect(pedestrianBlink(.30,0)).toBeCloseTo(.10);
+  expect(pedestrianBlink(.09,1)).toBeCloseTo(.10);
+});
+
+test('pedestrians sharing one appearance retain distinct repeatable eye motion',()=>{
+  const actors=[{appearance:2,seed:2},{appearance:2,seed:30}];
+  const times=Array.from({length:240},(_,step)=>step/60);
+  const blinks=actor=>times.map(time=>pedestrianBlink(time,actor.seed));
+  const glances=actor=>times.map(time=>pedestrianGlance(time,actor.seed));
+  expect(actors[0].appearance).toBe(actors[1].appearance);
+  expect(blinks(actors[0])).toEqual(blinks(actors[0]));
+  expect(glances(actors[0])).toEqual(glances(actors[0]));
+  expect(blinks(actors[0])).not.toEqual(blinks(actors[1]));
+  expect(glances(actors[0])).not.toEqual(glances(actors[1]));
 });
 
 test('jointed street and underground rigs fit their instance buffers at every quality',()=>{
@@ -78,4 +100,20 @@ test('moving residents keep foot contact above the raised air station plates',()
     }
     expect(samples).toBeGreaterThan(20);
   }finally{mobility.dispose();}
+});
+
+test('garment UVs keep their metre scale and area on diagonal seams',()=>{
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute([
+    0,0,0, .14,0,0, 0,.14,0,
+    0,0,0, .14,-.14,0, 0,0,.14,
+  ],3));
+  try{
+    mapGarmentUVs(T,geometry);
+    const uv=geometry.getAttribute('uv');
+    expect(uv.getX(1)).toBeCloseTo(1);
+    expect(uv.getY(2)).toBeCloseTo(1);
+    const duv=(a,b)=>new T.Vector2(uv.getX(a)-uv.getX(b),uv.getY(a)-uv.getY(b));
+    expect(Math.abs(duv(4,3).cross(duv(5,3)))).toBeCloseTo(1);
+  }finally{geometry.dispose();}
 });

@@ -1,0 +1,58 @@
+{
+  "before": "2026-12-01T20:30:40.076Z",
+  "after": "2026-12-01T20:46:26.064Z",
+  "views": [
+    {
+      "id": "heavy-rain",
+      "file": "heavy-rain.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.005320269506979746,
+      "status": "comparable"
+    },
+    {
+      "id": "portrait-ash",
+      "file": "portrait-ash.jpg",
+      "positionDeltaMetres": 0.0004799999999818283,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0022403413217138707,
+      "status": "comparable"
+    },
+    {
+      "id": "portrait-blink",
+      "status": "unmatched"
+    },
+    {
+      "id": "station-crossing-1",
+      "file": "station-crossing-1.jpg",
+      "positionDeltaMetres": 1.517719948885615e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0007342209311708223,
+      "status": "comparable"
+    },
+    {
+      "id": "ward-crossing-1",
+      "file": "ward-crossing-1.jpg",
+      "positionDeltaMetres": 0.0009600000000489217,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.003016493181634794,
+      "status": "comparable"
+    },
+    {
+      "id": "station-crossing-2",
+      "file": "station-crossing-2.jpg",
+      "positionDeltaMetres": 0.0009000000000014552,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0018189905591866377,
+      "status": "comparable"
+    },
+    {
+      "id": "ward-crossing-2",
+      "file": "ward-crossing-2.jpg",
+      "positionDeltaMetres": 4.263256414560601e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0014816509319777293,
+      "status": "comparable"
+    }
+  ]
+}
