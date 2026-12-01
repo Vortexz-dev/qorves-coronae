@@ -40,6 +40,11 @@ const scenes=[
     {id:`pasaj-fixtures-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics-kiosk','canopy','practical-lighting'],weather:'clear',quality,walk:9,look:[365,125]},
     {id:`station-practicals-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['air-recycling-machinery','steel-aisle','practical-lighting'],weather:'clear',quality,walk:46,sprint:true,look:[166,112],motion:true},
     {id:`station-intake-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['fan-guard','rail-footing','local-shadow'],weather:'clear',quality,walk:46,sprint:true,look:[946,90],motion:true},
+    {id:`station-crossing-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['pedestrian-gait','fixture-shadow'],
+      weather:'clear',quality,walk:53,sprint:true,strafe:1.6,look:[1850,180],
+      captureAt:27.65,motion:true,motionInterval:.35},
+    {id:`ward-crossing-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['pedestrian-gait','fixture-shadow'],
+      weather:'clear',quality,walk:14,look:[0,167],captureAt:5.75,motion:true,motionInterval:.35},
   ]),
 ];
 const profile=process.env.CORONAE_GPU==='hardware'?['--use-angle=d3d11','--enable-gpu']:['--enable-unsafe-swiftshader'];
@@ -131,6 +136,7 @@ try{
         await page.waitForFunction(frames=>window.coronaeStatus.frames>frames+5,before.frames,{timeout:45000});
       }
       if(scene.walk)await walk(page,scene.walk,scene.sprint);
+      if(scene.strafe)await walk(page,scene.strafe,false,'d');
       if(scene.turn)await turn(page,scene.turn);
       if(scene.look){
         await page.waitForFunction(()=>Boolean(document.pointerLockElement));
@@ -173,9 +179,10 @@ try{
       }
       const before=await state(page);
       await page.waitForFunction(frames=>window.coronaeStatus.frames>=frames+4,before.frames,{timeout:40000});
+      if(scene.captureAt)await page.waitForFunction(time=>window.coronaeStatus.time>=time,scene.captureAt,{timeout:90000});
       Object.assign(evidence,await screenshot(page,`${scene.id}.jpg`),{renderer:await statistics(page)});
       if(scene.motion){
-        await page.waitForFunction(time=>window.coronaeStatus.time>=time+1.4,evidence.state.time,{timeout:45000});
+        await page.waitForFunction(time=>window.coronaeStatus.time>=time,evidence.state.time+(scene.motionInterval??1.4),{timeout:45000});
         evidence.followup=await screenshot(page,`${scene.id}-followup.jpg`);
       }
     }catch(error){evidence.errors.push(error.message);}

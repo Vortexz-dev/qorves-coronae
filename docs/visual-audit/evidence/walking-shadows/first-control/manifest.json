@@ -1,0 +1,142 @@
+{
+  "url": "http://127.0.0.1:4196/",
+  "bundle": "game-BaQ127xG.js",
+  "control": "Pedestrian practical shadows material visibility only at fixed simulation phase",
+  "manifest": [
+    {
+      "id": "ward-medium",
+      "captures": [
+        {
+          "label": "on",
+          "actual": {
+            "x": 57,
+            "y": 0,
+            "z": 126.01647999999952,
+            "time": 5.756699999976175,
+            "materialVisible": true,
+            "nearest": [
+              {
+                "x": 57.176544189453125,
+                "z": 127.89094543457031,
+                "strength": 0.3000260591506958
+              },
+              {
+                "x": 55.765289306640625,
+                "z": 139.2863311767578,
+                "strength": 0.01981048844754696
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        {
+          "label": "off",
+          "actual": {
+            "x": 57,
+            "y": 0,
+            "z": 126.01647999999952,
+            "time": 5.756699999976175,
+            "materialVisible": false,
+            "nearest": [
+              {
+                "x": 57.176544189453125,
+                "z": 127.89094543457031,
+                "strength": 0.3000260591506958
+              },
+              {
+                "x": 55.765289306640625,
+                "z": 139.2863311767578,
+                "strength": 0.01981048844754696
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        {
+          "label": "restore",
+          "actual": {
+            "x": 57,
+            "y": 0,
+            "z": 126.01647999999952,
+            "time": 5.756699999976175,
+            "materialVisible": true,
+            "nearest": [
+              {
+                "x": 57.176544189453125,
+                "z": 127.89094543457031,
+                "strength": 0.3000260591506958
+              },
+              {
+                "x": 55.765289306640625,
+                "z": 139.2863311767578,
+                "strength": 0.01981048844754696
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "station-high",
+      "captures": [
+        {
+          "label": "on",
+          "actual": {
+            "x": 15.320480000000005,
+            "y": -24,
+            "z": 34.09549999999996,
+            "time": 27.651899999999664,
+            "materialVisible": true,
+            "nearest": [
+              {
+                "x": 18.27683448791504,
+                "z": 30.018705368041992,
+                "strength": 0.33389633893966675
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        {
+          "label": "off",
+          "actual": {
+            "x": 15.320480000000005,
+            "y": -24,
+            "z": 34.09549999999996,
+            "time": 27.651899999999664,
+            "materialVisible": false,
+            "nearest": [
+              {
+                "x": 18.27683448791504,
+                "z": 30.018705368041992,
+                "strength": 0.33389633893966675
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        {
+          "label": "restore",
+          "actual": {
+            "x": 15.320480000000005,
+            "y": -24,
+            "z": 34.09549999999996,
+            "time": 27.651899999999664,
+            "materialVisible": true,
+            "nearest": [
+              {
+                "x": 18.27683448791504,
+                "z": 30.018705368041992,
+                "strength": 0.33389633893966675
+              }
+            ],
+            "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

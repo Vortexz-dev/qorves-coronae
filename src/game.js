@@ -43,7 +43,7 @@ export async function createGame(host,settings,onHud){
   camera.rotation.order='YXZ';
   const hdr=renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float');
   const env=environment(scene,renderer,hdr),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
-  const mob=makeMobility(scene,T,streets.undergroundVenues);
+  const mob=makeMobility(scene,T,streets.undergroundVenues,streets.projectActorShadows);
   const roadReflections=streets.roadReflections;
   const composer=hdr?createComposer(renderer,scene,camera):null;
   const sound=ambience(),keys=new Set(),p=new T.Vector3(),end=new T.Vector3(),start=new T.Vector3();

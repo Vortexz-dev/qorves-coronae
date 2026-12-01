@@ -1,0 +1,46 @@
+{
+  "before": "2026-11-30T21:38:30.285Z",
+  "after": "2026-12-01T20:11:41.736Z",
+  "views": [
+    {
+      "id": "heavy-rain",
+      "file": "heavy-rain.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.004591910756071976,
+      "status": "comparable"
+    },
+    {
+      "id": "station-crossing-1",
+      "file": "station-crossing-1.jpg",
+      "positionDeltaMetres": 0.0010200000000190645,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0014794561445977568,
+      "status": "comparable"
+    },
+    {
+      "id": "ward-crossing-1",
+      "file": "ward-crossing-1.jpg",
+      "positionDeltaMetres": 0.00047999999999603915,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.002425272331154684,
+      "status": "comparable"
+    },
+    {
+      "id": "station-crossing-2",
+      "file": "station-crossing-2.jpg",
+      "positionDeltaMetres": 2.0097183471152322e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.001503118696038086,
+      "status": "comparable"
+    },
+    {
+      "id": "ward-crossing-2",
+      "file": "ward-crossing-2.jpg",
+      "positionDeltaMetres": 0.0004799999999534066,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.004781517792302106,
+      "status": "comparable"
+    }
+  ]
+}

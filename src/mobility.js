@@ -5,7 +5,7 @@ import {createPedestrianModels} from './pedestrian-models.js';
 import {advanceGait,ankleHeight,pedestrianBob,sampleGait} from './pedestrian-motion.js';
 import {makePassageCrowds} from './ward-passages.js';
 import {airStationAisle,onAirStationAisle} from './deep-infrastructure.js';
-import {createContactMaterial} from './contact-shadows.js';
+import {createActorShadowMaterial,createContactMaterial} from './contact-shadows.js';
 
 const DIR = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 const LIMIT = 11;
@@ -196,7 +196,7 @@ function aircraftKit(k,i){
   return {body:b.finish(),engine:engine.finish()};
 }
 
-export function makeMobility(scene,T,undergroundVenues=[]) {
+export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows) {
   const kit=kitBuilder(T), random=generator(2142026);
   const surface=new T.MeshStandardMaterial({vertexColors:true,roughness:.44,metalness:.29});
   const emission=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false});
@@ -283,12 +283,25 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
   spill.frustumCulled=false;spill.count=0;root.add(spill);
   const spillBatch={meshes:[spill],count:0};batches.push(spillBatch);
   const shoeShadowMaterial=createContactMaterial(T,{oval:true});
-  const shoeShadowGeometry=new T.PlaneGeometry(.201,.364).rotateX(-Math.PI/2);
+  const shoeShadowGeometry=new T.PlaneGeometry(.247,.419).rotateX(-Math.PI/2);
   const shoeShadows=new T.InstancedMesh(shoeShadowGeometry,shoeShadowMaterial,640);
   shoeShadows.name='Pedestrian contact shadows';
   shoeShadows.instanceMatrix.setUsage(T.DynamicDrawUsage);
   shoeShadows.frustumCulled=false;shoeShadows.count=0;shoeShadows.renderOrder=2;root.add(shoeShadows);
   const footContacts={meshes:[shoeShadows],count:0};batches.push(footContacts);
+  const bodyShadowMaterial=createActorShadowMaterial(T);
+  const bodyShadowGeometry=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2);
+  const bodyShadowStrength=new T.InstancedBufferAttribute(new Float32Array(640),1).setUsage(T.DynamicDrawUsage);
+  const bodyShadowFeet=new T.InstancedBufferAttribute(new Float32Array(bodyShadowStrength.count*4),4).setUsage(T.DynamicDrawUsage);
+  bodyShadowGeometry.setAttribute('shadowStrength',bodyShadowStrength);
+  bodyShadowGeometry.setAttribute('shadowFeet',bodyShadowFeet);
+  const bodyShadows=new T.InstancedMesh(bodyShadowGeometry,bodyShadowMaterial,bodyShadowStrength.count);
+  bodyShadows.name='Pedestrian practical shadows';
+  bodyShadows.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  bodyShadows.frustumCulled=false;bodyShadows.count=0;bodyShadows.renderOrder=1;root.add(bodyShadows);
+  const bodyContacts={meshes:[bodyShadows],count:0};batches.push(bodyContacts);
+  const projections=[new T.Vector3(),new T.Vector3()];
+  const leftFoot=new T.Vector2(),rightFoot=new T.Vector2();
   function lightPool(m,w,z){
     for(const side of [-1,1])instance(spillBatch,joint(m,side*w*.61,.032,z+4));
   }
@@ -562,6 +575,32 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     }
     activePeds=count;
   }
+  function renderActorShadows(actor,ground,profile,leftGait,rightGait,distance,jointRadius){
+    const scale=profile.height;
+    const count=projectActorShadows(actor.x,ground,actor.z,scale*1.67,projections);
+    const cosActor=Math.cos(actor.yaw),sinActor=Math.sin(actor.yaw);
+    for(let i=0;i<count;i++){
+      const projection=projections[i];
+      const strength=projection.y*(1-T.MathUtils.smoothstep(distance,jointRadius-5,jointRadius));
+      if(strength<=.012)continue;
+      const projectedLength=Math.hypot(projection.x,projection.z);
+      const heading=projectedLength>.06?Math.atan2(-projection.x,-projection.z):actor.yaw;
+      const cosShadow=Math.cos(heading),sinShadow=Math.sin(heading);
+      const width=.92*scale*profile.wide,length=projectedLength+.81*scale;
+      function footUV(gait,side,out){
+        const hipX=side*.093*scale*profile.wide,toeZ=(gait.ankleZ+.047)*scale;
+        const fractionLift=(gait.ankleY-ankleHeight)/1.67;
+        const x=hipX*cosActor+toeZ*sinActor+projection.x*(fractionLift-.49);
+        const z=-hipX*sinActor+toeZ*cosActor+projection.z*(fractionLift-.49);
+        out.set(.5+(cosShadow*x-sinShadow*z)/width,.5-(sinShadow*x+cosShadow*z)/length);
+      }
+      footUV(leftGait,-1,leftFoot);footUV(rightGait,1,rightFoot);
+      bodyShadowStrength.setX(bodyContacts.count,strength);
+      bodyShadowFeet.setXYZW(bodyContacts.count,leftFoot.x,leftFoot.y,rightFoot.x,rightFoot.y);
+      instance(bodyContacts,pose(actor.x+projection.x*.49,ground+.001,actor.z+projection.z*.49,
+        heading,width,1,length));
+    }
+  }
   function renderPerson(actor,variant,ground,distance,q,moving,time,dt){
     const limbRadius=[35,52,75,105][q];
     const jointRadius=[13,20,27,35][q];
@@ -572,10 +611,12 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     const weight=T.MathUtils.damp(actor.gaitWeight??0,Number(moving),12,dt);
     actor.gaitWeight=weight;
     const bob=pedestrianBob(actor.walk,time+variant*.51,weight);
+    const hipY=.869+bob,shoulderY=1.409+bob;
+    const leftGait=sampleGait(actor.walk,-1,hipY,weight),rightGait=sampleGait(actor.walk,1,hipY,weight);
     instance(profile.batch,joint(matrix,0,bob,0));
     for(const side of [-1,1]){
-      const hipX=side*.093,hipY=.869+bob,shoulderX=side*.225,shoulderY=1.409+bob;
-      const gait=sampleGait(actor.walk,side,hipY,weight);
+      const hipX=side*.093,shoulderX=side*.225;
+      const gait=side===-1?leftGait:rightGait;
       if(distance>jointRadius){
         const down=hipY-gait.ankleY;
         const lean=Math.atan2(-gait.ankleZ,down);
@@ -593,6 +634,8 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
       const elbowY=shoulderY-.30*Math.cos(gait.shoulderPitch),elbowZ=-.30*Math.sin(gait.shoulderPitch);
       instance(parts.forearm,joint(matrix,shoulderX,elbowY,elbowZ,gait.shoulderPitch+gait.elbowPitch));
     }
+    if(projectActorShadows&&distance<jointRadius)
+      renderActorShadows(actor,ground,profile,leftGait,rightGait,distance,jointRadius);
   }
   function tickDeepResidents(x,z,time,dt,q){
     const floor=undergroundVenues[0]?.y??-24;
@@ -712,12 +755,14 @@ export function makeMobility(scene,T,undergroundVenues=[]) {
     for(const b of batches)for(const mesh of b.meshes) if(mesh){
       mesh.count=b.count;mesh.visible=b.count>0;mesh.instanceMatrix.needsUpdate=true;
     }
+    if(bodyContacts.count){bodyShadowStrength.needsUpdate=true;bodyShadowFeet.needsUpdate=true;}
   }
   function dispose(){
     scene.remove(root,car);delete scene.userData.coronaeDoorVisitors;
     const geometries=new Set();const collect=o=>o.traverse(n=>{if(n.geometry)geometries.add(n.geometry);if(n.isInstancedMesh)n.dispose();});
     collect(root);collect(car);for(const g of geometries)g.dispose();surface.dispose();emission.dispose();spillMaterial.dispose();lightMap.dispose();
     shoeShadowMaterial.alphaMap.dispose();shoeShadowMaterial.dispose();
+    bodyShadowMaterial.alphaMap.dispose();bodyShadowMaterial.dispose();
   }
   function audibleVehicles(p,quality){
     if(p.y< -3)return null;

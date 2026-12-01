@@ -889,7 +889,7 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   function update(x,z,quality,time,y=0,weather='light') {
     updateRail(x,y,z,time);
     updateHarbour(x,z,y,time,weather);
-    streetLights({x,y:y+1.6,z},quality);
+    streetLights.update({x,y:y+1.6,z},quality);
     archive.update(inRoom(archiveRoom,x,z,y),time);
     const dt=Math.min(.12,Math.max(0,time-previous)); previous=time;
     const range=({0:235,1:350,2:475,3:620,low:235,medium:350,high:475,ultra:620})[String(quality).toLowerCase()]||390;
@@ -922,7 +922,7 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   function inRoom(room,x,z,y){
     return Math.abs(y-room.y)<3.8&&Math.abs(x-room.x)<room.w/2&&Math.abs(z-room.z)<room.d/2;
   }
-  return {update,blocked,floor,interact,prompt,roadReflections,undergroundVenues,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+  return {update,blocked,floor,interact,prompt,roadReflections,undergroundVenues,projectActorShadows:streetLights.projectActorShadows,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
     pause:archive.pause,archiveState:archive.state,
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(room=>inRoom(room,x,z,y))?.title||'';},

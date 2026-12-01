@@ -24,7 +24,7 @@ test('local lights keep their fixture positions as the player moves',()=>{
     {x:13,y:3,z:9,color:'#ffc878',intensity:37},
     {x:24,y:4,z:17,color:'#ff86b9',intensity:30},
   ];
-  const scene=new T.Scene(),update=createStreetLights(scene,T,fixtures);
+  const scene=new T.Scene(),{update}=createStreetLights(scene,T,fixtures);
   update({x:0,y:1.7,z:0});
   const [first,second]=scene.children;
   expect(first.position.toArray()).toEqual([3,4,4]);
@@ -43,7 +43,7 @@ test('practical lights follow fixture aim and cast one station shadow at High an
     {x:2,y:-19.5,z:1,targetX:2,targetZ:1,floor:-24,color:0xcce9f0,intensity:118,angle:1,shadow:true},
     {x:2,y:-19.5,z:11,targetX:2,targetZ:11,floor:-24,color:0xcce9f0,intensity:118,angle:1,shadow:true},
   ];
-  const update=createStreetLights(scene,T,[],practicals);
+  const {update}=createStreetLights(scene,T,[],practicals);
   const lights=scene.children.filter(light=>light.isSpotLight);
   const station={x:2,y:-22.4,z:1};
   update(station);
@@ -70,6 +70,37 @@ test('practical lights follow fixture aim and cast one station shadow at High an
   expect(casters()).toEqual([]);
   update({x:2,y:3028,z:1},'ultra');
   expect(lights.every(light=>light.intensity===0)).toBe(true);
+});
+
+test('near actor occlusion projects away from an active practical light',()=>{
+  const scene=new T.Scene(),projections=[new T.Vector3(),new T.Vector3()];
+  const [projected]=projections;
+  const lamp={x:0,y:-19.5,z:0,targetX:0,targetZ:0,floor:-24,color:0xffffff,intensity:118,angle:Math.PI*.29,shadow:true};
+  const {update,projectActorShadows}=createStreetLights(scene,T,[],[lamp]);
+  update({x:0,y:-22.3,z:0},'medium');
+  expect(projectActorShadows(0,-24,0,1.7,projections)).toBe(1);
+  expect(projected.x).toBe(0);
+  expect(projected.z).toBe(0);
+  expect(projected.y).toBeGreaterThan(.7);
+  expect(projectActorShadows(1.5,-24,-1,1.7,projections)).toBe(1);
+  expect(projected.x).toBeGreaterThan(.8);
+  expect(projected.z).toBeLessThan(-.5);
+  expect(projectActorShadows(-16,-24,0,1.7,projections)).toBe(0);
+  update({x:0,y:1.7,z:0},'high');
+  expect(projectActorShadows(0,-24,0,1.7,projections)).toBe(0);
+});
+
+test('overlapping lights retain independent projected silhouettes',()=>{
+  const scene=new T.Scene(),projections=[new T.Vector3(),new T.Vector3()];
+  const lamps=[-2,2].map(x=>({x,y:-19.5,z:0,targetX:0,targetZ:0,floor:-24,
+    color:0xffffff,intensity:95,angle:Math.PI*.29,shadow:true}));
+  const {update,projectActorShadows}=createStreetLights(scene,T,[],lamps);
+  update({x:0,y:-22.3,z:0},'medium');
+  expect(projectActorShadows(0,-24,0,1.7,projections)).toBe(2);
+  expect(projections[0].x).toBeGreaterThan(1);
+  expect(projections[1].x).toBeLessThan(-1);
+  expect(projections[0].y).toBeCloseTo(projections[1].y);
+  expect(projections[0].y+projections[1].y).toBeLessThan(1);
 });
 
 test('render wet road reflections and suspend captures in dry, low quality and underground views',async({page})=>{

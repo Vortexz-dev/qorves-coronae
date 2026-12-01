@@ -1,0 +1,1072 @@
+{
+  "bundle": "game-D1BhsBDU.js",
+  "scope": "High. Fixed crossing phases, choose one or two real projection instances of the observed actor.",
+  "captures": [
+    {
+      "pose": 0,
+      "name": "all",
+      "file": "market-balanced-0-all.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 878,
+        "time": 14.95,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 10,
+          "walking": 11,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.407252675469831,
+          "dz": -1.5587302227720492,
+          "strength": 0.2538194800713945
+        },
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.447737715982082,
+          "dz": 0.5290617195861642,
+          "strength": 0.22469127765575284
+        }
+      ]
+    },
+    {
+      "pose": 0,
+      "name": "first",
+      "file": "market-balanced-0-first.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 900,
+        "time": 14.95,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 10,
+          "walking": 11,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.407252675469831,
+          "dz": -1.5587302227720492,
+          "strength": 0.2538194800713945
+        },
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.447737715982082,
+          "dz": 0.5290617195861642,
+          "strength": 0.22469127765575284
+        }
+      ]
+    },
+    {
+      "pose": 0,
+      "name": "second",
+      "file": "market-balanced-0-second.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 923,
+        "time": 14.95,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 10,
+          "walking": 11,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.407252675469831,
+          "dz": -1.5587302227720492,
+          "strength": 0.2538194800713945
+        },
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.447737715982082,
+          "dz": 0.5290617195861642,
+          "strength": 0.22469127765575284
+        }
+      ]
+    },
+    {
+      "pose": 0,
+      "name": "none",
+      "file": "market-balanced-0-none.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 944,
+        "time": 14.95,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 10,
+          "walking": 11,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.407252675469831,
+          "dz": -1.5587302227720492,
+          "strength": 0.2538194800713945
+        },
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.447737715982082,
+          "dz": 0.5290617195861642,
+          "strength": 0.22469127765575284
+        }
+      ]
+    },
+    {
+      "pose": 0,
+      "name": "restore",
+      "file": "market-balanced-0-restore.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 965,
+        "time": 14.95,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 10,
+          "walking": 11,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.407252675469831,
+          "dz": -1.5587302227720492,
+          "strength": 0.2538194800713945
+        },
+        {
+          "x": -331.950091000102,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.447737715982082,
+          "dz": 0.5290617195861642,
+          "strength": 0.22469127765575284
+        }
+      ]
+    },
+    {
+      "pose": 1,
+      "name": "all",
+      "file": "market-balanced-1-all.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1005,
+        "time": 15.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.218624847726209,
+          "dz": -1.7102495374957056,
+          "strength": 0.39360368166160925
+        },
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.5946595854076369,
+          "dz": 0.5290617195861642,
+          "strength": 0.13867366295532632
+        }
+      ]
+    },
+    {
+      "pose": 1,
+      "name": "first",
+      "file": "market-balanced-1-first.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1026,
+        "time": 15.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.218624847726209,
+          "dz": -1.7102495374957056,
+          "strength": 0.39360368166160925
+        },
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.5946595854076369,
+          "dz": 0.5290617195861642,
+          "strength": 0.13867366295532632
+        }
+      ]
+    },
+    {
+      "pose": 1,
+      "name": "second",
+      "file": "market-balanced-1-second.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1047,
+        "time": 15.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.218624847726209,
+          "dz": -1.7102495374957056,
+          "strength": 0.39360368166160925
+        },
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.5946595854076369,
+          "dz": 0.5290617195861642,
+          "strength": 0.13867366295532632
+        }
+      ]
+    },
+    {
+      "pose": 1,
+      "name": "none",
+      "file": "market-balanced-1-none.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1068,
+        "time": 15.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.218624847726209,
+          "dz": -1.7102495374957056,
+          "strength": 0.39360368166160925
+        },
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.5946595854076369,
+          "dz": 0.5290617195861642,
+          "strength": 0.13867366295532632
+        }
+      ]
+    },
+    {
+      "pose": 1,
+      "name": "restore",
+      "file": "market-balanced-1-restore.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1090,
+        "time": 15.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 0,
+          "dx": -1.218624847726209,
+          "dz": -1.7102495374957056,
+          "strength": 0.39360368166160925
+        },
+        {
+          "x": -331.5390910001022,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.5946595854076369,
+          "dz": 0.5290617195861642,
+          "strength": 0.13867366295532632
+        }
+      ]
+    },
+    {
+      "pose": 2,
+      "name": "all",
+      "file": "market-balanced-2-all.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1132,
+        "time": 15.55,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 0,
+          "dx": -0.9721570051769984,
+          "dz": -1.8614270754679834,
+          "strength": 0.5061456239544181
+        },
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.7415814548331918,
+          "dz": 0.5290617195861642,
+          "strength": 0.0740305784774667
+        }
+      ]
+    },
+    {
+      "pose": 2,
+      "name": "first",
+      "file": "market-balanced-2-first.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1153,
+        "time": 15.55,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 0,
+          "dx": -0.9721570051769984,
+          "dz": -1.8614270754679834,
+          "strength": 0.5061456239544181
+        },
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.7415814548331918,
+          "dz": 0.5290617195861642,
+          "strength": 0.0740305784774667
+        }
+      ]
+    },
+    {
+      "pose": 2,
+      "name": "second",
+      "file": "market-balanced-2-second.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1174,
+        "time": 15.55,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 0,
+          "dx": -0.9721570051769984,
+          "dz": -1.8614270754679834,
+          "strength": 0.5061456239544181
+        },
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.7415814548331918,
+          "dz": 0.5290617195861642,
+          "strength": 0.0740305784774667
+        }
+      ]
+    },
+    {
+      "pose": 2,
+      "name": "none",
+      "file": "market-balanced-2-none.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1196,
+        "time": 15.55,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 0,
+          "dx": -0.9721570051769984,
+          "dz": -1.8614270754679834,
+          "strength": 0.5061456239544181
+        },
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.7415814548331918,
+          "dz": 0.5290617195861642,
+          "strength": 0.0740305784774667
+        }
+      ]
+    },
+    {
+      "pose": 2,
+      "name": "restore",
+      "file": "market-balanced-2-restore.png",
+      "state": {
+        "x": -330.2126400003406,
+        "y": 0,
+        "z": 268.44016000000045,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 1217,
+        "time": 15.55,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": -330.2126400003406,
+          "y": 1.71,
+          "z": 268.44016000000045,
+          "yaw": 2.4807963267948967,
+          "pitch": -0.35,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 8,
+          "walking": 13,
+          "completed": 1
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "casts": [
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 0,
+          "dx": -0.9721570051769984,
+          "dz": -1.8614270754679834,
+          "strength": 0.5061456239544181
+        },
+        {
+          "x": -331.12809100010236,
+          "z": 272.48,
+          "index": 1,
+          "dx": 1.7415814548331918,
+          "dz": 0.5290617195861642,
+          "strength": 0.0740305784774667
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
