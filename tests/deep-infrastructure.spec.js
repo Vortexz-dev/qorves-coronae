@@ -52,6 +52,8 @@ test('the intake audio graph pans operating machinery and mutes when paused',asy
 
 test('walk from the Deepcities lift through the air station and to the sealed lower level',async({page},info)=>{
   test.setTimeout(180000);
+  await page.setViewportSize({width:640,height:432});
+  await page.addInitScript(()=>localStorage.setItem('coronae-settings',JSON.stringify({quality:0,weather:'clear',volume:0})));
   const faults=[];
   page.on('pageerror',error=>faults.push(error.message));
   page.on('console',message=>{if(message.type()==='error')faults.push(message.text());});

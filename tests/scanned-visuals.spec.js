@@ -121,6 +121,7 @@ test('damaged optional material or prop assets preserve existing world entry',as
 });
 
 async function enterMercekPassage(page){
+  await page.setViewportSize({width:640,height:432});
   await page.goto(base);
   await page.locator('#enter').click();
   await page.waitForFunction(()=>window.coronaeStatus?.frames>=8);
@@ -132,17 +133,36 @@ async function enterMercekPassage(page){
   await page.waitForFunction(()=>window.coronaeStatus.passagePedestrians>0);
 }
 
+async function approachTexturedPedestrians(page,{allTiers=false}={}){
+  const initial=await page.evaluate(()=>window.coronaeStatus.pedestrianDetail);
+  expect(initial.looks).toBe(3);
+  await page.waitForFunction(()=>Boolean(document.pointerLockElement));
+  await page.keyboard.down('w');
+  try{
+    const sample=await page.waitForFunction(requireFar=>{
+      const {z,pedestrianDetail:detail}=window.coronaeStatus;
+      const ready=detail.visible>0&&(!requireFar||detail.middle>0&&detail.far>0);
+      return ready||z>148?detail:false;
+    },allTiers,{timeout:55000});
+    const detail=await sample.jsonValue();
+    expect(detail.visible).toBeGreaterThan(0);
+    if(allTiers){
+      expect(detail.middle).toBeGreaterThan(0);
+      expect(detail.far).toBeGreaterThan(0);
+    }
+    return detail;
+  }finally{
+    await page.keyboard.up('w');
+  }
+}
+
 test('nearby human pedestrians use three loaded textured appearances',async({page})=>{
   const faults=[];
   page.on('pageerror',error=>faults.push(error.message));
   page.on('console',message=>{if(message.type()==='error')faults.push(message.text())});
   await page.addInitScript(()=>localStorage.setItem('coronae-settings',JSON.stringify({quality:1,weather:'clear',volume:0})));
   await enterMercekPassage(page);
-  await page.waitForFunction(()=>{
-    const detail=window.coronaeStatus.pedestrianDetail;
-    return detail?.visible>0&&detail.middle>0&&detail.far>0;
-  });
-  const detail=await page.evaluate(()=>window.coronaeStatus.pedestrianDetail);
+  const detail=await approachTexturedPedestrians(page,{allTiers:true});
   expect(detail).toMatchObject({looks:3,woven:true});
   expect(detail.visible).toBeLessThanOrEqual(10);
   expect(detail.middle).toBeLessThanOrEqual(18);
@@ -163,6 +183,5 @@ test('a damaged clothing map preserves detailed faces and matte clothing',async(
     contentType:'image/webp',body:'damaged textile map',
   }));
   await enterMercekPassage(page);
-  await page.waitForFunction(()=>window.coronaeStatus.pedestrianDetail?.visible>0);
-  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toMatchObject({looks:3,woven:false});
+  expect(await approachTexturedPedestrians(page)).toMatchObject({looks:3,woven:false});
 });

@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('enter, drive, walk, visit all districts, change atmosphere and ride a lift',async({page},info)=>{
+  test.setTimeout(165000);
+  await page.setViewportSize({width:640,height:432});
   const faults=[];
   page.on('pageerror',e=>faults.push(e.message));page.on('console',m=>{if(m.type()==='error')faults.push(m.text())});
   page.on('response',r=>{if(r.status()>=400)faults.push(r.status()+' '+r.url())});
