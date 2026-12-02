@@ -266,14 +266,17 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   });
   let prevX=car.position.x,prevZ=car.position.z,playerRoll=0;
   const designs=createPedestrianModels(T,kit,headAssets.length>0);
+  const headCapacity=18,midCapacity=36,matchedHeadCapacity=headCapacity+midCapacity;
   const people=designs.people.map(profile=>({...profile,batch:makeBatch(profile.body,36,outfitMaterials),
-    jacketBatch:profile.jacket?makeBatch(profile.jacket,18,wovenMaterials):null}));
+    jacketBatch:profile.jacket?makeBatch(profile.jacket,matchedHeadCapacity,wovenMaterials):null}));
   const headMaterials=[];
-  const headCapacity=18;
   const eyelids={morphTargetInfluences:[0]};
-  function headBatch(geometry,options,capacity=headCapacity){
+  function headMaterial(options){
     const material=new T.MeshStandardMaterial(options);
     headMaterials.push(material);
+    return material;
+  }
+  function headBatch(geometry,material,capacity){
     const batch=makeBatch([geometry],capacity,[material]);
     if(geometry.morphAttributes.position){
       const mesh=batch.meshes[0];
@@ -283,19 +286,22 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     }
     return batch;
   }
-  const headLooks=headAssets.map(({head,hair,skinMap,hairMap,eyes})=>({
-    skin:headBatch(head,{map:skinMap,roughness:.61,metalness:0}),
-    hair:headBatch(hair,{map:hairMap,roughness:.82,side:T.DoubleSide,alphaTest:.44,alphaToCoverage:true}),
-    eyes,
-  }));
+  const headLooks=headAssets.map(({head,hair,midHead,midHair,skinMap,hairMap,eyes})=>{
+    const skin=headMaterial({map:skinMap,roughness:.61,metalness:0});
+    const hairstyle=headMaterial({map:hairMap,roughness:.82,side:T.DoubleSide,alphaTest:.44,alphaToCoverage:true});
+    return {eyes,
+      near:{skin:headBatch(head,skin,headCapacity),hair:headBatch(hair,hairstyle,headCapacity)},
+      mid:{skin:headBatch(midHead,skin,midCapacity),hair:headBatch(midHair,hairstyle,midCapacity)},
+    };
+  });
   const eyeKits=headLooks.length?{
-    white:headBatch(new T.SphereGeometry(.013,16,12).scale(1,.89,1),{color:0xb4a79b,roughness:.43},headCapacity*2),
-    iris:headBatch(new T.SphereGeometry(.0065,14,10).scale(1,1,.29),{color:0x473124,roughness:.38},headCapacity*2),
-    pupil:headBatch(new T.SphereGeometry(.0025,12,8).scale(1,1,.35),{color:0x1c1011,roughness:.26},headCapacity*2),
-    implant:headBatch(new T.TorusGeometry(.0054,.0012,8,20),{color:0x456e73,metalness:.72,roughness:.27,
-      emissive:0x54a2a8,emissiveIntensity:.65}),
+    white:headBatch(new T.SphereGeometry(.013,16,12).scale(1,.89,1),headMaterial({color:0xb4a79b,roughness:.43}),matchedHeadCapacity*2),
+    iris:headBatch(new T.SphereGeometry(.0065,14,10).scale(1,1,.29),headMaterial({color:0x473124,roughness:.38}),matchedHeadCapacity*2),
+    pupil:headBatch(new T.SphereGeometry(.0025,12,8).scale(1,1,.35),headMaterial({color:0x1c1011,roughness:.26}),matchedHeadCapacity*2),
+    implant:headBatch(new T.TorusGeometry(.0054,.0012,8,20),headMaterial({color:0x456e73,metalness:.72,roughness:.27,
+      emissive:0x54a2a8,emissiveIntensity:.65}),matchedHeadCapacity),
   }:null;
-  let visibleHeads=0;
+  let visibleHeads=0,visibleMidHeads=0;
   const wardrobe=designs.limbs.map(parts=>Object.fromEntries(
     Object.entries(parts).map(([name,geometry])=>[name,makeBatch(geometry,192,wovenMaterials)])));
   const distantPeople=designs.limbs.map((_,id)=>{
@@ -649,7 +655,7 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     const profile=people[variant],parts=wardrobe[profile.id];
     const scale=profile.height;
     const matrix=pose(actor.x,ground,actor.z,actor.yaw,scale*profile.wide,scale,scale);
-    if(distance>limbRadius){actor.detailedHead=false;instance(distantPeople[profile.id],matrix);return;}
+    if(distance>limbRadius){actor.detailedHead=actor.texturedHead=false;instance(distantPeople[profile.id],matrix);return;}
     const weight=T.MathUtils.damp(actor.gaitWeight??0,Number(moving),12,dt);
     actor.gaitWeight=weight;
     const seed=actor.animationSeed;
@@ -661,14 +667,18 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     const upper=aroundPivot(matrix,torsoPose,.88,bob,.023*weight+.009*Math.sin(time*1.4+seed),.042*swing,roll);
     const faceRange=[6,9,13,17][q]+(actor.detailedHead?1.4:0);
     const detailed=Boolean(profile.jacketBatch)&&visibleHeads<[7,10,14,headCapacity][q]&&distance<faceRange;
+    const midRange=[15,22,32,43][q]+(actor.texturedHead?2:0);
+    const mid=Boolean(profile.jacketBatch)&&!detailed&&visibleMidHeads<[12,18,26,midCapacity][q]&&distance<midRange;
     actor.detailedHead=detailed;
-    if(detailed){
+    actor.texturedHead=detailed||mid;
+    if(actor.texturedHead){
       const look=headLooks[profile.headIndex];
+      const model=detailed?look.near:look.mid;
       const face=aroundPivot(upper,headPose,1.478,0,.012*Math.sin(time*1.7+seed),-.037*swing+.027*Math.sin(time*.89+seed),-roll*.67);
       const blink=pedestrianBlink(time,seed);
       eyelids.morphTargetInfluences[0]=blink;
-      look.skin.meshes[0].setMorphAt(look.skin.count,eyelids);
-      instance(profile.jacketBatch,upper);instance(look.skin,face);instance(look.hair,face);
+      model.skin.meshes[0].setMorphAt(model.skin.count,eyelids);
+      instance(profile.jacketBatch,upper);instance(model.skin,face);instance(model.hair,face);
       const glance=pedestrianGlance(time,seed);
       for(const [eye,[x,y,z]] of look.eyes.entries()){
         if(blink>.89)continue;
@@ -678,7 +688,8 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
         if(eye===0&&variant%3===0)
           instance(eyeKits.implant,joint(face,x+glance,y,z+.0148));
       }
-      visibleHeads++;
+      if(detailed)visibleHeads++;
+      else visibleMidHeads++;
     }else instance(profile.batch,upper);
     for(const side of [-1,1]){
       const hipX=side*.093,shoulderX=side*(profile.species==='human'?.204:.225);
@@ -800,7 +811,7 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   function update(x,z,quality,time,dt,playerVehicle=false,y=0){
     const q=qualityIndex(quality),step=clamp(dt,0,.12);
     for(const b of batches)b.count=0;
-    visibleHeads=0;
+    visibleHeads=visibleMidHeads=0;
     const above=y>-5;
     residentCount=residentIndoors=passagePedestrians=0;
     scene.userData.coronaeDoorVisitors=above?visitors:residentPatrons;
@@ -823,7 +834,8 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
       mesh.count=b.count;mesh.visible=b.count>0;mesh.instanceMatrix.needsUpdate=true;
     }
     if(bodyContacts.count){bodyShadowStrength.needsUpdate=true;bodyShadowFeet.needsUpdate=true;}
-    for(const {skin} of headLooks)if(skin.count)skin.meshes[0].morphTexture.needsUpdate=true;
+    for(const look of headLooks)for(const {skin} of [look.near,look.mid])
+      if(skin.count)skin.meshes[0].morphTexture.needsUpdate=true;
   }
   function dispose(){
     scene.remove(root,car);delete scene.userData.coronaeDoorVisitors;
@@ -860,5 +872,5 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   }
   return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,
     deepState:()=>({visible:residentCount,indoors:residentIndoors}),passageCount:()=>passagePedestrians,
-    pedestrianDetail:()=>({looks:headLooks.length,visible:visibleHeads,woven:Boolean(fabricMaps)}),car,dispose,audibleVehicles};
+    pedestrianDetail:()=>({looks:headLooks.length,visible:visibleHeads,middle:visibleMidHeads,woven:Boolean(fabricMaps)}),car,dispose,audibleVehicles};
 }

@@ -40,6 +40,8 @@ const scenes=[
   {id:'portrait-blink',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['eyelids','gaze','upper-body-motion'],
     weather:'clear',quality:2,walk:12,look:[85,100],captureAt:7.923,motion:true,motionInterval:.26},
   ...[1,2].flatMap(quality=>[
+    {id:`head-lod-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['head-silhouette','appearance-transition'],
+      weather:'clear',quality,walk:quality===1?8:4,look:[0,75],captureAt:5.65,motion:true,retreat:5},
     {id:`eye-furniture-${quality}`,zone:'Mercek Mahallesi',focus:['bench','kiosk','surface-contact'],weather:'clear',quality,look:[-615,255]},
     {id:`pasaj-fixtures-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics-kiosk','canopy','practical-lighting'],weather:'clear',quality,walk:9,look:[365,125]},
     {id:`station-practicals-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['air-recycling-machinery','steel-aisle','practical-lighting'],weather:'clear',quality,walk:46,sprint:true,look:[166,112],motion:true},
@@ -186,6 +188,7 @@ try{
       if(scene.captureAt)await page.waitForFunction(time=>window.coronaeStatus.time>=time,scene.captureAt,{timeout:90000});
       Object.assign(evidence,await screenshot(page,`${scene.id}.jpg`),{renderer:await statistics(page)});
       if(scene.motion){
+        if(scene.retreat)await walk(page,scene.retreat,true,'s');
         await page.waitForFunction(time=>window.coronaeStatus.time>=time,evidence.state.time+(scene.motionInterval??1.4),{timeout:45000});
         evidence.followup=await screenshot(page,`${scene.id}-followup.jpg`);
       }

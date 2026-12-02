@@ -8,6 +8,6 @@ The head and hair geometry and their texture sources are available under [CC0 1.
 | ash | middleage_asian_female | bob01 |
 | copper | middleage_caucasian_male | short03 |
 
-The city uses revised facial proportions, fitted hair geometry, eye placements and WebP texture derivatives. The original MakeHuman base mesh is cropped above the shoulders and triangulated. Its eyelid shapes use the CC0 left and right eye closure targets at the same revision. Wardrobe, implants, movement and district assignments are authored for this project.
+The city uses revised facial proportions, fitted hair geometry, eye placements and WebP texture derivatives. The original MakeHuman base mesh is cropped above the shoulders and triangulated. Its eyelid shapes use the CC0 left and right eye closure targets at the same revision. The middle-distance geometry is simplified offline with [meshoptimizer](https://github.com/zeux/meshoptimizer). Wardrobe, implants, movement and district assignments are authored for this project.
 
 The clothing weave uses resized, grayscale and re-encoded maps from [Fabric 036](https://ambientcg.com/view?id=Fabric036), under [ambientCG's CC0 license](https://docs.ambientcg.com/license/).

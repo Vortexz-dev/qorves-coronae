@@ -1,0 +1,6759 @@
+{
+  "scope": "Native controls, identical fixed phase captures of the actual actor; instrumentation observes seed and selected render tier, and pauses simulation for screenshots.",
+  "manifest": [
+    {
+      "label": "baseline",
+      "bundle": "game-BbDQ6NQ3.js",
+      "url": "http://127.0.0.1:4204/",
+      "who": "copper",
+      "quality": 1,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 4.45,
+          "file": "baseline-copper-1-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 224,
+            "time": 4.45,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 245,
+            "triangles": 215687,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.434499643449904,
+            "z": 130.05506588118052,
+            "y": 0.022,
+            "yaw": -2.9332326208620625,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.473515217983817,
+            "tier": "fallback",
+            "bodyYaw": -0.04197500685102652,
+            "headYaw": 0.033513281067570504,
+            "blink": 0.1,
+            "glance": -0.000928858541218192,
+            "footY": [
+              0.22706594069916997,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 4.63,
+          "file": "baseline-copper-1-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 254,
+            "time": 4.63,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 242,
+            "triangles": 214675,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.39801030122484,
+            "z": 129.88248115444034,
+            "y": 0.022,
+            "yaw": -2.9332326208620607,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.299482317484367,
+            "tier": "fallback",
+            "bodyYaw": -0.015104096367486624,
+            "headYaw": 0.005614337476210669,
+            "blink": 0.1,
+            "glance": -0.000869451180476663,
+            "footY": [
+              0.15581723543613102,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 4.82,
+          "file": "baseline-copper-1-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 282,
+            "time": 4.82,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 242,
+            "triangles": 214861,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.35949377332062,
+            "z": 129.70030838732572,
+            "y": 0.022,
+            "yaw": -2.933232620862059,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.115879642587435,
+            "tier": "fallback",
+            "bodyYaw": 0.03197920894734173,
+            "headYaw": -0.040109793130546294,
+            "blink": 0.1,
+            "glance": -0.0007679264607562389,
+            "footY": [
+              0.08899999999999986,
+              0.1076954398754616
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 5.04,
+          "file": "baseline-copper-1-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 311,
+            "time": 5.04,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 244,
+            "triangles": 225353,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.3148956883789,
+            "z": 129.48937149908772,
+            "y": 0.022,
+            "yaw": -2.9332326208620563,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.903421847491055,
+            "tier": "near",
+            "bodyYaw": 0.03149887774827741,
+            "headYaw": -0.04417011294519184,
+            "blink": 0.1,
+            "glance": -0.0006067105771843345,
+            "footY": [
+              0.08900000000000008,
+              0.22674618449806205
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 5.36,
+          "file": "baseline-copper-1-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 347,
+            "time": 5.36,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 244,
+            "triangles": 225355,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.25002574664547,
+            "z": 129.18255420710517,
+            "y": 0.022,
+            "yaw": -2.9332326208620514,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.594671699468247,
+            "tier": "near",
+            "bodyYaw": -0.039573206954757426,
+            "headYaw": 0.0130807233340051,
+            "blink": 0.1,
+            "glance": -0.0003088590628849266,
+            "footY": [
+              0.17499383454183448,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 5.65,
+          "file": "baseline-copper-1-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.59151999999979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 381,
+            "time": 5.65,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 241,
+            "triangles": 223975,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.59151999999979,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.19123736194955,
+            "z": 128.904501036246,
+            "y": 0.022,
+            "yaw": -2.933232620862047,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.315180421229256,
+            "tier": "near",
+            "bodyYaw": -0.001256507017454672,
+            "headYaw": -0.02402548320780788,
+            "blink": 0.1,
+            "glance": -0.0000032614610090370106,
+            "footY": [
+              0.09341460452152517,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 5.84,
+          "file": "baseline-copper-1-retreat-0.png",
+          "p": {
+            "x": 57.14006291294198,
+            "y": 0,
+            "z": 118.88726579935424,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 409,
+            "time": 5.84,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 238,
+            "triangles": 210406,
+            "fps": 60,
+            "camera": {
+              "x": 57.14006291294198,
+              "y": 1.7436317519630966,
+              "z": 118.88726579935424,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.152720834045326,
+            "z": 128.7223282691313,
+            "y": 0.022,
+            "yaw": -2.933232620862043,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.775877765943504,
+            "tier": "near",
+            "bodyYaw": 0.03919754783522261,
+            "headYaw": -0.06096571384273955,
+            "blink": 0.1,
+            "glance": 0.00019921383769092024,
+            "footY": [
+              0.08899999999999986,
+              0.17050837526691576
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 6.01,
+          "file": "baseline-copper-1-retreat-1.png",
+          "p": {
+            "x": 57.26538236136375,
+            "y": 0,
+            "z": 117.362406777724,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 436,
+            "time": 6.01,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 232,
+            "triangles": 196260,
+            "fps": 60,
+            "camera": {
+              "x": 57.26538236136375,
+              "y": 1.6960570332171039,
+              "z": 117.362406777724,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.11825867749945,
+            "z": 128.55933158276557,
+            "y": 0.022,
+            "yaw": -2.933232620862039,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 11.168261915895418,
+            "tier": "fallback",
+            "bodyYaw": 0.031124470480817987,
+            "headYaw": -0.054380228006884926,
+            "blink": 0.1,
+            "glance": 0.0003728913663950192,
+            "footY": [
+              0.08899999999999997,
+              0.22541878494769807
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 6.18,
+          "file": "baseline-copper-1-retreat-2.png",
+          "p": {
+            "x": 57.39070180978552,
+            "y": 0,
+            "z": 115.83754775609377,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 463,
+            "time": 6.18,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 227,
+            "triangles": 185406,
+            "fps": 60,
+            "camera": {
+              "x": 57.39070180978552,
+              "y": 1.6799611970451462,
+              "z": 115.83754775609377,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 0,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.08379652095357,
+            "z": 128.39633489639982,
+            "y": 0.022,
+            "yaw": -2.933232620862035,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.53288589455954,
+            "tier": "fallback",
+            "bodyYaw": -0.011157178374542016,
+            "headYaw": -0.017042612089714547,
+            "blink": 0.1,
+            "glance": 0.0005328505695705991,
+            "footY": [
+              0.08900000000000008,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 6.37,
+          "file": "baseline-copper-1-retreat-3.png",
+          "p": {
+            "x": 57.5307647227275,
+            "y": 0,
+            "z": 114.1332935554482,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 493,
+            "time": 6.37,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 229,
+            "triangles": 193346,
+            "fps": 60,
+            "camera": {
+              "x": 57.5307647227275,
+              "y": 1.7367096450430874,
+              "z": 114.1332935554482,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.04527999304935,
+            "z": 128.21416212928517,
+            "y": 0.022,
+            "yaw": -2.9332326208620305,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 14.029003844557698,
+            "tier": "fallback",
+            "bodyYaw": -0.041901287755117464,
+            "headYaw": 0.01086746396653692,
+            "blink": 0.1,
+            "glance": 0.0006881821140388587,
+            "footY": [
+              0.2157788886026868,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 6.57,
+          "file": "baseline-copper-1-retreat-4.png",
+          "p": {
+            "x": 57.67819936792958,
+            "y": 0,
+            "z": 112.33934176529496,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 522,
+            "time": 6.57,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 229,
+            "triangles": 193446,
+            "fps": 60,
+            "camera": {
+              "x": 57.67819936792958,
+              "y": 1.7194517757777859,
+              "z": 112.33934176529496,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.00473627946595,
+            "z": 128.02240132179608,
+            "y": 0.022,
+            "yaw": -2.9332326208620274,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 15.548228038836497,
+            "tier": "fallback",
+            "bodyYaw": -0.014050422148024062,
+            "headYaw": -0.011996444367546873,
+            "blink": 0.1,
+            "glance": 0.0008174346170276424,
+            "footY": [
+              0.15086896929312177,
+              0.08899999999999975
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 6.76,
+          "file": "baseline-copper-1-retreat-5.png",
+          "p": {
+            "x": 57.81826228087156,
+            "y": 0,
+            "z": 110.6350875646494,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 550,
+            "time": 6.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 232,
+            "triangles": 209823,
+            "fps": 60,
+            "camera": {
+              "x": 57.81826228087156,
+              "y": 1.675054392508887,
+              "z": 110.6350875646494,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.96621975156173,
+            "z": 127.84022855468149,
+            "y": 0.022,
+            "yaw": -2.9332326208620247,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 17.165957721786235,
+            "tier": "fallback",
+            "bodyYaw": 0.032696053327118224,
+            "headYaw": -0.050875526092515916,
+            "blink": 0.1,
+            "glance": 0.000901794727854738,
+            "footY": [
+              0.08899999999999997,
+              0.11263443621379987
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "candidate",
+      "bundle": "game-BEGzI4yz.js",
+      "url": "http://127.0.0.1:4205/",
+      "who": "copper",
+      "quality": 1,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 4.45,
+          "file": "candidate-copper-1-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 256,
+            "time": 4.45,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 248,
+            "triangles": 233042,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.38667833327347,
+            "z": 129.82888400872415,
+            "y": 0.022,
+            "yaw": -2.933232620862055,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.268953164002266,
+            "tier": "middle",
+            "bodyYaw": -0.00020993112613370212,
+            "headYaw": -0.003279761832930311,
+            "blink": 0.1,
+            "glance": -0.000928858541218192,
+            "footY": [
+              0.08961680174186926,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 4.63,
+          "file": "candidate-copper-1-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 283,
+            "time": 4.63,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 248,
+            "triangles": 233224,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.35018899104842,
+            "z": 129.65629928198393,
+            "y": 0.022,
+            "yaw": -2.933232620862052,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.095043494583358,
+            "tier": "middle",
+            "bodyYaw": 0.03856312648773728,
+            "headYaw": -0.04166393027720086,
+            "blink": 0.1,
+            "glance": -0.000869451180476663,
+            "footY": [
+              0.08899999999999997,
+              0.16339152397224976
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 4.82,
+          "file": "candidate-copper-1-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 311,
+            "time": 4.82,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 248,
+            "triangles": 238755,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.3116724631442,
+            "z": 129.47412651486928,
+            "y": 0.022,
+            "yaw": -2.9332326208620487,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.9115783800145,
+            "tier": "near",
+            "bodyYaw": 0.02846894987874257,
+            "headYaw": -0.037017422046304184,
+            "blink": 0.1,
+            "glance": -0.0007679264607562389,
+            "footY": [
+              0.08899999999999986,
+              0.21535953144873143
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 5.04,
+          "file": "candidate-copper-1-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 341,
+            "time": 5.04,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 248,
+            "triangles": 240115,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 5,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.26707437820247,
+            "z": 129.26318962663126,
+            "y": 0.022,
+            "yaw": -2.9332326208620447,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.699290279475095,
+            "tier": "near",
+            "bodyYaw": -0.026516152960385387,
+            "headYaw": 0.006938366488630138,
+            "blink": 0.1,
+            "glance": -0.0006067105771843345,
+            "footY": [
+              0.08899999999999997,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 5.36,
+          "file": "candidate-copper-1-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 377,
+            "time": 5.36,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 245,
+            "triangles": 238921,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.202204436469046,
+            "z": 128.9563723346487,
+            "y": 0.022,
+            "yaw": -2.9332326208620394,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.390809082491941,
+            "tier": "near",
+            "bodyYaw": -0.015621579205639542,
+            "headYaw": -0.008019520159265417,
+            "blink": 0.1,
+            "glance": -0.0003088590628849266,
+            "footY": [
+              0.15824512560964565,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 5.65,
+          "file": "candidate-copper-1-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 120.5679999999999,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 411,
+            "time": 5.65,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 245,
+            "triangles": 238739,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 120.5679999999999,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.14341605177312,
+            "z": 128.67831916378952,
+            "y": 0.022,
+            "yaw": -2.933232620862035,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 8.11158708900049,
+            "tier": "near",
+            "bodyYaw": 0.041898838945510615,
+            "headYaw": -0.06204328798470587,
+            "blink": 0.1,
+            "glance": -0.0000032614610090370106,
+            "footY": [
+              0.08899999999999997,
+              0.21567573828116104
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 5.84,
+          "file": "candidate-copper-1-retreat-0.png",
+          "p": {
+            "x": 57.14006291294198,
+            "y": 0,
+            "z": 118.86374579935433,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 439,
+            "time": 5.84,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 242,
+            "triangles": 221427,
+            "fps": 60,
+            "camera": {
+              "x": 57.14006291294198,
+              "y": 1.7436317519630966,
+              "z": 118.86374579935433,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.1048995238689,
+            "z": 128.49614639667487,
+            "y": 0.022,
+            "yaw": -2.933232620862031,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 9.572350928544404,
+            "tier": "near",
+            "bodyYaw": 0.016620916530294773,
+            "headYaw": -0.04107677674077931,
+            "blink": 0.1,
+            "glance": 0.00019921383769092024,
+            "footY": [
+              0.08899999999999986,
+              0.16292569771557663
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 6.01,
+          "file": "candidate-copper-1-retreat-1.png",
+          "p": {
+            "x": 57.26538236136375,
+            "y": 0,
+            "z": 117.3388867777241,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 466,
+            "time": 6.01,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 238,
+            "triangles": 210978,
+            "fps": 60,
+            "camera": {
+              "x": 57.26538236136375,
+              "y": 1.6960570332171039,
+              "z": 117.3388867777241,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.07043736732302,
+            "z": 128.33314971030913,
+            "y": 0.022,
+            "yaw": -2.9332326208620274,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 10.96545448601166,
+            "tier": "middle",
+            "bodyYaw": -0.026949434495505773,
+            "headYaw": -0.003219883146790184,
+            "blink": 0.1,
+            "glance": 0.0003728913663950192,
+            "footY": [
+              0.08899999999999986,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 6.18,
+          "file": "candidate-copper-1-retreat-2.png",
+          "p": {
+            "x": 57.39070180978552,
+            "y": 0,
+            "z": 115.81402775609386,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 496,
+            "time": 6.18,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 236,
+            "triangles": 203853,
+            "fps": 60,
+            "camera": {
+              "x": 57.39070180978552,
+              "y": 1.6799611970451462,
+              "z": 115.81402775609386,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 0,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.03597521077714,
+            "z": 128.17015302394339,
+            "y": 0.022,
+            "yaw": -2.9332326208620234,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.331558342225685,
+            "tier": "middle",
+            "bodyYaw": -0.04089995126844733,
+            "headYaw": 0.009159354507297279,
+            "blink": 0.1,
+            "glance": 0.0005328505695705991,
+            "footY": [
+              0.240797053259865,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 6.37,
+          "file": "candidate-copper-1-retreat-3.png",
+          "p": {
+            "x": 57.5307647227275,
+            "y": 0,
+            "z": 114.1097735554483,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 525,
+            "time": 6.37,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 235,
+            "triangles": 207972,
+            "fps": 60,
+            "camera": {
+              "x": 57.5307647227275,
+              "y": 1.7367096450430874,
+              "z": 114.1097735554483,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.99745868287292,
+            "z": 127.98798025682872,
+            "y": 0.022,
+            "yaw": -2.933232620862018,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.828207286015665,
+            "tier": "middle",
+            "bodyYaw": -0.004530230091241713,
+            "headYaw": -0.022054658261163144,
+            "blink": 0.1,
+            "glance": 0.0006881821140388587,
+            "footY": [
+              0.1070681636676798,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 6.57,
+          "file": "candidate-copper-1-retreat-4.png",
+          "p": {
+            "x": 57.67819936792958,
+            "y": 0,
+            "z": 112.31582176529507,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 554,
+            "time": 6.57,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 233,
+            "triangles": 201124,
+            "fps": 60,
+            "camera": {
+              "x": 57.67819936792958,
+              "y": 1.7194517757777859,
+              "z": 112.31582176529507,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.95691496928953,
+            "z": 127.79621944933966,
+            "y": 0.022,
+            "yaw": -2.933232620862015,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 15.34698742464624,
+            "tier": "middle",
+            "bodyYaw": 0.03899441709322479,
+            "headYaw": -0.058726421794361335,
+            "blink": 0.1,
+            "glance": 0.0008174346170276424,
+            "footY": [
+              0.08899999999999997,
+              0.1681723027411035
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 6.76,
+          "file": "candidate-copper-1-retreat-5.png",
+          "p": {
+            "x": 57.81826228087156,
+            "y": 0,
+            "z": 110.6115675646495,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 582,
+            "time": 6.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 236,
+            "triangles": 217501,
+            "fps": 60,
+            "camera": {
+              "x": 57.81826228087156,
+              "y": 1.675054392508887,
+              "z": 110.6115675646495,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.91839844138531,
+            "z": 127.61404668222505,
+            "y": 0.022,
+            "yaw": -2.9332326208620105,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 16.966000976457625,
+            "tier": "middle",
+            "bodyYaw": 0.02763279972896899,
+            "headYaw": -0.04641504077986064,
+            "blink": 0.1,
+            "glance": 0.000901794727854738,
+            "footY": [
+              0.08900000000000008,
+              0.21199683090655186
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "baseline",
+      "bundle": "game-BbDQ6NQ3.js",
+      "url": "http://127.0.0.1:4204/",
+      "who": "copper",
+      "quality": 2,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 4.45,
+          "file": "baseline-copper-2-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 243,
+            "time": 4.45,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.41262630995235,
+            "z": 129.9516109254486,
+            "y": 0.022,
+            "yaw": -2.9332326208620567,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.335596138752667,
+            "tier": "fallback",
+            "bodyYaw": -0.03115938301402914,
+            "headYaw": 0.023985231496882333,
+            "blink": 0.1,
+            "glance": -0.000928858541218192,
+            "footY": [
+              0.2255436388961567,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 4.63,
+          "file": "baseline-copper-2-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 270,
+            "time": 4.63,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.37613696772729,
+            "z": 129.7790261987084,
+            "y": 0.022,
+            "yaw": -2.9332326208620545,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.16200182191391,
+            "tier": "fallback",
+            "bodyYaw": 0.01371105311269963,
+            "headYaw": -0.019770437065858168,
+            "blink": 0.1,
+            "glance": -0.000869451180476663,
+            "footY": [
+              0.08899999999999997,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 4.82,
+          "file": "baseline-copper-2-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 299,
+            "time": 4.82,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.33762043982306,
+            "z": 129.5968534315938,
+            "y": 0.022,
+            "yaw": -2.9332326208620536,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.978845457855275,
+            "tier": "near",
+            "bodyYaw": 0.04199949577203147,
+            "headYaw": -0.0489371886665825,
+            "blink": 0.1,
+            "glance": -0.0007679264607562389,
+            "footY": [
+              0.08899999999999986,
+              0.22305935425882528
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 5.04,
+          "file": "baseline-copper-2-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 330,
+            "time": 5.04,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.29302235488134,
+            "z": 129.38591654335576,
+            "y": 0.022,
+            "yaw": -2.933232620862049,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.766879676010893,
+            "tier": "near",
+            "bodyYaw": 0.006177147729362228,
+            "headYaw": -0.02186287459519514,
+            "blink": 0.1,
+            "glance": -0.0006067105771843345,
+            "footY": [
+              0.08899999999999997,
+              0.11437804114287164
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 5.36,
+          "file": "baseline-copper-2-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 368,
+            "time": 5.36,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.22815241314792,
+            "z": 129.07909925137318,
+            "y": 0.022,
+            "yaw": -2.933232620862042,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.458788455196569,
+            "tier": "near",
+            "bodyYaw": -0.039325255928120105,
+            "headYaw": 0.012862290286729364,
+            "blink": 0.1,
+            "glance": -0.0003088590628849266,
+            "footY": [
+              0.24395121172208656,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 5.65,
+          "file": "baseline-copper-2-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.6223999996567,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 403,
+            "time": 5.65,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.6223999996567,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.169364028452,
+            "z": 128.80104608051397,
+            "y": 0.022,
+            "yaw": -2.9332326208620363,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.179823666084571,
+            "tier": "near",
+            "bodyYaw": 0.026097538686440436,
+            "headYaw": -0.048123094899334515,
+            "blink": 0.1,
+            "glance": -0.0000032614610090370106,
+            "footY": [
+              0.08899999999999986,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 5.84,
+          "file": "baseline-copper-2-retreat-0.png",
+          "p": {
+            "x": 57.14006291294198,
+            "y": 0,
+            "z": 114.91814579901114,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 432,
+            "time": 5.84,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.14006291294198,
+              "y": 1.7436317519630966,
+              "z": 114.91814579901114,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.13084750054778,
+            "z": 128.6188733133993,
+            "y": 0.022,
+            "yaw": -2.933232620862032,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.641527798897515,
+            "tier": "near",
+            "bodyYaw": 0.039692211957092376,
+            "headYaw": -0.06140148937867243,
+            "blink": 0.1,
+            "glance": 0.00019921383769092024,
+            "footY": [
+              0.08899999999999986,
+              0.24371500543080582
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 6.01,
+          "file": "baseline-copper-2-retreat-1.png",
+          "p": {
+            "x": 57.26538236136375,
+            "y": 0,
+            "z": 113.39328677738091,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 460,
+            "time": 6.01,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.26538236136375,
+              "y": 1.6960570332171039,
+              "z": 113.39328677738091,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.0963853440019,
+            "z": 128.45587662703355,
+            "y": 0.022,
+            "yaw": -2.933232620862028,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 15.033912376736893,
+            "tier": "fallback",
+            "bodyYaw": 0.0056209392689132495,
+            "headYaw": -0.03191283146306408,
+            "blink": 0.1,
+            "glance": 0.0003728913663950192,
+            "footY": [
+              0.08899999999999986,
+              0.11188766035017927
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 6.18,
+          "file": "baseline-copper-2-retreat-2.png",
+          "p": {
+            "x": 57.39070180978552,
+            "y": 0,
+            "z": 111.86842775575062,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 487,
+            "time": 6.18,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.39070180978552,
+              "y": 1.6799611970451462,
+              "z": 111.86842775575062,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.061923187456,
+            "z": 128.2928799406679,
+            "y": 0.022,
+            "yaw": -2.9332326208620283,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 16.396303150423005,
+            "tier": "fallback",
+            "bodyYaw": -0.03462824745001757,
+            "headYaw": 0.0036342820958234455,
+            "blink": 0.1,
+            "glance": 0.0005328505695705991,
+            "footY": [
+              0.12714056370166604,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 6.37,
+          "file": "baseline-copper-2-retreat-3.png",
+          "p": {
+            "x": 57.530764722727476,
+            "y": 0,
+            "z": 110.16417355510504,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 505,
+            "time": 6.37,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 34,
+            "camera": {
+              "x": 57.530764722727476,
+              "y": 1.7367096450430874,
+              "z": 110.16417355510504,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.03421155922174,
+            "z": 128.1618114287491,
+            "y": 0.022,
+            "yaw": -2.933232620862028,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 16.447314013007144,
+            "tier": "fallback",
+            "bodyYaw": -0.040295728645993824,
+            "headYaw": 0.009453042846594664,
+            "blink": 0.1,
+            "glance": 0.0006881821140388587,
+            "footY": [
+              0.2427759140704081,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 6.57,
+          "file": "baseline-copper-2-retreat-4.png",
+          "p": {
+            "x": 57.67819936792956,
+            "y": 0,
+            "z": 108.3702217649518,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 535,
+            "time": 6.57,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 52,
+            "camera": {
+              "x": 57.67819936792956,
+              "y": 1.7194517757777859,
+              "z": 108.3702217649518,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.99366784563834,
+            "z": 127.97005062126001,
+            "y": 0.022,
+            "yaw": -2.933232620862025,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 19.461646865396812,
+            "tier": "fallback",
+            "bodyYaw": 0.0005591897872726964,
+            "headYaw": -0.024866816786736873,
+            "blink": 0.1,
+            "glance": 0.0008174346170276424,
+            "footY": [
+              0.08899999999999997,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 6.76,
+          "file": "baseline-copper-2-retreat-5.png",
+          "p": {
+            "x": 57.81826228087154,
+            "y": 0,
+            "z": 106.66596756430621,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 563,
+            "time": 6.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 58,
+            "camera": {
+              "x": 57.81826228087154,
+              "y": 1.675054392508887,
+              "z": 106.66596756430621,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.95515131773411,
+            "z": 127.7878778541454,
+            "y": 0.022,
+            "yaw": -2.933232620862022,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 21.08018816484388,
+            "tier": "fallback",
+            "bodyYaw": 0.03981291772425579,
+            "headYaw": -0.057145144728089486,
+            "blink": 0.1,
+            "glance": 0.000901794727854738,
+            "footY": [
+              0.08900000000000008,
+              0.17798477270638768
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "candidate",
+      "bundle": "game-BEGzI4yz.js",
+      "url": "http://127.0.0.1:4205/",
+      "who": "copper",
+      "quality": 2,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 4.45,
+          "file": "candidate-copper-2-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 253,
+            "time": 4.45,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.39322614301235,
+            "z": 129.85985337911072,
+            "y": 0.022,
+            "yaw": -2.9332326208620545,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.305665210931505,
+            "tier": "middle",
+            "bodyYaw": -0.008946942799125042,
+            "headYaw": 0.004417129402800153,
+            "blink": 0.1,
+            "glance": -0.000928858541218192,
+            "footY": [
+              0.12701982537987033,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 4.63,
+          "file": "candidate-copper-2-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 281,
+            "time": 4.63,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.356736800787296,
+            "z": 129.6872686523705,
+            "y": 0.022,
+            "yaw": -2.933232620862052,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.132114963574875,
+            "tier": "middle",
+            "bodyYaw": 0.034255230209886696,
+            "headYaw": -0.03786887879433248,
+            "blink": 0.1,
+            "glance": -0.000869451180476663,
+            "footY": [
+              0.08899999999999997,
+              0.12419976286288537
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 4.82,
+          "file": "candidate-copper-2-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 309,
+            "time": 4.82,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.31822027288307,
+            "z": 129.50509588525588,
+            "y": 0.022,
+            "yaw": -2.9332326208620505,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.949006588172868,
+            "tier": "near",
+            "bodyYaw": 0.03427253329267746,
+            "headYaw": -0.04213010267286587,
+            "blink": 0.1,
+            "glance": -0.0007679264607562389,
+            "footY": [
+              0.08899999999999997,
+              0.23563683612837194
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 5.04,
+          "file": "candidate-copper-2-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 341,
+            "time": 5.04,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.27362218794134,
+            "z": 129.29415899701786,
+            "y": 0.022,
+            "yaw": -2.933232620862046,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.73709835335609,
+            "tier": "near",
+            "bodyYaw": -0.01915616758905207,
+            "headYaw": 0.0004545698519793605,
+            "blink": 0.1,
+            "glance": -0.0006067105771843345,
+            "footY": [
+              0.08899999999999997,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 5.36,
+          "file": "candidate-copper-2-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 377,
+            "time": 5.36,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.208752246207915,
+            "z": 128.9873417050353,
+            "y": 0.022,
+            "yaw": -2.933232620862041,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.429094872677107,
+            "tier": "near",
+            "bodyYaw": -0.023394015514171376,
+            "headYaw": -0.0011723738874635653,
+            "blink": 0.1,
+            "glance": -0.0003088590628849266,
+            "footY": [
+              0.19392496377581836,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 5.65,
+          "file": "candidate-copper-2-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 116.55999999999993,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 412,
+            "time": 5.65,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 116.55999999999993,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.149963861511985,
+            "z": 128.70928853417612,
+            "y": 0.022,
+            "yaw": -2.9332326208620376,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 12.150214032947103,
+            "tier": "near",
+            "bodyYaw": 0.040374886364280306,
+            "headYaw": -0.0607007583298125,
+            "blink": 0.1,
+            "glance": -0.0000032614610090370106,
+            "footY": [
+              0.08899999999999986,
+              0.18549564596593338
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 5.84,
+          "file": "candidate-copper-2-retreat-0.png",
+          "p": {
+            "x": 57.14006291294198,
+            "y": 0,
+            "z": 114.85574579935438,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 440,
+            "time": 5.84,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.14006291294198,
+              "y": 1.7436317519630966,
+              "z": 114.85574579935438,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.111447333607764,
+            "z": 128.52711576706145,
+            "y": 0.022,
+            "yaw": -2.933232620862033,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 13.612190278080183,
+            "tier": "near",
+            "bodyYaw": 0.0242849980161686,
+            "headYaw": -0.04782846757357292,
+            "blink": 0.1,
+            "glance": 0.00019921383769092024,
+            "footY": [
+              0.08899999999999986,
+              0.19784144995247066
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 6.01,
+          "file": "candidate-copper-2-retreat-1.png",
+          "p": {
+            "x": 57.26538236136375,
+            "y": 0,
+            "z": 113.33088677772415,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 467,
+            "time": 6.01,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.26538236136375,
+              "y": 1.6960570332171039,
+              "z": 113.33088677772415,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.076985177061886,
+            "z": 128.3641190806957,
+            "y": 0.022,
+            "yaw": -2.9332326208620287,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 15.00478453511171,
+            "tier": "middle",
+            "bodyYaw": -0.019654384813533606,
+            "headYaw": -0.009646474533289477,
+            "blink": 0.1,
+            "glance": 0.0003728913663950192,
+            "footY": [
+              0.08899999999999997,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 6.18,
+          "file": "candidate-copper-2-retreat-2.png",
+          "p": {
+            "x": 57.39070180978552,
+            "y": 0,
+            "z": 111.80602775609391,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 494,
+            "time": 6.18,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.39070180978552,
+              "y": 1.6799611970451462,
+              "z": 111.80602775609391,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.04252302051601,
+            "z": 128.20112239432996,
+            "y": 0.022,
+            "yaw": -2.9332326208620243,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 16.369146234219713,
+            "tier": "middle",
+            "bodyYaw": -0.041991844210821944,
+            "headYaw": 0.01012126019462729,
+            "blink": 0.1,
+            "glance": 0.0005328505695705991,
+            "footY": [
+              0.2256076601089354,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 6.37,
+          "file": "candidate-copper-2-retreat-3.png",
+          "p": {
+            "x": 57.5307647227275,
+            "y": 0,
+            "z": 110.10177355544832,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 522,
+            "time": 6.37,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.5307647227275,
+              "y": 1.7367096450430874,
+              "z": 110.10177355544832,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 57.00400649261178,
+            "z": 128.01894962721533,
+            "y": 0.022,
+            "yaw": -2.9332326208620216,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 17.86470135412609,
+            "tier": "middle",
+            "bodyYaw": -0.013121734967329404,
+            "headYaw": -0.014485951584609703,
+            "blink": 0.1,
+            "glance": 0.0006881821140388587,
+            "footY": [
+              0.1465068498598563,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 6.57,
+          "file": "candidate-copper-2-retreat-4.png",
+          "p": {
+            "x": 57.67819936792957,
+            "y": 0,
+            "z": 108.3078217652951,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 550,
+            "time": 6.57,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.67819936792957,
+              "y": 1.7194517757777859,
+              "z": 108.3078217652951,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.96346277902839,
+            "z": 127.82718881972627,
+            "y": 0.022,
+            "yaw": -2.933232620862018,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 19.383203476459713,
+            "tier": "middle",
+            "bodyYaw": 0.034893006850472016,
+            "headYaw": -0.055113274675745796,
+            "blink": 0.1,
+            "glance": 0.0008174346170276424,
+            "footY": [
+              0.08899999999999997,
+              0.12927099032677591
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 6.76,
+          "file": "candidate-copper-2-retreat-5.png",
+          "p": {
+            "x": 57.81826228087155,
+            "y": 0,
+            "z": 106.60356756464952,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 578,
+            "time": 6.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57.81826228087155,
+              "y": 1.675054392508887,
+              "z": 106.60356756464952,
+              "yaw": 3.0595926535897933,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.92494625112416,
+            "z": 127.64501605261165,
+            "y": 0.022,
+            "yaw": -2.933232620862015,
+            "variant": 17,
+            "look": 2,
+            "height": 1.014,
+            "seed": 414,
+            "distance": 21.000150183898924,
+            "tier": "middle",
+            "bodyYaw": 0.03361089028713814,
+            "headYaw": -0.0516814538906287,
+            "blink": 0.1,
+            "glance": 0.000901794727854738,
+            "footY": [
+              0.08899999999999997,
+              0.23368902793363777
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "baseline",
+      "bundle": "game-BbDQ6NQ3.js",
+      "url": "http://127.0.0.1:4204/",
+      "who": "ash",
+      "quality": 2,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 6.12,
+          "file": "baseline-ash-2-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 354,
+            "time": 6.12,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.74387900000278,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.583094079839608,
+            "tier": "fallback",
+            "bodyYaw": -0.01015229107360848,
+            "headYaw": -0.006633689487985806,
+            "blink": 0.1,
+            "glance": -0.00032783411759105597,
+            "footY": [
+              0.13261074085025515,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 6.47,
+          "file": "baseline-ash-2-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 392,
+            "time": 6.47,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.26437900000295,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.104905510865882,
+            "tier": "fallback",
+            "bodyYaw": 0.0013007796194821452,
+            "headYaw": -0.022732663719052585,
+            "blink": 0.1,
+            "glance": 0.00004099579802947561,
+            "footY": [
+              0.08899999999999997,
+              0.09358596514507056
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 6.88,
+          "file": "baseline-ash-2-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 433,
+            "time": 6.88,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.70267900000317,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.544859689781106,
+            "tier": "fallback",
+            "bodyYaw": 0.028852048497991473,
+            "headYaw": -0.051370106572078904,
+            "blink": 0.1,
+            "glance": 0.00046083615753235934,
+            "footY": [
+              0.08900000000000008,
+              0.08939147955819038
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 7.119,
+          "file": "baseline-ash-2-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 464,
+            "time": 7.119,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.37524900000327,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.218458720305374,
+            "tier": "fallback",
+            "bodyYaw": 0.0039206540471423525,
+            "headYaw": -0.03039385511136391,
+            "blink": 0.22649797110767098,
+            "glance": 0.000665772564114518,
+            "footY": [
+              0.08899999999999997,
+              0.10441869533226467
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 7.321,
+          "file": "baseline-ash-2-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 493,
+            "time": 7.321,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.09850900000336,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 12.942628980400299,
+            "tier": "near",
+            "bodyYaw": -0.040457108066089056,
+            "headYaw": 0.00881319928043918,
+            "blink": 0.1,
+            "glance": 0.0008018504042790704,
+            "footY": [
+              0.2423730881787275,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 7.8,
+          "file": "baseline-ash-2-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999961,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 539,
+            "time": 7.8,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999961,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.44227900000362,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 12.288721074247684,
+            "tier": "near",
+            "bodyYaw": -0.006306566946691728,
+            "headYaw": -0.017610941072726642,
+            "blink": 0.1,
+            "glance": 0.0009497095305880042,
+            "footY": [
+              0.08899999999999997,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 7.97,
+          "file": "baseline-ash-2-retreat-0.png",
+          "p": {
+            "x": 56.892987443573574,
+            "y": 0,
+            "z": 121.67310696961212,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 567,
+            "time": 7.97,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.892987443573574,
+              "y": 1.6779093247361905,
+              "z": 121.67310696961212,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.20937900000368,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.5394782072653,
+            "tier": "near",
+            "bodyYaw": -0.041082692419407686,
+            "headYaw": 0.01537995776169528,
+            "blink": 0.1,
+            "glance": 0.0009367249050304914,
+            "footY": [
+              0.23987554914341946,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 8.14,
+          "file": "baseline-ash-2-retreat-1.png",
+          "p": {
+            "x": 56.78597488714715,
+            "y": 0,
+            "z": 120.14685393922458,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 595,
+            "time": 8.14,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.78597488714715,
+              "y": 1.7002801676923713,
+              "z": 120.14685393922458,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94064137059474,
+            "z": 134.99538636718407,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.842222007698057,
+            "tier": "fallback",
+            "bodyYaw": 0.005697205822825117,
+            "headYaw": -0.02300060439078578,
+            "blink": 0.1,
+            "glance": 0.0008892790440141017,
+            "footY": [
+              0.08900000000000008,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 8.34,
+          "file": "baseline-ash-2-retreat-2.png",
+          "p": {
+            "x": 56.66007776193958,
+            "y": 0,
+            "z": 118.35126213876869,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 624,
+            "time": 8.339999999999998,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.66007776193958,
+              "y": 1.7446184381262542,
+              "z": 118.35126213876869,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.97836905263819,
+            "z": 134.7239962015413,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 16.237563844147044,
+            "tier": "fallback",
+            "bodyYaw": 0.037209579945462055,
+            "headYaw": -0.04691119170900205,
+            "blink": 0.1,
+            "glance": 0.0007917795485742316,
+            "footY": [
+              0.08899999999999997,
+              0.24236739043620592
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 8.55,
+          "file": "baseline-ash-2-retreat-3.png",
+          "p": {
+            "x": 56.527885780471635,
+            "y": 0,
+            "z": 116.46589074828994,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 654,
+            "time": 8.55,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.527885780471635,
+              "y": 1.6880740331368673,
+              "z": 116.46589074828994,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.01798311878382,
+            "z": 134.43903652761642,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 17.89171018058853,
+            "tier": "fallback",
+            "bodyYaw": -0.033525170626905895,
+            "headYaw": 0.019923804097295814,
+            "blink": 0.1,
+            "glance": 0.0006461832699544009,
+            "footY": [
+              0.11864179825918686,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 8.76,
+          "file": "baseline-ash-2-retreat-4.png",
+          "p": {
+            "x": 56.39569379900368,
+            "y": 0,
+            "z": 114.58051935781121,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 683,
+            "time": 8.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.39569379900368,
+              "y": 1.6975200397946217,
+              "z": 114.58051935781121,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 9,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.05759718492944,
+            "z": 134.15407685369155,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 19.486821366493317,
+            "tier": "fallback",
+            "bodyYaw": -0.008525450500320091,
+            "headYaw": 0.0027560162914910726,
+            "blink": 0.1,
+            "glance": 0.00046437000949007423,
+            "footY": [
+              0.12507525752956639,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 9,
+          "file": "baseline-ash-2-retreat-5.png",
+          "p": {
+            "x": 56.24461724875461,
+            "y": 0,
+            "z": 112.42580919726412,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 714,
+            "time": 9,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.24461724875461,
+              "y": 1.7412898832260195,
+              "z": 112.42580919726412,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 9,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.10287040338159,
+            "z": 133.82840865492022,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 21.342946263404173,
+            "tier": "fallback",
+            "bodyYaw": 0.03633938563133383,
+            "headYaw": -0.031025709311280906,
+            "blink": 0.1,
+            "glance": 0.00022537987063347826,
+            "footY": [
+              0.08900000000000008,
+              0.24077130342798936
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "candidate",
+      "bundle": "game-BEGzI4yz.js",
+      "url": "http://127.0.0.1:4205/",
+      "who": "ash",
+      "quality": 2,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 6.12,
+          "file": "candidate-ash-2-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 355,
+            "time": 6.12,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.74387900000278,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.583094079839537,
+            "tier": "middle",
+            "bodyYaw": -0.010152291073607033,
+            "headYaw": -0.006633689487987081,
+            "blink": 0.1,
+            "glance": -0.00032783411759105597,
+            "footY": [
+              0.13261074085024893,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 6.47,
+          "file": "candidate-ash-2-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 393,
+            "time": 6.47,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.26437900000295,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.104905510865812,
+            "tier": "middle",
+            "bodyYaw": 0.001300779619480952,
+            "headYaw": -0.022732663719051534,
+            "blink": 0.1,
+            "glance": 0.00004099579802947561,
+            "footY": [
+              0.08899999999999997,
+              0.09358596514506501
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 6.88,
+          "file": "candidate-ash-2-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 434,
+            "time": 6.88,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.70267900000317,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.544859689781035,
+            "tier": "middle",
+            "bodyYaw": 0.02885204849799234,
+            "headYaw": -0.05137010657207967,
+            "blink": 0.1,
+            "glance": 0.00046083615753235934,
+            "footY": [
+              0.08900000000000008,
+              0.08939147955819327
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 7.119,
+          "file": "candidate-ash-2-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 466,
+            "time": 7.119,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.37524900000324,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.218458720305275,
+            "tier": "middle",
+            "bodyYaw": 0.003920654047139975,
+            "headYaw": -0.030393855111361816,
+            "blink": 0.22649797110767098,
+            "glance": 0.000665772564114518,
+            "footY": [
+              0.08899999999999997,
+              0.10441869533225467
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 7.321,
+          "file": "candidate-ash-2-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 497,
+            "time": 7.321,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.0985090000033,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 12.94262898040017,
+            "tier": "near",
+            "bodyYaw": -0.04045710806608826,
+            "headYaw": 0.008813199280438472,
+            "blink": 0.1,
+            "glance": 0.0008018504042790704,
+            "footY": [
+              0.2423730881787296,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 7.8,
+          "file": "candidate-ash-2-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 123.19935999999969,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 543,
+            "time": 7.8,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 123.19935999999969,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.44227900000357,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 12.288721074247556,
+            "tier": "near",
+            "bodyYaw": -0.006306566946694679,
+            "headYaw": -0.01761094107272404,
+            "blink": 0.1,
+            "glance": 0.0009497095305880042,
+            "footY": [
+              0.08900000000000008,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 7.97,
+          "file": "candidate-ash-2-retreat-0.png",
+          "p": {
+            "x": 56.892987443573574,
+            "y": 0,
+            "z": 121.67310696961219,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 571,
+            "time": 7.97,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.892987443573574,
+              "y": 1.6779093247361905,
+              "z": 121.67310696961219,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 4,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.20937900000362,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.539478207265173,
+            "tier": "near",
+            "bodyYaw": -0.04108269241940706,
+            "headYaw": 0.015379957761694731,
+            "blink": 0.1,
+            "glance": 0.0009367249050304914,
+            "footY": [
+              0.23987554914342324,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 8.14,
+          "file": "candidate-ash-2-retreat-1.png",
+          "p": {
+            "x": 56.78597488714715,
+            "y": 0,
+            "z": 120.14685393922467,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 599,
+            "time": 8.14,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.78597488714715,
+              "y": 1.7002801676923713,
+              "z": 120.14685393922467,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94062250675371,
+            "z": 134.9955220622669,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 14.843251295742235,
+            "tier": "middle",
+            "bodyYaw": 0.005657318230397052,
+            "headYaw": -0.022965465321265817,
+            "blink": 0.1,
+            "glance": 0.0008892790440141017,
+            "footY": [
+              0.08899999999999997,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 8.34,
+          "file": "candidate-ash-2-retreat-2.png",
+          "p": {
+            "x": 56.66007776193957,
+            "y": 0,
+            "z": 118.35126213876877,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 628,
+            "time": 8.339999999999998,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.66007776193957,
+              "y": 1.7446184381262542,
+              "z": 118.35126213876877,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.978350188797165,
+            "z": 134.72413189662416,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 16.238594516445218,
+            "tier": "middle",
+            "bodyYaw": 0.037228233891748,
+            "headYaw": -0.046927624947396815,
+            "blink": 0.1,
+            "glance": 0.0007917795485742316,
+            "footY": [
+              0.08900000000000008,
+              0.2423969213089766
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 8.55,
+          "file": "candidate-ash-2-retreat-3.png",
+          "p": {
+            "x": 56.527885780471614,
+            "y": 0,
+            "z": 116.46589074829002,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 658,
+            "time": 8.55,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.527885780471614,
+              "y": 1.6880740331368673,
+              "z": 116.46589074829002,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.01796425494279,
+            "z": 134.43917222269926,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 17.890950757343195,
+            "tier": "middle",
+            "bodyYaw": -0.03350090564947108,
+            "headYaw": 0.019902427807650856,
+            "blink": 0.1,
+            "glance": 0.0006461832699544009,
+            "footY": [
+              0.11846144171748807,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 8.76,
+          "file": "candidate-ash-2-retreat-4.png",
+          "p": {
+            "x": 56.395693799003666,
+            "y": 0,
+            "z": 114.58051935781133,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 688,
+            "time": 8.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.395693799003666,
+              "y": 1.6975200397946217,
+              "z": 114.58051935781133,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 5,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 9,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.057578321088414,
+            "z": 134.15421254877432,
+            "y": 0.022,
+            "yaw": 3.00346154058339,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 19.486060830808203,
+            "tier": "middle",
+            "bodyYaw": -0.008564865556564244,
+            "headYaw": 0.0027907390791347313,
+            "blink": 0.1,
+            "glance": 0.00046437000949007423,
+            "footY": [
+              0.12525683819821398,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 9,
+          "file": "candidate-ash-2-retreat-5.png",
+          "p": {
+            "x": 56.244617248754594,
+            "y": 0,
+            "z": 112.4258091972642,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 720,
+            "time": 9,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 56.244617248754594,
+              "y": 1.7412898832260195,
+              "z": 112.4258091972642,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 5,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 9,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.10285153954056,
+            "z": 133.82854435000303,
+            "y": 0.022,
+            "yaw": 3.00346154058339,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 21.343082084330792,
+            "tier": "middle",
+            "bodyYaw": 0.03635955328508448,
+            "headYaw": -0.031043476053870766,
+            "blink": 0.1,
+            "glance": 0.00022537987063347826,
+            "footY": [
+              0.08899999999999997,
+              0.2408127601413329
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "candidate",
+      "bundle": "game-BEGzI4yz.js",
+      "url": "http://127.0.0.1:4205/",
+      "who": "ash",
+      "quality": 1,
+      "frames": [
+        {
+          "direction": "approach",
+          "pose": 0,
+          "time": 6.12,
+          "file": "candidate-ash-1-approach-0.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 355,
+            "time": 6.12,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 244179,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.72113700000247,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 10.575195422876684,
+            "tier": "middle",
+            "bodyYaw": -0.0035668740670846675,
+            "headYaw": -0.012435128279447259,
+            "blink": 0.1,
+            "glance": -0.00032783411759105597,
+            "footY": [
+              0.10289817700518489,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 1,
+          "time": 6.47,
+          "file": "candidate-ash-1-approach-1.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 392,
+            "time": 6.47,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 244183,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 137.2416370000026,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 10.098224640947137,
+            "tier": "middle",
+            "bodyYaw": -0.005366971749109034,
+            "headYaw": -0.016858692275293692,
+            "blink": 0.1,
+            "glance": 0.00004099579802947561,
+            "footY": [
+              0.08899999999999986,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 2,
+          "time": 6.88,
+          "file": "candidate-ash-1-approach-2.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 433,
+            "time": 6.88,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 244519,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.67993700000284,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 9.539809959492521,
+            "tier": "middle",
+            "bodyYaw": 0.03332344671188215,
+            "headYaw": -0.05530919547479212,
+            "blink": 0.1,
+            "glance": 0.00046083615753235934,
+            "footY": [
+              0.08899999999999997,
+              0.11715082697577639
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 3,
+          "time": 7.119,
+          "file": "candidate-ash-1-approach-3.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 464,
+            "time": 7.119,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 243125,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 9,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.35250700000296,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 9.214479314443802,
+            "tier": "middle",
+            "bodyYaw": -0.002754325368048397,
+            "headYaw": -0.02451351610274349,
+            "blink": 0.22649797110767098,
+            "glance": 0.000665772564114518,
+            "footY": [
+              0.08899999999999986,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 4,
+          "time": 7.321,
+          "file": "candidate-ash-1-approach-4.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 493,
+            "time": 7.321,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 254953,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 136.07576700000303,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 8.939633197483662,
+            "tier": "near",
+            "bodyYaw": -0.03815897367960721,
+            "headYaw": 0.006788652320919457,
+            "blink": 0.1,
+            "glance": 0.0008018504042790704,
+            "footY": [
+              0.24356965671045538,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "approach",
+          "pose": 5,
+          "time": 7.8,
+          "file": "candidate-ash-1-approach-5.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 127.19919999999948,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 538,
+            "time": 7.8,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 254957,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 127.19919999999948,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.41953700000326,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 8.288397938904188,
+            "tier": "near",
+            "bodyYaw": -0.012805971125185113,
+            "headYaw": -0.01188527548691104,
+            "blink": 0.1,
+            "glance": 0.0009497095305880042,
+            "footY": [
+              0.08900000000000008,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 0,
+          "time": 7.97,
+          "file": "candidate-ash-1-retreat-0.png",
+          "p": {
+            "x": 56.89298744357356,
+            "y": 0,
+            "z": 125.67294696961198,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 566,
+            "time": 7.97,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 250,
+            "triangles": 253411,
+            "fps": 60,
+            "camera": {
+              "x": 56.89298744357356,
+              "y": 1.6779093247361905,
+              "z": 125.67294696961198,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94,
+            "z": 135.18663700000334,
+            "y": 0.022,
+            "yaw": 3.141592653589793,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 9.53114299322584,
+            "tier": "near",
+            "bodyYaw": -0.039180572307220586,
+            "headYaw": 0.013704280520006645,
+            "blink": 0.1,
+            "glance": 0.0009367249050304914,
+            "footY": [
+              0.24398934452159693,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 1,
+          "time": 8.14,
+          "file": "candidate-ash-1-retreat-1.png",
+          "p": {
+            "x": 56.785974887147134,
+            "y": 0,
+            "z": 124.14669393922446,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 593,
+            "time": 8.14,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 252,
+            "triangles": 243815,
+            "fps": 60,
+            "camera": {
+              "x": 56.785974887147134,
+              "y": 1.7002801676923713,
+              "z": 124.14669393922446,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.94379163204537,
+            "z": 134.9727252883529,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 10.828473493926204,
+            "tier": "middle",
+            "bodyYaw": 0.012256757810051904,
+            "headYaw": -0.028779257331914138,
+            "blink": 0.1,
+            "glance": 0.0008892790440141017,
+            "footY": [
+              0.08899999999999997,
+              0.08899999999999997
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 2,
+          "time": 8.34,
+          "file": "candidate-ash-1-retreat-2.png",
+          "p": {
+            "x": 56.66007776193956,
+            "y": 0,
+            "z": 122.35110213876857,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 621,
+            "time": 8.339999999999996,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 253,
+            "triangles": 244419,
+            "fps": 60,
+            "camera": {
+              "x": 56.66007776193956,
+              "y": 1.7446184381262542,
+              "z": 122.35110213876857,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 55.98151931408882,
+            "z": 134.70133512271016,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 12.219744875063684,
+            "tier": "middle",
+            "bodyYaw": 0.033629133035616654,
+            "headYaw": -0.04375698847890015,
+            "blink": 0.1,
+            "glance": 0.0007917795485742316,
+            "footY": [
+              0.08899999999999986,
+              0.23374437181555485
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 3,
+          "time": 8.55,
+          "file": "candidate-ash-1-retreat-3.png",
+          "p": {
+            "x": 56.52788578047162,
+            "y": 0,
+            "z": 120.4657307482898,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 651,
+            "time": 8.55,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 253,
+            "triangles": 239182,
+            "fps": 60,
+            "camera": {
+              "x": 56.52788578047162,
+              "y": 1.6880740331368673,
+              "z": 120.4657307482898,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 10,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.021133380234446,
+            "z": 134.41637544878526,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 13.870356848261572,
+            "tier": "middle",
+            "bodyYaw": -0.0371289987371548,
+            "headYaw": 0.023098605051562707,
+            "blink": 0.1,
+            "glance": 0.0006461832699544009,
+            "footY": [
+              0.1488773855317479,
+              0.08900000000000008
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 4,
+          "time": 8.76,
+          "file": "candidate-ash-1-retreat-4.png",
+          "p": {
+            "x": 56.39569379900367,
+            "y": 0,
+            "z": 118.58035935781109,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 680,
+            "time": 8.76,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 249,
+            "triangles": 219096,
+            "fps": 60,
+            "camera": {
+              "x": 56.39569379900367,
+              "y": 1.6975200397946217,
+              "z": 118.58035935781109,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 3,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 12,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.06074744638007,
+            "z": 134.13141577486036,
+            "y": 0.022,
+            "yaw": 3.0034615405833907,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 15.465042084798407,
+            "tier": "middle",
+            "bodyYaw": -0.0018615689627194106,
+            "headYaw": -0.003114546015442859,
+            "blink": 0.1,
+            "glance": 0.00046437000949007423,
+            "footY": [
+              0.09580166261607892,
+              0.08899999999999986
+            ]
+          }
+        },
+        {
+          "direction": "retreat",
+          "pose": 5,
+          "time": 9,
+          "file": "candidate-ash-1-retreat-5.png",
+          "p": {
+            "x": 56.2446172487546,
+            "y": 0,
+            "z": 116.42564919726397,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 711,
+            "time": 9,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 255,
+            "triangles": 226837,
+            "fps": 60,
+            "camera": {
+              "x": 56.2446172487546,
+              "y": 1.7412898832260195,
+              "z": 116.42564919726397,
+              "yaw": 3.211592653589793,
+              "pitch": -0.01999999999999999,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 2,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 0,
+              "walking": 12,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "actor": {
+            "x": 56.106020664832215,
+            "z": 133.80574757608906,
+            "y": 0.022,
+            "yaw": 3.003461540583391,
+            "variant": 14,
+            "look": 1,
+            "height": 0.96,
+            "seed": 413,
+            "distance": 17.3214320873772,
+            "tier": "middle",
+            "bodyYaw": 0.03251841855626268,
+            "headYaw": -0.027659619268956326,
+            "blink": 0.1,
+            "glance": 0.00022537987063347826,
+            "footY": [
+              0.08899999999999997,
+              0.2302221342098667
+            ]
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -22,20 +22,22 @@ export async function loadPedestrianHeads(T){
   ]);
   const imported=gltf.status==='fulfilled'?gltf.value.scene:null;
   const registered=metadata.status==='fulfilled'&&Array.isArray(metadata.value)?metadata.value:[];
-  const skinMeshes=looks.map(id=>imported?.getObjectByName('head-'+id));
-  const hairMeshes=looks.map(id=>imported?.getObjectByName('hair-'+id));
+  const lookup=(type,suffix='')=>looks.map(id=>imported?.getObjectByName(`${type}-${id}${suffix}`));
+  const skinMeshes=lookup('head'),midSkinMeshes=lookup('head','-mid');
+  const hairMeshes=lookup('hair'),midHairMeshes=lookup('hair','-mid');
+  const skins=[...skinMeshes,...midSkinMeshes],meshes=[...skins,...hairMeshes,...midHairMeshes];
   const descriptors=looks.map(id=>registered.find(item=>item?.id===id));
   const isEye=eye=>Array.isArray(eye)&&eye.length===3&&eye.every(Number.isFinite);
   const texturedMesh=mesh=>mesh?.isMesh&&['position','normal','uv'].every(name=>mesh.geometry.hasAttribute(name));
   const valid=descriptors.every(subject=>subject?.eyes?.length===2&&Array.isArray(subject.eyes)&&subject.eyes.every(isEye))&&
-    [...skinMeshes,...hairMeshes].every(texturedMesh)&&skinMeshes.every(mesh=>mesh.geometry.morphAttributes.position?.length===1)&&
+    meshes.every(texturedMesh)&&skins.every(mesh=>mesh.geometry.morphAttributes.position?.length===1)&&
     textures.every(result=>result.status==='fulfilled');
 
   const importedMaterials=new Set(),unneeded=new Set();
   imported?.traverse(mesh=>{
     if(!mesh.isMesh)return;
     for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material])importedMaterials.add(material);
-    if(!valid||!skinMeshes.includes(mesh)&&!hairMeshes.includes(mesh))unneeded.add(mesh.geometry);
+    if(!valid||!meshes.includes(mesh))unneeded.add(mesh.geometry);
   });
   for(const material of importedMaterials)material.dispose();
   for(const geometry of unneeded)geometry.dispose();
@@ -51,6 +53,7 @@ export async function loadPedestrianHeads(T){
       map.anisotropy=4;
     }
     return {head:skinMeshes[index].geometry,hair:hairMeshes[index].geometry,
+      midHead:midSkinMeshes[index].geometry,midHair:midHairMeshes[index].geometry,
       skinMap:skin,hairMap:hair,eyes:descriptors[index].eyes};
   });
 }

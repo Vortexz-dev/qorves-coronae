@@ -9,6 +9,7 @@ The `graphics_critic` agent reviews actual WebGL renders, explains their causes 
 - [2026-12-01 practical lighting, surface contact and antialiasing](2026-12-01-lighting-and-contact.md)
 - [2026-12-01 articulated pedestrian shadows](2026-12-01-walking-shadows.md)
 - [2026-12-01 close pedestrian faces, clothing and motion](2026-12-01-pedestrian-models.md)
+- [2026-12-02 pedestrian head detail transitions](2026-12-02-pedestrian-transitions.md)
 
 ## Capture and compare
 
