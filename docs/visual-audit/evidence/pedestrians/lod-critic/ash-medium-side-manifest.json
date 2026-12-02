@@ -1,0 +1,697 @@
+{
+  "bundle": "game-BEGzI4yz.js",
+  "scope": "Native Medium Ash approach and retreat with lateral separation",
+  "frames": [
+    {
+      "p": {
+        "x": 54.119999999999976,
+        "y": 0,
+        "z": 127.20687999999925,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 370,
+        "time": 6.73,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 250,
+        "triangles": 237471,
+        "fps": 60,
+        "camera": {
+          "x": 54.119999999999976,
+          "y": 1.71,
+          "z": 127.20687999999925,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 137.13176300000282,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 10.090376730517054,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-approach-0.png",
+      "direction": "approach"
+    },
+    {
+      "p": {
+        "x": 54.119999999999976,
+        "y": 0,
+        "z": 127.20687999999925,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 407,
+        "time": 7.079900000000004,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 250,
+        "triangles": 238055,
+        "fps": 60,
+        "camera": {
+          "x": 54.119999999999976,
+          "y": 1.71,
+          "z": 127.20687999999925,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 9,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 136.65240000000298,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 9.619264424604966,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-approach-1.png",
+      "direction": "approach"
+    },
+    {
+      "p": {
+        "x": 54.119999999999976,
+        "y": 0,
+        "z": 127.20687999999925,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 438,
+        "time": 7.33,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 250,
+        "triangles": 238051,
+        "fps": 60,
+        "camera": {
+          "x": 54.119999999999976,
+          "y": 1.71,
+          "z": 127.20687999999925,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 9,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 136.30976300000313,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 9.283042546049211,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-approach-2.png",
+      "direction": "approach"
+    },
+    {
+      "p": {
+        "x": 54.119999999999976,
+        "y": 0,
+        "z": 127.20687999999925,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 469,
+        "time": 7.58,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 250,
+        "triangles": 248679,
+        "fps": 60,
+        "camera": {
+          "x": 54.119999999999976,
+          "y": 1.71,
+          "z": 127.20687999999925,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 135.96726300000324,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 8.947441550899292,
+        "tier": "near"
+      },
+      "file": "candidate-ash-1-side-approach-3.png",
+      "direction": "approach"
+    },
+    {
+      "p": {
+        "x": 54.119999999999976,
+        "y": 0,
+        "z": 127.20687999999925,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 502,
+        "time": 7.86,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 250,
+        "triangles": 248581,
+        "fps": 60,
+        "camera": {
+          "x": 54.119999999999976,
+          "y": 1.71,
+          "z": 127.20687999999925,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 135.58366300000336,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 8.572216366212295,
+        "tier": "near"
+      },
+      "file": "candidate-ash-1-side-approach-4.png",
+      "direction": "approach"
+    },
+    {
+      "p": {
+        "x": 53.84650620364517,
+        "y": 0,
+        "z": 125.88487351614395,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 527,
+        "time": 8.01,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 252,
+        "triangles": 254755,
+        "fps": 60,
+        "camera": {
+          "x": 53.84650620364517,
+          "y": 1.6750019709835948,
+          "z": 125.88487351614395,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 135.3781630000034,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 9.571994585401242,
+        "tier": "near"
+      },
+      "file": "candidate-ash-1-side-retreat-0.png",
+      "direction": "retreat"
+    },
+    {
+      "p": {
+        "x": 53.62771116656132,
+        "y": 0,
+        "z": 124.82726832905969,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 551,
+        "time": 8.13,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 256,
+        "triangles": 243977,
+        "fps": 60,
+        "camera": {
+          "x": 53.62771116656132,
+          "y": 1.6969719995923918,
+          "z": 124.82726832905969,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 135.21376300000347,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 10.611071729611053,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-retreat-1.png",
+      "direction": "retreat"
+    },
+    {
+      "p": {
+        "x": 53.40891612947747,
+        "y": 0,
+        "z": 123.76966314197544,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 574,
+        "time": 8.25,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 256,
+        "triangles": 243973,
+        "fps": 60,
+        "camera": {
+          "x": 53.40891612947747,
+          "y": 1.7355564350703607,
+          "z": 123.76966314197544,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.94,
+        "z": 135.04936300000352,
+        "y": 0.022,
+        "yaw": 3.141592653589793,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 11.52959523164779,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-retreat-2.png",
+      "direction": "retreat"
+    },
+    {
+      "p": {
+        "x": 53.11718941336567,
+        "y": 0,
+        "z": 122.3595228925298,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 597,
+        "time": 8.41,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 257,
+        "triangles": 244173,
+        "fps": 60,
+        "camera": {
+          "x": 53.11718941336567,
+          "y": 1.733157342370745,
+          "z": 122.3595228925298,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.960750225123896,
+        "z": 134.85073540889647,
+        "y": 0.022,
+        "yaw": 3.0034615405833907,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 12.719903620902151,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-retreat-3.png",
+      "direction": "retreat"
+    },
+    {
+      "p": {
+        "x": 52.88016145652484,
+        "y": 0,
+        "z": 121.21378393985522,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 618,
+        "time": 8.54,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 255,
+        "triangles": 237674,
+        "fps": 60,
+        "camera": {
+          "x": 52.88016145652484,
+          "y": 1.690907125282742,
+          "z": 121.21378393985522,
+          "yaw": 3.3455926535897933,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 11,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "actor": {
+        "x": 55.98527321845214,
+        "z": 134.67433180122867,
+        "y": 0.022,
+        "yaw": 3.0034615405833907,
+        "variant": 14,
+        "height": 0.96,
+        "seed": 413,
+        "distance": 13.694384424639594,
+        "tier": "middle"
+      },
+      "file": "candidate-ash-1-side-retreat-4.png",
+      "direction": "retreat"
+    }
+  ],
+  "errors": []
+}

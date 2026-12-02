@@ -1,0 +1,46 @@
+{
+  "before": "2026-12-02T02:49:47.070Z",
+  "after": "2026-12-02T02:50:27.636Z",
+  "views": [
+    {
+      "id": "heavy-rain",
+      "file": "heavy-rain.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.004680634229000242,
+      "status": "comparable"
+    },
+    {
+      "id": "head-lod-1",
+      "file": "head-lod-1.jpg",
+      "positionDeltaMetres": 9.947598300641403e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.00031312434438796093,
+      "status": "comparable"
+    },
+    {
+      "id": "head-lod-outer-1",
+      "file": "head-lod-outer-1.jpg",
+      "positionDeltaMetres": 0,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.000016408456386669893,
+      "status": "comparable"
+    },
+    {
+      "id": "head-lod-2",
+      "file": "head-lod-2.jpg",
+      "positionDeltaMetres": 7.105427357601002e-14,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.000090639877350117,
+      "status": "comparable"
+    },
+    {
+      "id": "head-lod-outer-2",
+      "file": "head-lod-outer-2.jpg",
+      "positionDeltaMetres": 0.0009000000000014552,
+      "angleDeltaRadians": 0,
+      "meanChannelDelta": 0.0016178084402485274,
+      "status": "comparable"
+    }
+  ]
+}

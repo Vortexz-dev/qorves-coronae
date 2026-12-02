@@ -42,6 +42,8 @@ const scenes=[
   ...[1,2].flatMap(quality=>[
     {id:`head-lod-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['head-silhouette','appearance-transition'],
       weather:'clear',quality,walk:quality===1?8:4,look:[0,75],captureAt:5.65,motion:true,retreat:5},
+    {id:`head-lod-outer-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['head-silhouette','far-appearance-transition'],
+      weather:'clear',quality,walk:quality===1?-6:-16,sprint:true,look:[0,30],captureAt:7,motion:true,retreat:5,motionInterval:.25},
     {id:`eye-furniture-${quality}`,zone:'Mercek Mahallesi',focus:['bench','kiosk','surface-contact'],weather:'clear',quality,look:[-615,255]},
     {id:`pasaj-fixtures-${quality}`,stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics-kiosk','canopy','practical-lighting'],weather:'clear',quality,walk:9,look:[365,125]},
     {id:`station-practicals-${quality}`,stop:'Deepcities',zone:'Deepcities',focus:['air-recycling-machinery','steel-aisle','practical-lighting'],weather:'clear',quality,walk:46,sprint:true,look:[166,112],motion:true},
@@ -141,7 +143,7 @@ try{
         await transit(page,scene.stop);
         await page.waitForFunction(frames=>window.coronaeStatus.frames>frames+5,before.frames,{timeout:45000});
       }
-      if(scene.walk)await walk(page,scene.walk,scene.sprint);
+      if(scene.walk)await walk(page,Math.abs(scene.walk),scene.sprint,scene.walk<0?'s':'w');
       if(scene.strafe)await walk(page,scene.strafe,false,'d');
       if(scene.turn)await turn(page,scene.turn);
       if(scene.look){

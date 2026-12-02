@@ -127,7 +127,13 @@ export function createPedestrianModels(T,k,detailedHeads=false){
       body.rect(0xa2a5a4,0,1.373,.117,.081,.178,.017,-.14);
       body.rect(0x643e50,0,1.322,.128,.022,.169,.012,-.13);
     }
-    const jacket=species==='human'&&detailedHeads?body.finish():null;
+    const height=species==='goblin'?.78:species==='cüce'?.81:species==='ork'?1.10:.96+index%7*.018;
+    const wide=species==='cüce'?1.24:species==='ork'?1.14:.94+index%3*.065;
+    const profile={id,coat,trousers,height,wide,species,headIndex};
+    if(species==='human'&&detailedHeads){
+      people.push({...profile,jacket:body.finish()});
+      continue;
+    }
     body.part(k.drum,skin,0,1.48,0,.107,.153,.105);
     body.part(face,skin,0,1.637,.019,.22,.278,.219);
     body.part(headwear,hair,0,1.724,-.017,.228,.151,.215,-.05);
@@ -171,9 +177,7 @@ export function createPedestrianModels(T,k,detailedHeads=false){
       body.part(headwear,skin,0,1.544,.047,.235,.118,.208);
       for(const side of [-1,1])body.part(headwear,0xe7dcb2,side*.060,1.599,.12,.019,.047,.028,0,0,side*.16);
     }
-    const height=species==='goblin'?.78:species==='cüce'?.81:species==='ork'?1.10:.96+index%7*.018;
-    const wide=species==='cüce'?1.24:species==='ork'?1.14:.94+index%3*.065;
-    people.push({body:body.finish(),jacket,id,coat,trousers,height,wide,species,headIndex});
+    people.push({...profile,body:body.finish()});
   }
   face.dispose();headwear.dispose();coatShells.forEach(shell=>shell.dispose());
   return {people,limbs:limbModels(T,k)};

@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-02T02:49:47.070Z",
+  "url": "http://127.0.0.1:4205/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "f9742366467b76bf9e35f40dbd1fdb887c8c968a",
+  "dirty": true,
+  "views": [
+    {
+      "id": "heavy-rain",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "rain",
+        "reflections",
+        "road-markings"
+      ],
+      "weather": "heavy",
+      "quality": 2,
+      "errors": [],
+      "warnings": [],
+      "file": "heavy-rain.jpg",
+      "sha256": "1df2af75d5dde70657b42d739ee5dc2d594a776ceb9c745172e637a2c41a4b56",
+      "state": {
+        "x": 9.7,
+        "y": 0,
+        "z": 24,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 18,
+        "time": 0.4866999999999998,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 14,
+        "camera": {
+          "x": 9.7,
+          "y": 1.71,
+          "z": 24,
+          "yaw": -2.143762469683603,
+          "pitch": 0.38,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 1,
+          "middle": 5,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 3
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 2,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 0,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BEGzI4yz.js"
+      }
+    },
+    {
+      "id": "head-lod-1",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "head-silhouette",
+        "appearance-transition"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "walk": 8,
+      "look": [
+        0,
+        75
+      ],
+      "captureAt": 5.65,
+      "motion": true,
+      "retreat": 5,
+      "errors": [],
+      "warnings": [],
+      "file": "head-lod-1.jpg",
+      "sha256": "ff71203482e0e1ace7898f5f72bd9a60b6f3bebbe4e4569e81c857206b9a33a0",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 120.5756799999998,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 307,
+        "time": 5.65680000000002,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 253,
+        "triangles": 242177,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 120.5756799999998,
+          "yaw": 3.141592653589793,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 6,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BEGzI4yz.js"
+      },
+      "followup": {
+        "file": "head-lod-1-followup.jpg",
+        "sha256": "4dc4250b0682835a32f0cc79f89a92a19670b1c5c2237afbbf53ab3635f84998",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 115.47627999999993,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 391,
+          "time": 7.0568000000000355,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 248,
+          "triangles": 216870,
+          "fps": 60,
+          "camera": {
+            "x": 57,
+            "y": 1.71,
+            "z": 115.47627999999993,
+            "yaw": 3.141592653589793,
+            "pitch": -0.01999999999999999,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 1,
+            "middle": 3,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 2,
+            "walking": 8,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 8,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "head-lod-outer-1",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "head-silhouette",
+        "far-appearance-transition"
+      ],
+      "weather": "clear",
+      "quality": 1,
+      "walk": -6,
+      "sprint": true,
+      "look": [
+        0,
+        30
+      ],
+      "captureAt": 7,
+      "motion": true,
+      "retreat": 5,
+      "motionInterval": 0.25,
+      "errors": [],
+      "warnings": [],
+      "file": "head-lod-outer-1.jpg",
+      "sha256": "f138cebc179e699990c0c890d1a6f8b1378e7431f88c80ed687f207872deaf71",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 105.85029999999996,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 409,
+        "time": 7.003999999976188,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 244,
+        "triangles": 220504,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 105.85029999999996,
+          "yaw": 3.141592653589793,
+          "pitch": 0.07,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 0,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 9,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BEGzI4yz.js"
+      },
+      "followup": {
+        "file": "head-lod-outer-1-followup.jpg",
+        "sha256": "925ad07845159dd6aa840304ce0be91a604911e92c22f96ab5bd026df180a38f",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 100.75090000000009,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 446,
+          "time": 7.620699999976196,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 246,
+          "triangles": 217246,
+          "fps": 60,
+          "camera": {
+            "x": 57,
+            "y": 1.735320501585872,
+            "z": 100.75090000000009,
+            "yaw": 3.141592653589793,
+            "pitch": 0.07,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 0,
+            "middle": 1,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 1,
+            "walking": 10,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 8,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "head-lod-2",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "head-silhouette",
+        "appearance-transition"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 4,
+      "look": [
+        0,
+        75
+      ],
+      "captureAt": 5.65,
+      "motion": true,
+      "retreat": 5,
+      "errors": [],
+      "warnings": [],
+      "file": "head-lod-2.jpg",
+      "sha256": "57855e8299aabd2cdd106326c8ae5fcbee23f3882b48cda1a39293650126cb93",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 116.07951999999992,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 318,
+        "time": 5.653500000047697,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 116.07951999999992,
+          "yaw": 3.141592653589793,
+          "pitch": -0.01999999999999999,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 2,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BEGzI4yz.js"
+      },
+      "followup": {
+        "file": "head-lod-2-followup.jpg",
+        "sha256": "1befe3e0a557a0f216800af75083d903fb0bd5b39deae03e2897b1f0b8271a16",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 109.00011999999995,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 390,
+          "time": 7.056800000047711,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 54,
+          "camera": {
+            "x": 57,
+            "y": 1.71,
+            "z": 109.00011999999995,
+            "yaw": 3.141592653589793,
+            "pitch": -0.01999999999999999,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 1,
+            "middle": 3,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 4,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "head-lod-outer-2",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "head-silhouette",
+        "far-appearance-transition"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": -16,
+      "sprint": true,
+      "look": [
+        0,
+        30
+      ],
+      "captureAt": 7,
+      "motion": true,
+      "retreat": 5,
+      "motionInterval": 0.25,
+      "errors": [],
+      "warnings": [],
+      "file": "head-lod-outer-2.jpg",
+      "sha256": "7cdbd9485f4a19bff161e98e25868b8180158b772e80333fe93586a6a1309513",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 95.9502999999999,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 407,
+        "time": 7.003199999976187,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 95.9502999999999,
+          "yaw": 3.141592653589793,
+          "pitch": 0.07,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 0,
+          "middle": 3,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 4,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BEGzI4yz.js"
+      },
+      "followup": {
+        "file": "head-lod-outer-2-followup.jpg",
+        "sha256": "c7caede2927b99ef89e2e716e9c19cf32f68c8ccb34a45a960465068aa32d910",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 90.85000000000001,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 444,
+          "time": 7.619899999976194,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 57,
+            "y": 1.735126385815362,
+            "z": 90.85000000000001,
+            "yaw": 3.141592653589793,
+            "pitch": 0.07,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 0,
+            "middle": 1,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 5,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -140,21 +140,22 @@ test('nearby human pedestrians use three loaded textured appearances',async({pag
   await enterMercekPassage(page);
   await page.waitForFunction(()=>{
     const detail=window.coronaeStatus.pedestrianDetail;
-    return detail?.visible>0&&detail.middle>0;
+    return detail?.visible>0&&detail.middle>0&&detail.far>0;
   });
   const detail=await page.evaluate(()=>window.coronaeStatus.pedestrianDetail);
   expect(detail).toMatchObject({looks:3,woven:true});
   expect(detail.visible).toBeLessThanOrEqual(10);
   expect(detail.middle).toBeLessThanOrEqual(18);
+  expect(detail.visible+detail.middle+detail.far).toBeLessThanOrEqual(120);
   expect(faults).toEqual([]);
 });
 
 test('a damaged head model preserves city entry and coarse crowd rendering',async({page})=>{
-  await page.route('**/assets/pedestrians/pedestrian-heads.glb',route=>route.fulfill({
+  await page.route(/\/assets\/pedestrians\/pedestrian-heads\.glb(?:\?|$)/,route=>route.fulfill({
     contentType:'model/gltf-binary',body:'damaged character geometry',
   }));
   await enterMercekPassage(page);
-  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toEqual({looks:0,visible:0,middle:0,woven:true});
+  expect(await page.evaluate(()=>window.coronaeStatus.pedestrianDetail)).toEqual({looks:0,visible:0,middle:0,far:0,woven:true});
 });
 
 test('a damaged clothing map preserves detailed faces and matte clothing',async({page})=>{

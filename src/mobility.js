@@ -267,8 +267,11 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   let prevX=car.position.x,prevZ=car.position.z,playerRoll=0;
   const designs=createPedestrianModels(T,kit,headAssets.length>0);
   const headCapacity=18,midCapacity=36,matchedHeadCapacity=headCapacity+midCapacity;
-  const people=designs.people.map(profile=>({...profile,batch:makeBatch(profile.body,36,outfitMaterials),
-    jacketBatch:profile.jacket?makeBatch(profile.jacket,matchedHeadCapacity,wovenMaterials):null}));
+  const pedLimits=[56,112,182,264],passageCrowds=makePassageCrowds(),residentBudgets=[16,23,30,36];
+  const headPopulation=Math.max(residentBudgets.at(-1),pedLimits.at(-1)+
+    passageCrowds.reduce((count,group)=>count+group.people.length,0));
+  const people=designs.people.map(profile=>({...profile,
+    batch:profile.jacket?makeBatch(profile.jacket,headPopulation,wovenMaterials):makeBatch(profile.body,36,outfitMaterials)}));
   const headMaterials=[];
   const eyelids={morphTargetInfluences:[0]};
   function headMaterial(options){
@@ -286,12 +289,13 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     }
     return batch;
   }
-  const headLooks=headAssets.map(({head,hair,midHead,midHair,skinMap,hairMap,eyes})=>{
+  const headLooks=headAssets.map(({head,hair,midHead,midHair,farHead,farHair,skinMap,hairMap,eyes})=>{
     const skin=headMaterial({map:skinMap,roughness:.61,metalness:0});
     const hairstyle=headMaterial({map:hairMap,roughness:.82,side:T.DoubleSide,alphaTest:.44,alphaToCoverage:true});
     return {eyes,
       near:{skin:headBatch(head,skin,headCapacity),hair:headBatch(hair,hairstyle,headCapacity)},
       mid:{skin:headBatch(midHead,skin,midCapacity),hair:headBatch(midHair,hairstyle,midCapacity)},
+      far:{skin:headBatch(farHead,skin,headPopulation),hair:headBatch(farHair,hairstyle,headPopulation)},
     };
   });
   const eyeKits=headLooks.length?{
@@ -301,19 +305,25 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     implant:headBatch(new T.TorusGeometry(.0054,.0012,8,20),headMaterial({color:0x456e73,metalness:.72,roughness:.27,
       emissive:0x54a2a8,emissiveIntensity:.65}),matchedHeadCapacity),
   }:null;
-  let visibleHeads=0,visibleMidHeads=0;
+  let visibleHeads=0,visibleMidHeads=0,visibleFarHeads=0;
+  function renderFarHead(look,pose){
+    instance(look.far.skin,pose);
+    instance(look.far.hair,pose);
+    visibleFarHeads++;
+  }
   const wardrobe=designs.limbs.map(parts=>Object.fromEntries(
     Object.entries(parts).map(([name,geometry])=>[name,makeBatch(geometry,192,wovenMaterials)])));
   const distantPeople=designs.limbs.map((_,id)=>{
     const kitLow=kit.make();
     const {coat,trousers}=people.find(profile=>profile.id===id);
     kitLow.part(kit.loft([[-.12,.20,.79,1.42],[.13,.21,.8,1.41]]),coat);
-    kitLow.part(kit.loft([[-.097,.12,1.47,1.74],[.11,.121,1.49,1.72]]),0xb39079);
     for(const side of [-1,1]){
       kitLow.rect(trousers,side*.11,.44,0,.165,.82,.17);
       kitLow.rect(coat,side*.24,1.19,0,.125,.47,.14);
     }
-    return makeBatch(kitLow.finish(),128,outfitMaterials);
+    const human=headLooks.length?makeBatch(kitLow.finish(),headPopulation,outfitMaterials):null;
+    kitLow.part(kit.loft([[-.097,.12,1.47,1.74],[.11,.121,1.49,1.72]]),0xb39079);
+    return {human,coarse:makeBatch(kitLow.finish(),128,outfitMaterials)};
   });
   // Feathered headlamp spill lies directly on the road and uses one blended draw for the fleet.
   const image=new Uint8Array(32*48*4);
@@ -358,7 +368,7 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   });
   const traffic=[],crowd=[],air=[],locks=new Map();
   const crosswalks=createCrosswalks(),walkRandom=generator(214017);
-  const carLimits=[48,86,132,192],pedLimits=[56,112,182,264],airLimits=[14,23,36,50];
+  const carLimits=[48,86,132,192],airLimits=[14,23,36,50];
   let activeCars=0,activePeds=0;
   function placeCar(i,x,z,initial=false) {
     if(traffic[i]?.lock!==undefined && locks.get(traffic[i].lock)===i) locks.delete(traffic[i].lock);
@@ -535,8 +545,7 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   const visitors=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   scene.userData.coronaeDoorVisitors=visitors;
   const residents=createDeepResidents(undergroundVenues);
-  const passageCrowds=makePassageCrowds();
-  const residentBudgets=[16,23,30,36],residentPatrons=[];
+  const residentPatrons=[];
   let residentCount=0,residentIndoors=0,passagePedestrians=0;
   const visitorRoute=[[-7,-10.6],[0,-10.6],[0,-20.5],[0,-27],[0,-20.5],[0,-10.6],[-7,-10.6]];
   function cancelCrossing(actor,time){
@@ -653,9 +662,16 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     const limbRadius=[35,52,75,105][q];
     const jointRadius=[13,20,27,35][q];
     const profile=people[variant],parts=wardrobe[profile.id];
+    const look=headLooks[profile.headIndex];
     const scale=profile.height;
     const matrix=pose(actor.x,ground,actor.z,actor.yaw,scale*profile.wide,scale,scale);
-    if(distance>limbRadius){actor.detailedHead=actor.texturedHead=false;instance(distantPeople[profile.id],matrix);return;}
+    if(distance>limbRadius){
+      actor.detailedHead=actor.texturedHead=false;
+      const body=distantPeople[profile.id];
+      instance(look?body.human:body.coarse,matrix);
+      if(look)renderFarHead(look,matrix);
+      return;
+    }
     const weight=T.MathUtils.damp(actor.gaitWeight??0,Number(moving),12,dt);
     actor.gaitWeight=weight;
     const seed=actor.animationSeed;
@@ -666,31 +682,33 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
     const roll=.021*Math.cos(actor.walk)*weight;
     const upper=aroundPivot(matrix,torsoPose,.88,bob,.023*weight+.009*Math.sin(time*1.4+seed),.042*swing,roll);
     const faceRange=[6,9,13,17][q]+(actor.detailedHead?1.4:0);
-    const detailed=Boolean(profile.jacketBatch)&&visibleHeads<[7,10,14,headCapacity][q]&&distance<faceRange;
+    const detailed=Boolean(look)&&visibleHeads<[7,10,14,headCapacity][q]&&distance<faceRange;
     const midRange=[15,22,32,43][q]+(actor.texturedHead?2:0);
-    const mid=Boolean(profile.jacketBatch)&&!detailed&&visibleMidHeads<[12,18,26,midCapacity][q]&&distance<midRange;
+    const mid=Boolean(look)&&!detailed&&visibleMidHeads<[12,18,26,midCapacity][q]&&distance<midRange;
     actor.detailedHead=detailed;
     actor.texturedHead=detailed||mid;
-    if(actor.texturedHead){
-      const look=headLooks[profile.headIndex];
-      const model=detailed?look.near:look.mid;
+    instance(profile.batch,upper);
+    if(look){
       const face=aroundPivot(upper,headPose,1.478,0,.012*Math.sin(time*1.7+seed),-.037*swing+.027*Math.sin(time*.89+seed),-roll*.67);
-      const blink=pedestrianBlink(time,seed);
-      eyelids.morphTargetInfluences[0]=blink;
-      model.skin.meshes[0].setMorphAt(model.skin.count,eyelids);
-      instance(profile.jacketBatch,upper);instance(model.skin,face);instance(model.hair,face);
-      const glance=pedestrianGlance(time,seed);
-      for(const [eye,[x,y,z]] of look.eyes.entries()){
-        if(blink>.89)continue;
-        instance(eyeKits.white,joint(face,x,y,z+.001));
-        instance(eyeKits.iris,joint(face,x+glance,y,z+.0133));
-        instance(eyeKits.pupil,joint(face,x+glance,y,z+.0155));
-        if(eye===0&&variant%3===0)
-          instance(eyeKits.implant,joint(face,x+glance,y,z+.0148));
-      }
-      if(detailed)visibleHeads++;
-      else visibleMidHeads++;
-    }else instance(profile.batch,upper);
+      if(actor.texturedHead){
+        const model=detailed?look.near:look.mid;
+        const blink=pedestrianBlink(time,seed);
+        eyelids.morphTargetInfluences[0]=blink;
+        model.skin.meshes[0].setMorphAt(model.skin.count,eyelids);
+        instance(model.skin,face);instance(model.hair,face);
+        const glance=pedestrianGlance(time,seed);
+        for(const [eye,[x,y,z]] of look.eyes.entries()){
+          if(blink>.89)continue;
+          instance(eyeKits.white,joint(face,x,y,z+.001));
+          instance(eyeKits.iris,joint(face,x+glance,y,z+.0133));
+          instance(eyeKits.pupil,joint(face,x+glance,y,z+.0155));
+          if(eye===0&&variant%3===0)
+            instance(eyeKits.implant,joint(face,x+glance,y,z+.0148));
+        }
+        if(detailed)visibleHeads++;
+        else visibleMidHeads++;
+      }else renderFarHead(look,face);
+    }
     for(const side of [-1,1]){
       const hipX=side*.093,shoulderX=side*(profile.species==='human'?.204:.225);
       const gait=side===-1?leftGait:rightGait;
@@ -811,7 +829,7 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   function update(x,z,quality,time,dt,playerVehicle=false,y=0){
     const q=qualityIndex(quality),step=clamp(dt,0,.12);
     for(const b of batches)b.count=0;
-    visibleHeads=visibleMidHeads=0;
+    visibleHeads=visibleMidHeads=visibleFarHeads=0;
     const above=y>-5;
     residentCount=residentIndoors=passagePedestrians=0;
     scene.userData.coronaeDoorVisitors=above?visitors:residentPatrons;
@@ -872,5 +890,6 @@ export function makeMobility(scene,T,undergroundVenues=[],projectActorShadows,{h
   }
   return {update,blocked,crossingBlocked,crosswalkState:crosswalks.state,
     deepState:()=>({visible:residentCount,indoors:residentIndoors}),passageCount:()=>passagePedestrians,
-    pedestrianDetail:()=>({looks:headLooks.length,visible:visibleHeads,middle:visibleMidHeads,woven:Boolean(fabricMaps)}),car,dispose,audibleVehicles};
+    pedestrianDetail:()=>({looks:headLooks.length,visible:visibleHeads,middle:visibleMidHeads,far:visibleFarHeads,
+      woven:Boolean(fabricMaps)}),car,dispose,audibleVehicles};
 }

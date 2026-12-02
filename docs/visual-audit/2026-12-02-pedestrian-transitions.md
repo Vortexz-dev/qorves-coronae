@@ -4,7 +4,7 @@
 
 ## Independent browser review
 
-The reviewer compared production bundles `game-BbDQ6NQ3.js` and `game-BEGzI4yz.js` at 1440 × 900 using native Chromium on the RTX 3060 Ti. Followed pedestrians retained their animation seeds, and the reviewer confirmed the active mesh tier on either side of the boundary. The original close fallback visibly changed hair shape and skin color. The intermediate candidate preserves both on approach and retreat. [Copper approach and retreat](evidence/pedestrians/lod-critic/copper-transition-contact-sheet.png) · [Ash approach and retreat](evidence/pedestrians/lod-critic/ash-transition-contact-sheet.png) · [Review capture state](evidence/pedestrians/lod-critic/manifest.json)
+The reviewer compared production bundles `game-BbDQ6NQ3.js` and `game-BEGzI4yz.js` at 1440 × 900 using native Chromium on the RTX 3060 Ti. Followed pedestrians retained their animation seeds, and the reviewer confirmed the active mesh tier on either side of the boundary. The original close fallback visibly changed hair shape and skin color. The intermediate candidate preserves both on approach and retreat. [Copper approach and retreat](evidence/pedestrians/lod-critic/copper-transition-contact-sheet.png) · [Ash approach and retreat](evidence/pedestrians/lod-critic/ash-transition-contact-sheet.png) · [Ash Medium retreat](evidence/pedestrians/lod-critic/ash-medium-side.png) · [Review capture state](evidence/pedestrians/lod-critic/manifest.json)
 
 | Finding | Medium | High | Review |
 | --- | --- | --- | --- |

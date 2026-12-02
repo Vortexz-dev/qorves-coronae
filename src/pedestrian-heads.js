@@ -13,7 +13,7 @@ export async function loadPedestrianHeads(T){
   const looks=pedestrianHeadLooks.map(look=>look.id);
   const textureFiles=looks.flatMap(id=>[`skin-${id}.webp`,`hair-${id}.webp`]);
   const [gltf,metadata,...textures]=await Promise.allSettled([
-    new GLTFLoader().loadAsync(url('pedestrian-heads.glb')),
+    new GLTFLoader().loadAsync(url('pedestrian-heads.glb?v=3')),
     fetch(url('subjects.json')).then(response=>{
       if(!response.ok)throw Error('Pedestrian appearance data unavailable');
       return response.json();
@@ -25,7 +25,9 @@ export async function loadPedestrianHeads(T){
   const lookup=(type,suffix='')=>looks.map(id=>imported?.getObjectByName(`${type}-${id}${suffix}`));
   const skinMeshes=lookup('head'),midSkinMeshes=lookup('head','-mid');
   const hairMeshes=lookup('hair'),midHairMeshes=lookup('hair','-mid');
-  const skins=[...skinMeshes,...midSkinMeshes],meshes=[...skins,...hairMeshes,...midHairMeshes];
+  const farSkinMeshes=lookup('head','-far'),farHairMeshes=lookup('hair','-far');
+  const skins=[...skinMeshes,...midSkinMeshes];
+  const meshes=[...skins,...hairMeshes,...midHairMeshes,...farSkinMeshes,...farHairMeshes];
   const descriptors=looks.map(id=>registered.find(item=>item?.id===id));
   const isEye=eye=>Array.isArray(eye)&&eye.length===3&&eye.every(Number.isFinite);
   const texturedMesh=mesh=>mesh?.isMesh&&['position','normal','uv'].every(name=>mesh.geometry.hasAttribute(name));
@@ -54,6 +56,7 @@ export async function loadPedestrianHeads(T){
     }
     return {head:skinMeshes[index].geometry,hair:hairMeshes[index].geometry,
       midHead:midSkinMeshes[index].geometry,midHair:midHairMeshes[index].geometry,
+      farHead:farSkinMeshes[index].geometry,farHair:farHairMeshes[index].geometry,
       skinMap:skin,hairMap:hair,eyes:descriptors[index].eyes};
   });
 }
