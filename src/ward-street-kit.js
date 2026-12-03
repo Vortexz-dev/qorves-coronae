@@ -1,5 +1,7 @@
 import {passagePoint,wardPassages} from './ward-passages.js';
 
+export const wardCanopyLamp={along:[33,48,64],height:6.17,thickness:.068,width:.114,endClearance:1.85};
+
 const signs={
   market:{title:'ALT PAZAR GEÇİDİ',operator:'GROUND LEVELS  /  THROUGH PASSAGE'},
   optics:{title:'MERCEK PASAJI',operator:'EMTEKK  /  OPTICAL SERVICES'},
@@ -136,14 +138,15 @@ export function buildWardStreetKits({box,cyl,panel,practical,contact,paving,fixt
     }
 
     if(ward.id!=='contracts'){
-      for(const u of [33,48,64]){
+      for(const u of wardCanopyLamp.along){
         for(const side of [-1,1]){
           piece(u,side*(half-.42),3.14,.24,6.28,.22,'steel',true,true);
           ground(u,side*(half-.42),.24,.22);
           piece(u,side*(half-1.1),6.21,1.73,.20,1.54,'dark');
         }
         piece(u,0,6.33,.62,.27,half*2-.6,'steel');
-        piece(u,0,6.17,.114,.068,half*2-1.85,theme);
+        piece(u,0,wardCanopyLamp.height,wardCanopyLamp.width,wardCanopyLamp.thickness,
+          half*2-wardCanopyLamp.endClearance,theme);
         light(u,0,6.11,129);
         for(const across of [-half*.54,half*.54])piece(u,across,6.54,13.1,.16,.2,'panel');
       }

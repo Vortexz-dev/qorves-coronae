@@ -1,3 +1,5 @@
+import {addOpticsDisplay,opticsDisplayDepth,opticsGlassDepth,opticsSignDepth} from './optics-frontage.js';
+
 const shops=[
   {name:'NÖRAL OPTİK',sub:'EMTEKK   /   MERCEK',ink:'#87ffe6',body:'#15272e',frame:[.17,.30,.32],type:0},
   {name:'GÖRÜŞ BAKIMI',sub:'LENS SERVİSİ   /   CORONAE',ink:'#88c8ff',body:'#202c40',frame:[.19,.28,.38],type:0},
@@ -37,15 +39,41 @@ function storefrontType(x,z,style){
   return style===2?2:0;
 }
 
-export function addFrontages(building,i,j,index,picture,metal,emission){
-  const {x,z,w,d,h,style}=building;
+function frontageSize(building,face,main,type){
+  const span=face%2?building.d:building.w;
+  return {
+    width:Math.min(span*.79,span-building.cut-.35,main?26:14.8),
+    height:building.infill?Math.min(4.2,building.h*.48):Math.min(5.15,building.h*.24-(type===1||type===3?.64:0)),
+  };
+}
+
+export function blocksOpticsDisplay(building,main,x,z,r,y){
+  const face=building.laneFace;
+  if(face===undefined||storefrontType(building.x,building.z,building.style)!==0)return false;
+  const {width,height}=frontageSize(building,face,main,0);
+  if(y>=height)return false;
+  const [nx,nz]=directions[face],dx=x-building.x,dz=z-building.z;
+  const depth=nx?building.w:building.d;
+  const outward=dx*nx+dz*nz-depth*.5;
+  return outward>=-r&&outward<=opticsDisplayDepth+r&&Math.abs(dz*nx-dx*nz)<=width*.5+r;
+}
+
+export function opticsReflectionPlane(building,main){
+  const face=building.laneFace;
+  if(face===undefined||storefrontType(building.x,building.z,building.style)!==0)return null;
+  const {width,height}=frontageSize(building,face,main,0);
+  const [nx,nz]=directions[face],depth=(nx?building.w:building.d)/2+opticsGlassDepth;
+  return {x:building.x+nx*depth,z:building.z+nz*depth,nx,nz,width,height:height-.765};
+}
+
+export function addFrontages(building,i,j,index,{picture,metal,emission,glazing,lens,alloy,satin,liner}){
+  const {x,z,w,d,style}=building;
   const main=index===0;
   const type=storefrontType(x,z,style);
   for(const face of frontageFaces(building,i,j,main)){
     const [nx,nz]=directions[face];
-    const span=nx?d:w, depth=nx?w:d;
-    const width=Math.min(span*.79,span-building.cut-.35,main?26:14.8);
-    const height=building.infill?Math.min(4.2,h*.48):Math.min(5.15,h*.24-(type===1||type===3?.64:0));
+    const depth=nx?w:d;
+    const {width,height}=frontageSize(building,face,main,type);
     const half=width*.5, id=type*4+((i*3+j*5+index*7+face)&3);
     const {frame}=shops[id];
     const baseX=x+nx*depth*.5,baseZ=z+nz*depth*.5;
@@ -57,6 +85,13 @@ export function addFrontages(building,i,j,index,picture,metal,emission){
     const col=id%4,row=Math.floor(id/4);
     const u=(col*512+4)/2048,U=((col+1)*512-4)/2048;
     const v=(3-row)*.25+4/1024,V=(4-row)*.25-4/1024;
+    if(type===0&&face===building.laneFace){
+      const signBottom=height-.69,signV=V-(V-v)*.224;
+      band(picture,-half+.084,half-.084,signBottom+.04,height-.04,opticsSignDepth+.002,[1,1,1],
+        [U,signV,U,V,u,V,u,signV]);
+      addOpticsDisplay({point,width,height,signBottom,id,frame,metal,emission,glazing,lens,alloy,satin,liner});
+      continue;
+    }
     band(picture,-half,half,.21,height,.055,[1,1,1],[U,v,U,V,u,V,u,v]);
     for(const side of [-1,1]){
       band(metal,side*(half-.20)-.095,side*(half-.20)+.095,.21,height,.128,frame);

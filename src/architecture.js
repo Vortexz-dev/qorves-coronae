@@ -1,5 +1,7 @@
 // Coronae's modular architecture. Geometry is batched by block and generated in metres.
-import {addFrontages,createFrontageMaterial,frontageProjection} from './frontages.js'
+import {addFrontages,blocksOpticsDisplay,createFrontageMaterial,frontageProjection,opticsReflectionPlane} from './frontages.js'
+import {createOpticsGlazing,createOpticsLiner} from './optics-frontage.js'
+import {createShowcaseReflections} from './showcase-reflections.js'
 import {addStreetwallInfill,passageLots,wardPassages} from './ward-passages.js'
 import {createFacade} from './facade-textures.js'
 
@@ -81,13 +83,14 @@ function posterAtlas(T) {
 
 // Indexed flats carry facade UVs in physical units so floor sizes survive tower setbacks.
 class Batch {
-  pos=[]; uv=[]; color=[]; index=[]
-  quad(a,b,c,d,u,v,color,uvRect) {
+  pos=[]; uv=[]; color=[]; index=[]; smooth=[]
+  quad(a,b,c,d,u,v,color,uvRect,vertexNormals) {
     const n=this.pos.length/3
     this.pos.push(...a,...b,...c,...d)
     this.uv.push(...(uvRect || [0,0,0,v,u,v,u,0]))
     for(let i=0;i<4;i++)this.color.push(...color)
     this.index.push(n,n+1,n+2,n,n+2,n+3)
+    if(vertexNormals)this.smooth.push({start:n,normals:vertexNormals})
   }
   tower(x,z,width,depth,base,height,cut,color=[1,1,1],topScale=1,dx=0,dz=0) {
     const a=width/2,b=depth/2,k=Math.min(cut,a*.83,b*.83)
@@ -108,6 +111,10 @@ class Batch {
     g.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
     g.setAttribute('color',new T.Float32BufferAttribute(this.color,3))
     g.setIndex(this.index);g.computeVertexNormals();g.computeBoundingSphere()
+    const normal=g.getAttribute('normal')
+    for(const {start,normals} of this.smooth){
+      for(const [i,[x,y,z]] of normals.entries())normal.setXYZ(start+i,x,y,z)
+    }
     return new T.Mesh(g,mat)
   }
 }
@@ -380,15 +387,19 @@ function meshGroup(T,batches,materials) {
 }
 
 function makeChunk(T,chunk,materials,detailed) {
-  const batches=Array.from({length:detailed?8:4},()=>new Batch())
+  const batches=Array.from({length:detailed?13:4},()=>new Batch())
+  const storefront={metal:batches[4],emission:batches[5],picture:batches[7],
+    glazing:batches[8],lens:batches[9],alloy:batches[10],satin:batches[11],liner:batches[12]}
   for(const cell of chunk.cells){
     const random=seedStream(blockSeed(cell.i,cell.j)+527)
     cell.towers.forEach((building,index)=>{
       addMassing(building,batches[building.style],batches[4],batches[5],batches[6],random,index===0,!detailed)
-      if(detailed)addFrontages(building,cell.i,cell.j,index,batches[7],batches[4],batches[5])
+      if(detailed)addFrontages(building,cell.i,cell.j,index,storefront)
     })
   }
-  const group=meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,materials.frontage]:materials.far)
+  const group=meshGroup(T,batches,detailed?[...materials.walls,materials.metal,materials.neon,materials.ads,
+    materials.frontage,materials.showcaseGlass,materials.opticsGlass,materials.opticsAlloy,
+    materials.opticsSatin,materials.opticsLiner]:materials.far)
   if(detailed){
     group.userData.shadowWalls=group.children.filter(mesh=>materials.walls.includes(mesh.material))
     for(const mesh of group.children)mesh.receiveShadow=true
@@ -407,7 +418,7 @@ function disposeGroup(group){
   group.removeFromParent()
 }
 
-export function makeArchitecture(scene,T) {
+export function makeArchitecture(scene,T,alloyMaps) {
   const walls=Array.from({length:4},(_,i)=>createFacade(T,i,surface,seedStream))
   const far=walls.map(wall=>{
     const material=wall.clone()
@@ -435,7 +446,18 @@ export function makeArchitecture(scene,T) {
     `)
   }
   const frontage=createFrontageMaterial(T,surface)
-  const materials={walls,metal,neon,ads,frontage,far}
+  const {material:showcaseGlass,uniforms:showcaseUniforms}=createOpticsGlazing(T,surface)
+  const opticsGlass=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.18,metalness:.35,
+    clearcoat:1,clearcoatRoughness:.11,envMapIntensity:.71})
+  opticsGlass.name='Mercek coated optical assemblies'
+  const opticsAlloy=new T.MeshPhysicalMaterial({vertexColors:true,metalness:.67,anisotropy:.52,
+    roughness:alloyMaps?1:.48,normalScale:new T.Vector2(.41,.41),...alloyMaps})
+  opticsAlloy.name='Mercek machined alloy'
+  const opticsSatin=new T.MeshStandardMaterial({vertexColors:true,metalness:.34,roughness:.65,
+    normalMap:alloyMaps?.normalMap??null,normalScale:new T.Vector2(.19,.19)})
+  opticsSatin.name='Mercek satin enclosure trim'
+  const opticsLiner=createOpticsLiner(T,surface)
+  const materials={walls,metal,neon,ads,frontage,showcaseGlass,opticsGlass,opticsAlloy,opticsSatin,opticsLiner,far}
   const root=new T.Group()
   root.name='Coronae / architecture'
   scene.add(root)
@@ -454,6 +476,9 @@ export function makeArchitecture(scene,T) {
     chunk.base=makeChunk(T,chunk,materials,false)
     root.add(chunk.base);chunks.push(chunk)
   }
+  const opticWard=wardPassages.find(ward=>ward.id==='optics')
+  const glassPlanes=cells.get(`${opticWard.i},${opticWard.j}`).map((b,index)=>opticsReflectionPlane(b,index===0)).filter(Boolean)
+  const showcaseReflections=createShowcaseReflections(T,scene,showcaseGlass,showcaseUniforms,glassPlanes)
   let previousX=Infinity,previousZ=Infinity,previousQ='',lastTime=-1
   function update(x,z,quality='medium',time=0,occluded=false){
     root.visible=!occluded
@@ -495,16 +520,18 @@ export function makeArchitecture(scene,T) {
     }
     const lot=cells.get(Math.floor(x/100)+','+Math.floor(z/100))
     if(!lot)return false
-    return lot.some(b=>y<b.h+3&&Math.abs(x-b.x)<b.w/2+r+frontageProjection&&Math.abs(z-b.z)<b.d/2+r+frontageProjection)
+    return lot.some((b,index)=>(y<b.h+3&&Math.abs(x-b.x)<b.w/2+r+frontageProjection&&
+      Math.abs(z-b.z)<b.d/2+r+frontageProjection)||blocksOpticsDisplay(b,index===0,x,z,r,y))
   }
-  return {update,blocked,count,visible:()=>root.visible,crownTower:{...cells.get('-8,-6')[0]},dispose(){
+  return {update,blocked,count,showcaseReflections,visible:()=>root.visible,crownTower:{...cells.get('-8,-6')[0]},dispose(){
+    showcaseReflections.dispose()
     root.traverse(item=>item.geometry?.dispose())
     const owned=new Set()
     root.traverse(item=>{if(item.material)owned.add(item.material)})
-    for(const mat of [...walls,...far,metal,ads,neon,frontage])owned.add(mat)
+    for(const mat of [...walls,...far,metal,ads,neon,frontage,showcaseGlass,opticsGlass,opticsAlloy,opticsSatin,opticsLiner])owned.add(mat)
     const textures=new Set()
     for(const mat of owned){
-      for(const tex of [mat.map,mat.emissiveMap,mat.normalMap])if(tex)textures.add(tex)
+      for(const tex of [mat.map,mat.emissiveMap,mat.normalMap,mat.roughnessMap])if(tex)textures.add(tex)
       mat.dispose()
     }
     for(const tex of textures)tex.dispose()

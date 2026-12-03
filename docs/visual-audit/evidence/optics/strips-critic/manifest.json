@@ -1,0 +1,2780 @@
+{
+  "scope": "Unmodified native builds, actual walking and side pan across Mercek east and west storefronts.",
+  "captures": [
+    {
+      "label": "before",
+      "q": 2,
+      "weather": "clear",
+      "name": "game-CyJy2YJJ.js",
+      "url": "http://127.0.0.1:4211/",
+      "frames": [
+        {
+          "scene": "east-front",
+          "file": "before-q2-east-front.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 124.98543999965618,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 156,
+            "time": 3.3952999999284694,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 57,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.98543999965618,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-0",
+          "file": "before-q2-east-pan-0.png",
+          "p": {
+            "x": 61.160158680945685,
+            "y": 0,
+            "z": 124.98875284618524,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 224,
+            "time": 4.528599999928476,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.160158680945685,
+              "y": 1.71,
+              "z": 124.98875284618524,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-1",
+          "file": "before-q2-east-pan-1.png",
+          "p": {
+            "x": 61.15939420730335,
+            "y": 0,
+            "z": 125.94875254179979,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 247,
+            "time": 4.9118999999284805,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15939420730335,
+              "y": 1.71,
+              "z": 125.94875254179979,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-2",
+          "file": "before-q2-east-pan-2.png",
+          "p": {
+            "x": 61.158757400759285,
+            "y": 0,
+            "z": 126.7484322882467,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 268,
+            "time": 5.2618999999284854,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.158757400759285,
+              "y": 1.71,
+              "z": 126.7484322882467,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-3",
+          "file": "before-q2-east-pan-3.png",
+          "p": {
+            "x": 61.158056760666085,
+            "y": 0,
+            "z": 127.62827200927744,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 290,
+            "time": 5.62849999992849,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.158056760666085,
+              "y": 1.71,
+              "z": 127.62827200927744,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-4",
+          "file": "before-q2-east-pan-4.png",
+          "p": {
+            "x": 61.157228453474616,
+            "y": 0,
+            "z": 128.6684316794758,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 314,
+            "time": 6.028499999928496,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.157228453474616,
+              "y": 1.71,
+              "z": 128.6684316794758,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-oblique",
+          "file": "before-q2-east-oblique.png",
+          "p": {
+            "x": 61.157228453474616,
+            "y": 0,
+            "z": 128.6684316794758,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 326,
+            "time": 6.228599999928497,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.157228453474616,
+              "y": 1.71,
+              "z": 128.6684316794758,
+              "yaw": 5.211592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-away",
+          "file": "before-q2-east-grazing-away.png",
+          "p": {
+            "x": 63.47706771792721,
+            "y": 0,
+            "z": 128.67027903003225,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 368,
+            "time": 7.0284999999285045,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 48,
+            "camera": {
+              "x": 63.47706771792721,
+              "y": 1.71,
+              "z": 128.67027903003225,
+              "yaw": 5.971592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-toward",
+          "file": "before-q2-east-grazing-toward.png",
+          "p": {
+            "x": 63.47706771792721,
+            "y": 0,
+            "z": 128.67027903003225,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 382,
+            "time": 7.261899999928507,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 53,
+            "camera": {
+              "x": 63.47706771792721,
+              "y": 1.71,
+              "z": 128.67027903003225,
+              "yaw": 3.441592653589793,
+              "pitch": 0.036000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique-entry",
+          "file": "before-q2-west-oblique-entry.png",
+          "p": {
+            "x": 53.87951999999995,
+            "y": 0,
+            "z": 148.07679999977165,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 888,
+            "time": 15.72779999988071,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 53,
+            "camera": {
+              "x": 53.87951999999995,
+              "y": 1.71,
+              "z": 148.07679999977165,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 8,
+              "walking": 17,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-0",
+          "file": "before-q2-west-pan-0.png",
+          "p": {
+            "x": 52.84031553961768,
+            "y": 0,
+            "z": 149.2771479266334,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 929,
+            "time": 16.4110999998807,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 59,
+            "camera": {
+              "x": 52.84031553961768,
+              "y": 1.71,
+              "z": 149.2771479266334,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 5,
+              "far": 110,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 9,
+              "walking": 17,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-1",
+          "file": "before-q2-west-pan-1.png",
+          "p": {
+            "x": 52.84120729812146,
+            "y": 0,
+            "z": 150.3969875715677,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 954,
+            "time": 16.82779999988069,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84120729812146,
+              "y": 1.71,
+              "z": 150.3969875715677,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 5,
+              "far": 107,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 9,
+              "walking": 17,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-2",
+          "file": "before-q2-west-pan-2.png",
+          "p": {
+            "x": 52.84222672372351,
+            "y": 0,
+            "z": 151.67714716566968,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 981,
+            "time": 17.277799999880685,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84222672372351,
+              "y": 1.71,
+              "z": 151.67714716566968,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 11,
+              "walking": 17,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique",
+          "file": "before-q2-west-oblique.png",
+          "p": {
+            "x": 52.84222672372351,
+            "y": 0,
+            "z": 151.67714716566968,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 992,
+            "time": 17.46109999988068,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84222672372351,
+              "y": 1.71,
+              "z": 151.67714716566968,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 11,
+              "walking": 16,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-grazing",
+          "file": "before-q2-west-grazing.png",
+          "p": {
+            "x": 50.28238753536724,
+            "y": 0,
+            "z": 151.67918563463672,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1037,
+            "time": 18.21109999988064,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.28238753536724,
+              "y": 1.71,
+              "z": 151.67918563463672,
+              "yaw": 0.3715926535897931,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 18,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4211/assets/game-CyJy2YJJ.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "after",
+      "q": 2,
+      "weather": "clear",
+      "name": "game-DPfKNg3q.js",
+      "url": "http://127.0.0.1:4212/",
+      "frames": [
+        {
+          "scene": "east-front",
+          "file": "after-q2-east-front.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 124.95951999999946,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 182,
+            "time": 3.4377999999284703,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.95951999999946,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-0",
+          "file": "after-q2-east-pan-0.png",
+          "p": {
+            "x": 61.15967868109787,
+            "y": 0,
+            "z": 124.9628324642917,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 250,
+            "time": 4.5710999999284745,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15967868109787,
+              "y": 1.71,
+              "z": 124.9628324642917,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-1",
+          "file": "after-q2-east-pan-1.png",
+          "p": {
+            "x": 61.15891420745554,
+            "y": 0,
+            "z": 125.92283215990629,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 273,
+            "time": 4.95449999992848,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15891420745554,
+              "y": 1.71,
+              "z": 125.92283215990629,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-2",
+          "file": "after-q2-east-pan-2.png",
+          "p": {
+            "x": 61.15827740091147,
+            "y": 0,
+            "z": 126.72251190635325,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 294,
+            "time": 5.304499999928484,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15827740091147,
+              "y": 1.71,
+              "z": 126.72251190635325,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-3",
+          "file": "after-q2-east-pan-3.png",
+          "p": {
+            "x": 61.15757714305509,
+            "y": 0,
+            "z": 127.60187162753623,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 316,
+            "time": 5.6710999999284875,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15757714305509,
+              "y": 1.71,
+              "z": 127.60187162753623,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-4",
+          "file": "after-q2-east-pan-4.png",
+          "p": {
+            "x": 61.156748835863624,
+            "y": 0,
+            "z": 128.64203129773458,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 340,
+            "time": 6.071099999928491,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.156748835863624,
+              "y": 1.71,
+              "z": 128.64203129773458,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-oblique",
+          "file": "after-q2-east-oblique.png",
+          "p": {
+            "x": 61.156748835863624,
+            "y": 0,
+            "z": 128.64203129773458,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 352,
+            "time": 6.271099999928494,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.156748835863624,
+              "y": 1.71,
+              "z": 128.64203129773458,
+              "yaw": 5.211592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-away",
+          "file": "after-q2-east-grazing-away.png",
+          "p": {
+            "x": 63.4765881003162,
+            "y": 0,
+            "z": 128.643878648291,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 394,
+            "time": 6.970999999928504,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.4765881003162,
+              "y": 1.71,
+              "z": 128.643878648291,
+              "yaw": 5.971592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-toward",
+          "file": "after-q2-east-grazing-toward.png",
+          "p": {
+            "x": 63.4765881003162,
+            "y": 0,
+            "z": 128.643878648291,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 407,
+            "time": 7.1876999999285065,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.4765881003162,
+              "y": 1.71,
+              "z": 128.643878648291,
+              "yaw": 3.441592653589793,
+              "pitch": 0.036000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique-entry",
+          "file": "after-q2-west-oblique-entry.png",
+          "p": {
+            "x": 53.879999999999924,
+            "y": 0,
+            "z": 148.01680000000025,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 912,
+            "time": 15.641099999928391,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 53,
+            "camera": {
+              "x": 53.879999999999924,
+              "y": 1.71,
+              "z": 148.01680000000025,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 9,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-0",
+          "file": "after-q2-west-pan-0.png",
+          "p": {
+            "x": 52.840859755403585,
+            "y": 0,
+            "z": 149.2977879012935,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 954,
+            "time": 16.34109999992837,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 59,
+            "camera": {
+              "x": 52.840859755403585,
+              "y": 1.71,
+              "z": 149.2977879012935,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 5,
+              "far": 110,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-1",
+          "file": "after-q2-west-pan-1.png",
+          "p": {
+            "x": 52.84175189614419,
+            "y": 0,
+            "z": 150.41810754607562,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 979,
+            "time": 16.757799999928366,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84175189614419,
+              "y": 1.71,
+              "z": 150.41810754607562,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 6,
+              "far": 107,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 11,
+              "walking": 15,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-2",
+          "file": "after-q2-west-pan-2.png",
+          "p": {
+            "x": 52.84270748819711,
+            "y": 0,
+            "z": 151.61810716559376,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1006,
+            "time": 17.207699999928366,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84270748819711,
+              "y": 1.71,
+              "z": 151.61810716559376,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 13,
+              "walking": 17,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique",
+          "file": "after-q2-west-oblique.png",
+          "p": {
+            "x": 52.84270748819711,
+            "y": 0,
+            "z": 151.61810716559376,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1017,
+            "time": 17.391099999928365,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84270748819711,
+              "y": 1.71,
+              "z": 151.61810716559376,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 13,
+              "walking": 16,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-grazing",
+          "file": "after-q2-west-grazing.png",
+          "p": {
+            "x": 50.28286829984085,
+            "y": 0,
+            "z": 151.62014563456077,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1062,
+            "time": 18.14109999992836,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.28286829984085,
+              "y": 1.71,
+              "z": 151.62014563456077,
+              "yaw": 0.3715926535897931,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "crosswalks": {
+              "waiting": 11,
+              "walking": 18,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "after",
+      "q": 1,
+      "weather": "light",
+      "name": "game-DPfKNg3q.js",
+      "url": "http://127.0.0.1:4212/",
+      "frames": [
+        {
+          "scene": "east-front",
+          "file": "after-q1-east-front.png",
+          "p": {
+            "x": 57,
+            "y": 0,
+            "z": 125.01855999954185,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 145,
+            "time": 3.4021999999046297,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 274,
+            "triangles": 297384,
+            "fps": 52,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 125.01855999954185,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 47,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 28
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-0",
+          "file": "after-q1-east-pan-0.png",
+          "p": {
+            "x": 61.160158680945685,
+            "y": 0,
+            "z": 125.0218728460709,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 213,
+            "time": 4.5353999999046355,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 281,
+            "triangles": 290004,
+            "fps": 60,
+            "camera": {
+              "x": 61.160158680945685,
+              "y": 1.71,
+              "z": 125.0218728460709,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 44,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 41
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-1",
+          "file": "after-q1-east-pan-1.png",
+          "p": {
+            "x": 61.159457658615665,
+            "y": 0,
+            "z": 125.90219256694945,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 235,
+            "time": 4.9020999999046415,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 281,
+            "triangles": 289820,
+            "fps": 60,
+            "camera": {
+              "x": 61.159457658615665,
+              "y": 1.71,
+              "z": 125.90219256694945,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 44,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 46
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-2",
+          "file": "after-q1-east-pan-2.png",
+          "p": {
+            "x": 61.15882046983478,
+            "y": 0,
+            "z": 126.70235231324418,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 256,
+            "time": 5.252099999904646,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 281,
+            "triangles": 289818,
+            "fps": 60,
+            "camera": {
+              "x": 61.15882046983478,
+              "y": 1.71,
+              "z": 126.70235231324418,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 44,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 50
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 4,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-3",
+          "file": "after-q1-east-pan-3.png",
+          "p": {
+            "x": 61.15811944750476,
+            "y": 0,
+            "z": 127.58267203412272,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 278,
+            "time": 5.618799999904649,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 281,
+            "triangles": 294626,
+            "fps": 60,
+            "camera": {
+              "x": 61.15811944750476,
+              "y": 1.71,
+              "z": 127.58267203412272,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 45,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 54
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-pan-4",
+          "file": "after-q1-east-pan-4.png",
+          "p": {
+            "x": 61.15729114031329,
+            "y": 0,
+            "z": 128.6228317043211,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 302,
+            "time": 6.018699999904656,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 278,
+            "triangles": 295132,
+            "fps": 60,
+            "camera": {
+              "x": 61.15729114031329,
+              "y": 1.71,
+              "z": 128.6228317043211,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 46,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 59
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-oblique",
+          "file": "after-q1-east-oblique.png",
+          "p": {
+            "x": 61.15729114031329,
+            "y": 0,
+            "z": 128.6228317043211,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 313,
+            "time": 6.201999999904658,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 283,
+            "triangles": 292844,
+            "fps": 60,
+            "camera": {
+              "x": 61.15729114031329,
+              "y": 1.71,
+              "z": 128.6228317043211,
+              "yaw": 5.211592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 46,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 61
+            },
+            "crosswalks": {
+              "waiting": 1,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-away",
+          "file": "after-q1-east-grazing-away.png",
+          "p": {
+            "x": 63.47761040461369,
+            "y": 0,
+            "z": 128.6246794371144,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 355,
+            "time": 7.151999999904664,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 351,
+            "triangles": 304404,
+            "fps": 35,
+            "camera": {
+              "x": 63.47761040461369,
+              "y": 1.71,
+              "z": 128.6246794371144,
+              "yaw": 5.971592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 45,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 71
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 6,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "east-grazing-toward",
+          "file": "after-q1-east-grazing-toward.png",
+          "p": {
+            "x": 63.47761040461369,
+            "y": 0,
+            "z": 128.6246794371144,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 368,
+            "time": 7.368699999904667,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 267,
+            "triangles": 292861,
+            "fps": 44,
+            "camera": {
+              "x": 63.47761040461369,
+              "y": 1.71,
+              "z": 128.6246794371144,
+              "yaw": 3.441592653589793,
+              "pitch": 0.036000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 3,
+              "far": 45,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 73
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique-entry",
+          "file": "after-q1-west-oblique-entry.png",
+          "p": {
+            "x": 53.87999999999989,
+            "y": 0,
+            "z": 148.0734400000005,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 872,
+            "time": 15.817399999904543,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 282,
+            "triangles": 274751,
+            "fps": 53,
+            "camera": {
+              "x": 53.87999999999989,
+              "y": 1.71,
+              "z": 148.0734400000005,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "far": 50,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 175
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 11,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-0",
+          "file": "after-q1-west-pan-0.png",
+          "p": {
+            "x": 52.8407959218544,
+            "y": 0,
+            "z": 149.27426792670997,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 913,
+            "time": 16.500699999904526,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 293,
+            "triangles": 265981,
+            "fps": 59,
+            "camera": {
+              "x": 52.8407959218544,
+              "y": 1.71,
+              "z": 149.27426792670997,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 1,
+              "far": 51,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 183
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 10,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-1",
+          "file": "after-q1-west-pan-1.png",
+          "p": {
+            "x": 52.841688062595,
+            "y": 0,
+            "z": 150.3945875714921,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 939,
+            "time": 16.93399999990452,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 290,
+            "triangles": 265625,
+            "fps": 60,
+            "camera": {
+              "x": 52.841688062595,
+              "y": 1.71,
+              "z": 150.3945875714921,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 1,
+              "far": 51,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 188
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 10,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-pan-2",
+          "file": "after-q1-west-pan-2.png",
+          "p": {
+            "x": 52.84270710596022,
+            "y": 0,
+            "z": 151.67426716574633,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 966,
+            "time": 17.38399999990452,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 289,
+            "triangles": 271457,
+            "fps": 60,
+            "camera": {
+              "x": 52.84270710596022,
+              "y": 1.71,
+              "z": 151.67426716574633,
+              "yaw": 1.571592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "far": 50,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 194
+            },
+            "crosswalks": {
+              "waiting": 5,
+              "walking": 10,
+              "completed": 2
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-oblique",
+          "file": "after-q1-west-oblique.png",
+          "p": {
+            "x": 52.84270710596022,
+            "y": 0,
+            "z": 151.67426716574633,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 977,
+            "time": 17.567299999904527,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 362,
+            "triangles": 274475,
+            "fps": 60,
+            "camera": {
+              "x": 52.84270710596022,
+              "y": 1.71,
+              "z": 151.67426716574633,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "far": 50,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 196
+            },
+            "crosswalks": {
+              "waiting": 6,
+              "walking": 9,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "scene": "west-grazing",
+          "file": "after-q1-west-grazing.png",
+          "p": {
+            "x": 50.28286791760399,
+            "y": 0,
+            "z": 151.67630563471334,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1022,
+            "time": 18.317299999904524,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 369,
+            "triangles": 291374,
+            "fps": 60,
+            "camera": {
+              "x": 50.28286791760399,
+              "y": 1.71,
+              "z": 151.67630563471334,
+              "yaw": 0.3715926535897931,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 2,
+              "far": 50,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": true,
+              "captures": 205
+            },
+            "crosswalks": {
+              "waiting": 6,
+              "walking": 10,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 8,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          },
+          "bundle": "http://127.0.0.1:4212/assets/game-DPfKNg3q.js",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

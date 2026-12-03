@@ -11,6 +11,7 @@ The `graphics_critic` agent reviews actual WebGL renders, explains their causes 
 - [2026-12-01 close pedestrian faces, clothing and motion](2026-12-01-pedestrian-models.md)
 - [2026-12-02 pedestrian head detail transitions](2026-12-02-pedestrian-transitions.md)
 - [2026-12-02 distant pedestrian appearance](2026-12-02-distant-pedestrians.md)
+- [2026-12-02 Mercek Pasajı optical storefronts](2026-12-02-mercek-storefronts.md)
 
 ## Capture and compare
 

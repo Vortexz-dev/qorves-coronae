@@ -14,6 +14,7 @@ import {loadScannedSurfaces} from './scanned-surfaces.js';
 import {loadScannedProps} from './scanned-props.js';
 import {loadPedestrianHeads} from './pedestrian-heads.js';
 import {loadPedestrianFabric} from './pedestrian-fabric.js';
+import {loadOpticsAlloy} from './optics-frontage.js';
 import {environment,ambience} from './environment.js';
 
 const easeLift=u=>u*u*(3-2*u);
@@ -37,8 +38,8 @@ function createComposer(renderer,scene,camera){
 }
 
 export async function createGame(host,settings,onHud){
-  const [surfaces,props,heads,fabric]=await Promise.all([
-    loadScannedSurfaces(T),loadScannedProps(),loadPedestrianHeads(T),loadPedestrianFabric(T),
+  const [surfaces,props,heads,fabric,opticsAlloy]=await Promise.all([
+    loadScannedSurfaces(T),loadScannedProps(),loadPedestrianHeads(T),loadPedestrianFabric(T),loadOpticsAlloy(T),
   ]);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   host.replaceChildren(renderer.domElement);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
@@ -46,7 +47,8 @@ export async function createGame(host,settings,onHud){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(74,1,.12,12000);
   camera.rotation.order='YXZ';
   const hdr=renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float');
-  const env=environment(scene,renderer,hdr),arch=makeArchitecture(scene,T),streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
+  const env=environment(scene,renderer,hdr),arch=makeArchitecture(scene,T,opticsAlloy);
+  const streets=makeStreets(scene,T,arch.crownTower,surfaces,props);
   const mob=makeMobility(scene,T,streets.undergroundVenues,streets.projectActorShadows,{heads,fabric});
   const roadReflections=streets.roadReflections;
   const composer=hdr?createComposer(renderer,scene,camera):null;
@@ -132,6 +134,7 @@ export async function createGame(host,settings,onHud){
     interior=streets.inside?.(p.x,p.z,p.y)||'';
     streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior,camera.rotation.y,settings.volume>0&&!interior?mob.audibleVehicles(p,q):null);
     roadReflections.update(renderer,scene,camera,{quality,weather:settings.weather,time:t,wallTime:now/1000,frameDuration:dtAvg,inside:interior});
+    arch.showcaseReflections.update(renderer,camera,quality,now/1000,dtAvg);
     if(quality>=2&&composer)composer.render();else renderer.render(scene,camera);
     if(now>hudClock){hudClock=now+150;
       onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?(ride.elapsed<ride.callTime?'LIFT APPROACHING':'LIFT IN TRANSIT'):'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}
@@ -157,8 +160,8 @@ export async function createGame(host,settings,onHud){
         camera:{x:camera.position.x,y:camera.position.y,z:camera.position.z,
           yaw:camera.rotation.y,pitch:camera.rotation.x,fov:camera.fov},
         scannedSurfaces:Object.values(surfaces).filter(Boolean).length,
-        scannedProps:Object.values(props).filter(Boolean).length,pedestrianDetail:mob.pedestrianDetail(),
-        liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),
+        scannedProps:Object.values(props).filter(Boolean).length,opticsAlloy:Boolean(opticsAlloy),pedestrianDetail:mob.pedestrianDetail(),
+        liftHeight:streets.liftHeight(p.x,p.z),roadReflections:roadReflections.state(),showcaseReflections:arch.showcaseReflections.state(),
         crosswalks:mob.crosswalkState(),deepResidents:mob.deepState(),passagePedestrians:mob.passageCount(),archive:streets.archiveState()};
     },
   };

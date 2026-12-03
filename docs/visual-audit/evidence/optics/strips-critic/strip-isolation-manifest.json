@@ -1,0 +1,1087 @@
+{
+  "bundle": "game-DPfKNg3q.js",
+  "scope": "Only ray-hit contribution toggled while glass, exterior lights, camera and simulation phase stayed unchanged.",
+  "captures": [
+    {
+      "pose": "front",
+      "tag": "on",
+      "file": "strip-isolation-front-on.png",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 124.95952000022851,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 173,
+        "time": 3.339900000047682,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 59,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 124.95952000022851,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 4,
+          "far": 115,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "front",
+      "tag": "off",
+      "file": "strip-isolation-front-off.png",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 124.95952000022851,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 192,
+        "time": 3.339900000047682,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 124.95952000022851,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 4,
+          "far": 115,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "front",
+      "tag": "restore",
+      "file": "strip-isolation-front-restore.png",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 124.95952000022851,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 209,
+        "time": 3.339900000047682,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 124.95952000022851,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 4,
+          "far": 115,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-0",
+      "tag": "on",
+      "file": "strip-isolation-pan-0-on.png",
+      "state": {
+        "x": 61.15757637858146,
+        "y": 0,
+        "z": 127.60283162746077,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 306,
+        "time": 4.756500000047689,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15757637858146,
+          "y": 1.71,
+          "z": 127.60283162746077,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 6,
+          "far": 112,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-0",
+      "tag": "off",
+      "file": "strip-isolation-pan-0-off.png",
+      "state": {
+        "x": 61.15757637858146,
+        "y": 0,
+        "z": 127.60283162746077,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 318,
+        "time": 4.756500000047689,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15757637858146,
+          "y": 1.71,
+          "z": 127.60283162746077,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 6,
+          "far": 112,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-0",
+      "tag": "restore",
+      "file": "strip-isolation-pan-0-restore.png",
+      "state": {
+        "x": 61.15757637858146,
+        "y": 0,
+        "z": 127.60283162746077,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 330,
+        "time": 4.756500000047689,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15757637858146,
+          "y": 1.71,
+          "z": 127.60283162746077,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 6,
+          "far": 112,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-1",
+      "tag": "on",
+      "file": "strip-isolation-pan-1-on.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 356,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-1",
+      "tag": "off",
+      "file": "strip-isolation-pan-1-off.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 369,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "pan-1",
+      "tag": "restore",
+      "file": "strip-isolation-pan-1-restore.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 382,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "oblique",
+      "tag": "on",
+      "file": "strip-isolation-oblique-on.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 396,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 5.211592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "oblique",
+      "tag": "off",
+      "file": "strip-isolation-oblique-off.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 409,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 5.211592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "oblique",
+      "tag": "restore",
+      "file": "strip-isolation-oblique-restore.png",
+      "state": {
+        "x": 61.15674845362681,
+        "y": 0,
+        "z": 128.64251129781135,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 424,
+        "time": 4.973100000047692,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.15674845362681,
+          "y": 1.71,
+          "z": 128.64251129781135,
+          "yaw": 5.211592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-away",
+      "tag": "on",
+      "file": "strip-isolation-grazing-away-on.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 467,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 52,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 5.971592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-away",
+      "tag": "off",
+      "file": "strip-isolation-grazing-away-off.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 482,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 56,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 5.971592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-away",
+      "tag": "restore",
+      "file": "strip-isolation-grazing-away-restore.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 498,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 58,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 5.971592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-toward",
+      "tag": "on",
+      "file": "strip-isolation-grazing-toward-on.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 515,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 59,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 3.441592653589793,
+          "pitch": 0.036000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-toward",
+      "tag": "off",
+      "file": "strip-isolation-grazing-toward-off.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 531,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 3.441592653589793,
+          "pitch": 0.036000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    },
+    {
+      "pose": "grazing-toward",
+      "tag": "restore",
+      "file": "strip-isolation-grazing-toward-restore.png",
+      "state": {
+        "x": 63.476587718079394,
+        "y": 0,
+        "z": 128.64435864836778,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 547,
+        "time": 5.456400000047698,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 63.476587718079394,
+          "y": 1.71,
+          "z": 128.64435864836778,
+          "yaw": 3.441592653589793,
+          "pitch": 0.036000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      }
+    }
+  ],
+  "errors": []
+}

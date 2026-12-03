@@ -1,0 +1,547 @@
+{
+  "bundle": "game-CyJy2YJJ.js",
+  "scope": "Glass material visibility only is switched at stationary camera and exact simulation phase.",
+  "captures": [
+    {
+      "pose": "front",
+      "file": "glass-isolation-front-on.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 256,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 4.711592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    },
+    {
+      "pose": "front",
+      "file": "glass-isolation-front-off.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 269,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 4.711592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": false
+    },
+    {
+      "pose": "front",
+      "file": "glass-isolation-front-restored.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 282,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 4.711592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    },
+    {
+      "pose": "oblique",
+      "file": "glass-isolation-oblique-on.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 295,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 5.211592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    },
+    {
+      "pose": "oblique",
+      "file": "glass-isolation-oblique-off.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 309,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 5.211592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": false
+    },
+    {
+      "pose": "oblique",
+      "file": "glass-isolation-oblique-restored.png",
+      "status": {
+        "x": 61.1564935016671,
+        "y": 0,
+        "z": 128.65355119584086,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 322,
+        "time": 4.958699999952315,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.1564935016671,
+          "y": 1.71,
+          "z": 128.65355119584086,
+          "yaw": 5.211592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 3,
+          "walking": 4,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    },
+    {
+      "pose": "grazing",
+      "file": "glass-isolation-grazing-on.png",
+      "status": {
+        "x": 63.476332766119675,
+        "y": 0,
+        "z": 128.65539854639732,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 365,
+        "time": 5.44199999995232,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 48,
+        "camera": {
+          "x": 63.476332766119675,
+          "y": 1.71,
+          "z": 128.65539854639732,
+          "yaw": 5.971592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    },
+    {
+      "pose": "grazing",
+      "file": "glass-isolation-grazing-off.png",
+      "status": {
+        "x": 63.476332766119675,
+        "y": 0,
+        "z": 128.65539854639732,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 379,
+        "time": 5.44199999995232,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 53,
+        "camera": {
+          "x": 63.476332766119675,
+          "y": 1.71,
+          "z": 128.65539854639732,
+          "yaw": 5.971592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": false
+    },
+    {
+      "pose": "grazing",
+      "file": "glass-isolation-grazing-restored.png",
+      "status": {
+        "x": 63.476332766119675,
+        "y": 0,
+        "z": 128.65539854639732,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 393,
+        "time": 5.44199999995232,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 57,
+        "camera": {
+          "x": 63.476332766119675,
+          "y": 1.71,
+          "z": 128.65539854639732,
+          "yaw": 5.971592653589793,
+          "pitch": 0,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 7,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "visible": true
+    }
+  ],
+  "errors": []
+}

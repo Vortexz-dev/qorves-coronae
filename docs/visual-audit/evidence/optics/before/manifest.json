@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-02T03:06:52.386Z",
+  "url": "http://127.0.0.1:4206/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "localRevision": "d3d4cae3bb4211349e8b884a3a4c754cc836b231",
+  "dirty": true,
+  "views": [
+    {
+      "id": "mercek-pasaji",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optics",
+        "facades",
+        "signage"
+      ],
+      "walk": 18,
+      "quality": 1,
+      "weather": "light",
+      "errors": [],
+      "warnings": [],
+      "file": "mercek-pasaji.jpg",
+      "sha256": "50f1ef1a49e5c4a47537f2f199623d24708bc29cfc9c649ecd1b725fb6128eb4",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 130.03119999999956,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 224,
+        "time": 4.529999999999999,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 257,
+        "triangles": 278691,
+        "fps": 60,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 130.03119999999956,
+          "yaw": 3.141592653589793,
+          "pitch": 0.13,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 3,
+          "far": 45,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 43
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BJmdS6wT.js"
+      }
+    },
+    {
+      "id": "mercek-showcase-east",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "shopfront",
+        "display-glass",
+        "optical-instruments"
+      ],
+      "quality": 2,
+      "weather": "clear",
+      "walk": 13,
+      "look": [
+        -785,
+        55
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "mercek-showcase-east.jpg",
+      "sha256": "7f14a005c953cf5a6fc6077a05dd1af6b5efd2ebcfd1d5bd4f9a2eb4094203a0",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 125.05551999999958,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 175,
+        "time": 3.45680000002384,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 58,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 125.05551999999958,
+          "yaw": 4.711592653589793,
+          "pitch": 0.020000000000000004,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 4,
+          "far": 115,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BJmdS6wT.js"
+      }
+    },
+    {
+      "id": "mercek-showcase-west",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "shopfront",
+        "display-glass",
+        "door"
+      ],
+      "quality": 1,
+      "weather": "light",
+      "walk": 36,
+      "strafe": 3.1,
+      "look": [
+        630,
+        50
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "mercek-showcase-west.jpg",
+      "sha256": "9232f3d48cc20663f194d87876d935a06e73ab9c26296397fc1d51731d848806",
+      "state": {
+        "x": 53.88047999999998,
+        "y": 0,
+        "z": 148.0787199999999,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 514,
+        "time": 8.846500000095396,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 288,
+        "triangles": 259598,
+        "fps": 55,
+        "camera": {
+          "x": 53.88047999999998,
+          "y": 1.71,
+          "z": 148.0787199999999,
+          "yaw": 1.881592653589793,
+          "pitch": 0.03,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 1,
+          "middle": 3,
+          "far": 46,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": true,
+          "captures": 105
+        },
+        "crosswalks": {
+          "waiting": 0,
+          "walking": 12,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 8,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BJmdS6wT.js"
+      }
+    },
+    {
+      "id": "mercek-lens-detail",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optical-glass",
+        "shelf",
+        "joinery"
+      ],
+      "quality": 2,
+      "weather": "clear",
+      "walk": 16.6,
+      "strafe": -4.55,
+      "look": [
+        -785,
+        94
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "mercek-lens-detail.jpg",
+      "sha256": "7d6342fd91951b6784b76a061e4809ce764c8899deef2b4c892b54cfb178c9dc",
+      "state": {
+        "x": 61.559520000000035,
+        "y": 0,
+        "z": 128.6396799999995,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 289,
+        "time": 5.020199999976169,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 60,
+        "camera": {
+          "x": 61.559520000000035,
+          "y": 1.71,
+          "z": 128.6396799999995,
+          "yaw": 4.711592653589793,
+          "pitch": -0.057999999999999996,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 3,
+          "middle": 5,
+          "far": 111,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 1,
+          "walking": 6,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BJmdS6wT.js"
+      }
+    },
+    {
+      "id": "pasaj-fixtures-2",
+      "stop": "Mercek Pasajı",
+      "zone": "Mercek Mahallesi",
+      "focus": [
+        "optics-kiosk",
+        "canopy",
+        "practical-lighting"
+      ],
+      "weather": "clear",
+      "quality": 2,
+      "walk": 9,
+      "look": [
+        365,
+        125
+      ],
+      "errors": [],
+      "warnings": [],
+      "file": "pasaj-fixtures-2.jpg",
+      "sha256": "7e2106ee8027dae11a2a01d4b3b35091e25934f8500e9bc1e9af3b3e52004087",
+      "state": {
+        "x": 57,
+        "y": 0,
+        "z": 121.03983999999969,
+        "driving": false,
+        "speed": 0,
+        "interior": "",
+        "frames": 137,
+        "time": 2.543900000023841,
+        "buildings": 1984,
+        "architectureVisible": true,
+        "calls": 1,
+        "triangles": 1,
+        "fps": 55,
+        "camera": {
+          "x": 57,
+          "y": 1.71,
+          "z": 121.03983999999969,
+          "yaw": 2.411592653589793,
+          "pitch": -0.12,
+          "fov": 74
+        },
+        "scannedSurfaces": 4,
+        "scannedProps": 2,
+        "pedestrianDetail": {
+          "looks": 3,
+          "visible": 2,
+          "middle": 4,
+          "far": 114,
+          "woven": true
+        },
+        "liftHeight": null,
+        "roadReflections": {
+          "active": false,
+          "captures": 0
+        },
+        "crosswalks": {
+          "waiting": 2,
+          "walking": 3,
+          "completed": 0
+        },
+        "deepResidents": {
+          "visible": 0,
+          "indoors": 0
+        },
+        "passagePedestrians": 10,
+        "archive": {
+          "channel": "mercek",
+          "active": false,
+          "frame": "standby",
+          "playing": false,
+          "position": 0,
+          "duration": 0
+        }
+      },
+      "renderer": {
+        "pixelSize": [
+          1440,
+          900
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000024C9) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bundle": "/assets/game-BJmdS6wT.js"
+      }
+    }
+  ]
+}

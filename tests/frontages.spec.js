@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {addFrontages,frontageFaces,frontageProjection} from '../src/frontages.js';
+import {showcaseReflectionSize} from '../src/showcase-reflections.js';
 
 test('street interfaces face the nearest road, including both sides of corner buildings',()=>{
   const northwest={x:22,z:23,w:16,d:16,h:32,style:0,cut:1.4};
@@ -8,6 +9,13 @@ test('street interfaces face the nearest road, including both sides of corner bu
   expect(frontageFaces(southeast,0,0,false)).toEqual([1,2]);
   expect(frontageFaces(southeast,0,0,true)).toEqual([1]);
   expect(frontageFaces({...northwest,x:-178,z:-77},-2,-1,false)).toEqual([3,0]);
+});
+
+test('showcase reflections retain landscape and portrait aspect within both allocation caps',()=>{
+  expect(showcaseReflectionSize(416,16/9,4096)).toEqual({width:416,height:234});
+  expect(showcaseReflectionSize(512,9/16,4096)).toEqual({width:288,height:512});
+  expect(showcaseReflectionSize(512,1/6,256)).toEqual({width:43,height:256});
+  expect(showcaseReflectionSize(512,1/10000,4096)).toEqual({width:1,height:512});
 });
 
 test('store windows have outward normals, readable UVs and guarded projections',()=>{
@@ -19,7 +27,7 @@ test('store windows have outward normals, readable UVs and guarded projections',
     const i=Math.floor(building.x/100),j=Math.floor(building.z/100);
     const pictures=[],frames=[],lamps=[];
     const record=into=>({quad:(...data)=>into.push(data)});
-    addFrontages(building,i,j,1,record(pictures),record(frames),record(lamps));
+    addFrontages(building,i,j,1,{picture:record(pictures),metal:record(frames),emission:record(lamps)});
     const faces=frontageFaces(building,i,j,false);
     expect(pictures).toHaveLength(faces.length);
     pictures.forEach(([a,b,c,,,,,uv],side)=>{

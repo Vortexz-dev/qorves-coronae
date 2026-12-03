@@ -1,0 +1,2300 @@
+{
+  "bundle": "game-IaQUgzcp.js",
+  "url": "http://127.0.0.1:4217/",
+  "scope": "Unmodified normal routes, exact scene-reflection-only on/off/restore, and portrait smoke at native resolution.",
+  "cases": [
+    {
+      "mode": "landscape",
+      "frames": [
+        {
+          "pose": "east-normal",
+          "tag": "native",
+          "file": "final-landscape-east-normal-native.png",
+          "state": {
+            "x": 57,
+            "y": 0,
+            "z": 124.9763199999994,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 191,
+            "time": 4.05900000004768,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 53,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.9763199999994,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 24
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-pan",
+          "tag": "native",
+          "file": "final-landscape-east-pan-native.png",
+          "state": {
+            "x": 61.15674807139002,
+            "y": 0,
+            "z": 128.65979129743005,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 311,
+            "time": 6.058900000047707,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15674807139002,
+              "y": 1.71,
+              "z": 128.65979129743005,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 41
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-rig-close",
+          "tag": "native",
+          "file": "final-landscape-east-rig-close-native.png",
+          "state": {
+            "x": 63.39642736125877,
+            "y": 0,
+            "z": 128.66157481443742,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 354,
+            "time": 6.8255000000477155,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 58,
+            "camera": {
+              "x": 63.39642736125877,
+              "y": 1.71,
+              "z": 128.66157481443742,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 47
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-visor-close",
+          "tag": "native",
+          "file": "final-landscape-east-visor-close-native.png",
+          "state": {
+            "x": 63.39642736125877,
+            "y": 0,
+            "z": 128.66157481443742,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 374,
+            "time": 7.158800000047719,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 59,
+            "camera": {
+              "x": 63.39642736125877,
+              "y": 1.71,
+              "z": 128.66157481443742,
+              "yaw": 5.231592653589793,
+              "pitch": -0.019999999999999997,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 48
+            },
+            "crosswalks": {
+              "waiting": 4,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-lens-close",
+          "tag": "native",
+          "file": "final-landscape-east-lens-close-native.png",
+          "state": {
+            "x": 63.39572633892875,
+            "y": 0,
+            "z": 129.5418945353159,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 405,
+            "time": 7.675500000047726,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.39572633892875,
+              "y": 1.71,
+              "z": 129.5418945353159,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 51
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 8,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-normal-oblique",
+          "tag": "native",
+          "file": "final-landscape-west-normal-oblique-native.png",
+          "state": {
+            "x": 53.88047999999988,
+            "y": 0,
+            "z": 148.06768000000054,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 918,
+            "time": 16.22280000004758,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 53.88047999999988,
+              "y": 1.71,
+              "z": 148.06768000000054,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 4,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 135
+            },
+            "crosswalks": {
+              "waiting": 11,
+              "walking": 15,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-oblique",
+          "tag": "native",
+          "file": "final-landscape-west-oblique-native.png",
+          "state": {
+            "x": 52.843187105960226,
+            "y": 0,
+            "z": 151.6685071657462,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 998,
+            "time": 17.556100000047536,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.843187105960226,
+              "y": 1.71,
+              "z": 151.6685071657462,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 146
+            },
+            "crosswalks": {
+              "waiting": 14,
+              "walking": 14,
+              "completed": 3
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-grazing",
+          "tag": "native",
+          "file": "final-landscape-west-grazing-native.png",
+          "state": {
+            "x": 50.20318794302018,
+            "y": 0,
+            "z": 151.6706094682623,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1054,
+            "time": 18.489400000047542,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.20318794302018,
+              "y": 1.71,
+              "z": 151.6706094682623,
+              "yaw": 0.691592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 6,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 153
+            },
+            "crosswalks": {
+              "waiting": 13,
+              "walking": 15,
+              "completed": 4
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mode": "control",
+      "frames": [
+        {
+          "pose": "east-normal",
+          "tag": "on",
+          "file": "final-control-east-normal-on.png",
+          "state": {
+            "x": 57,
+            "y": 0,
+            "z": 124.95951999999946,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 208,
+            "time": 3.5397000000953627,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.95951999999946,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 28
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-normal",
+          "tag": "off",
+          "file": "final-control-east-normal-off.png",
+          "state": {
+            "x": 57,
+            "y": 0,
+            "z": 124.95951999999946,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 230,
+            "time": 3.5397000000953627,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.95951999999946,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 29
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-normal",
+          "tag": "restore",
+          "file": "final-control-east-normal-restore.png",
+          "state": {
+            "x": 57,
+            "y": 0,
+            "z": 124.95951999999946,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 251,
+            "time": 3.5397000000953627,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 124.95951999999946,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 30
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-pan",
+          "tag": "on",
+          "file": "final-control-east-pan-on.png",
+          "state": {
+            "x": 61.15674807139,
+            "y": 0,
+            "z": 128.64299129743023,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 377,
+            "time": 5.322900000095377,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15674807139,
+              "y": 1.71,
+              "z": 128.64299129743023,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 47
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-pan",
+          "tag": "off",
+          "file": "final-control-east-pan-off.png",
+          "state": {
+            "x": 61.15674807139,
+            "y": 0,
+            "z": 128.64299129743023,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 394,
+            "time": 5.322900000095377,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15674807139,
+              "y": 1.71,
+              "z": 128.64299129743023,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 48
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-pan",
+          "tag": "restore",
+          "file": "final-control-east-pan-restore.png",
+          "state": {
+            "x": 61.15674807139,
+            "y": 0,
+            "z": 128.64299129743023,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 413,
+            "time": 5.322900000095377,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15674807139,
+              "y": 1.71,
+              "z": 128.64299129743023,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 49
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-rig-close",
+          "tag": "on",
+          "file": "final-control-east-rig-close-on.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 462,
+            "time": 5.939500000095383,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 59,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 55
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-rig-close",
+          "tag": "off",
+          "file": "final-control-east-rig-close-off.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 474,
+            "time": 5.939500000095383,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 59,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 56
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-rig-close",
+          "tag": "restore",
+          "file": "final-control-east-rig-close-restore.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 489,
+            "time": 5.939500000095383,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 56
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-visor-close",
+          "tag": "on",
+          "file": "final-control-east-visor-close-on.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 514,
+            "time": 6.0894000000953845,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 5.231592653589793,
+              "pitch": -0.019999999999999997,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 57
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-visor-close",
+          "tag": "off",
+          "file": "final-control-east-visor-close-off.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 527,
+            "time": 6.0894000000953845,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 5.231592653589793,
+              "pitch": -0.019999999999999997,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 58
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-visor-close",
+          "tag": "restore",
+          "file": "final-control-east-visor-close-restore.png",
+          "state": {
+            "x": 63.396427361258766,
+            "y": 0,
+            "z": 128.64477481443762,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 543,
+            "time": 6.0894000000953845,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.396427361258766,
+              "y": 1.71,
+              "z": 128.64477481443762,
+              "yaw": 5.231592653589793,
+              "pitch": -0.019999999999999997,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 58
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-lens-close",
+          "tag": "on",
+          "file": "final-control-east-lens-close-on.png",
+          "state": {
+            "x": 63.395726338928746,
+            "y": 0,
+            "z": 129.52509453531616,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 579,
+            "time": 6.422800000095388,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.395726338928746,
+              "y": 1.71,
+              "z": 129.52509453531616,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 61
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-lens-close",
+          "tag": "off",
+          "file": "final-control-east-lens-close-off.png",
+          "state": {
+            "x": 63.395726338928746,
+            "y": 0,
+            "z": 129.52509453531616,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 593,
+            "time": 6.422800000095388,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.395726338928746,
+              "y": 1.71,
+              "z": 129.52509453531616,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 62
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-lens-close",
+          "tag": "restore",
+          "file": "final-control-east-lens-close-restore.png",
+          "state": {
+            "x": 63.395726338928746,
+            "y": 0,
+            "z": 129.52509453531616,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 609,
+            "time": 6.422800000095388,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 63.395726338928746,
+              "y": 1.71,
+              "z": 129.52509453531616,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 112,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 62
+            },
+            "crosswalks": {
+              "waiting": 3,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-normal-oblique",
+          "tag": "on",
+          "file": "final-control-west-normal-oblique-on.png",
+          "state": {
+            "x": 53.879999999999896,
+            "y": 0,
+            "z": 148.01536000045803,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1126,
+            "time": 14.726000000190668,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 53.879999999999896,
+              "y": 1.71,
+              "z": 148.01536000045803,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 146
+            },
+            "crosswalks": {
+              "waiting": 12,
+              "walking": 13,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-normal-oblique",
+          "tag": "off",
+          "file": "final-control-west-normal-oblique-off.png",
+          "state": {
+            "x": 53.879999999999896,
+            "y": 0,
+            "z": 148.01536000045803,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1145,
+            "time": 14.726000000190668,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 53.879999999999896,
+              "y": 1.71,
+              "z": 148.01536000045803,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 147
+            },
+            "crosswalks": {
+              "waiting": 12,
+              "walking": 13,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-normal-oblique",
+          "tag": "restore",
+          "file": "final-control-west-normal-oblique-restore.png",
+          "state": {
+            "x": 53.879999999999896,
+            "y": 0,
+            "z": 148.01536000045803,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1163,
+            "time": 14.726000000190668,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 53.879999999999896,
+              "y": 1.71,
+              "z": 148.01536000045803,
+              "yaw": 1.881592653589793,
+              "pitch": 0.03,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 147
+            },
+            "crosswalks": {
+              "waiting": 12,
+              "walking": 13,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-oblique",
+          "tag": "on",
+          "file": "final-control-west-oblique-on.png",
+          "state": {
+            "x": 52.84318672357124,
+            "y": 0,
+            "z": 151.61570678411923,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1249,
+            "time": 15.842600000190657,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84318672357124,
+              "y": 1.71,
+              "z": 151.61570678411923,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 158
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-oblique",
+          "tag": "off",
+          "file": "final-control-west-oblique-off.png",
+          "state": {
+            "x": 52.84318672357124,
+            "y": 0,
+            "z": 151.61570678411923,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1266,
+            "time": 15.842600000190657,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84318672357124,
+              "y": 1.71,
+              "z": 151.61570678411923,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 159
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-oblique",
+          "tag": "restore",
+          "file": "final-control-west-oblique-restore.png",
+          "state": {
+            "x": 52.84318672357124,
+            "y": 0,
+            "z": 151.61570678411923,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1284,
+            "time": 15.842600000190657,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 52.84318672357124,
+              "y": 1.71,
+              "z": 151.61570678411923,
+              "yaw": 1.071592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 106,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 159
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-grazing",
+          "tag": "on",
+          "file": "final-control-west-grazing-on.png",
+          "state": {
+            "x": 50.203187560631164,
+            "y": 0,
+            "z": 151.61780908663542,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1344,
+            "time": 16.542700000190635,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.203187560631164,
+              "y": 1.71,
+              "z": 151.61780908663542,
+              "yaw": 0.691592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 107,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 166
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-grazing",
+          "tag": "off",
+          "file": "final-control-west-grazing-off.png",
+          "state": {
+            "x": 50.203187560631164,
+            "y": 0,
+            "z": 151.61780908663542,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1360,
+            "time": 16.542700000190635,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.203187560631164,
+              "y": 1.71,
+              "z": 151.61780908663542,
+              "yaw": 0.691592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 107,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 167
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "west-grazing",
+          "tag": "restore",
+          "file": "final-control-west-grazing-restore.png",
+          "state": {
+            "x": 50.203187560631164,
+            "y": 0,
+            "z": 151.61780908663542,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 1378,
+            "time": 16.542700000190635,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 50.203187560631164,
+              "y": 1.71,
+              "z": 151.61780908663542,
+              "yaw": 0.691592653589793,
+              "pitch": 0,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 1,
+              "middle": 7,
+              "far": 107,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 167
+            },
+            "crosswalks": {
+              "waiting": 10,
+              "walking": 16,
+              "completed": 1
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mode": "portrait",
+      "frames": [
+        {
+          "pose": "east-normal",
+          "tag": "native",
+          "file": "final-portrait-east-normal-native.png",
+          "state": {
+            "x": 57,
+            "y": 0,
+            "z": 125.02576000011403,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 194,
+            "time": 3.5503000000238374,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 57,
+              "y": 1.71,
+              "z": 125.02576000011403,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 2,
+              "middle": 4,
+              "far": 115,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 28
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 3,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-pan",
+          "tag": "native",
+          "file": "final-portrait-east-pan-native.png",
+          "state": {
+            "x": 61.15729190478693,
+            "y": 0,
+            "z": 128.62907170519784,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 307,
+            "time": 5.433600000023856,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 60,
+            "camera": {
+              "x": 61.15729190478693,
+              "y": 1.71,
+              "z": 128.62907170519784,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 45
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "pose": "east-rig-close",
+          "tag": "native",
+          "file": "final-portrait-east-rig-close-native.png",
+          "state": {
+            "x": 63.39745119450349,
+            "y": 0,
+            "z": 128.63085560444205,
+            "driving": false,
+            "speed": 0,
+            "interior": "",
+            "frames": 348,
+            "time": 6.1669000000238645,
+            "buildings": 1984,
+            "architectureVisible": true,
+            "calls": 1,
+            "triangles": 1,
+            "fps": 58,
+            "camera": {
+              "x": 63.39745119450349,
+              "y": 1.71,
+              "z": 128.63085560444205,
+              "yaw": 4.711592653589793,
+              "pitch": 0.020000000000000004,
+              "fov": 74
+            },
+            "scannedSurfaces": 4,
+            "scannedProps": 2,
+            "opticsAlloy": true,
+            "pedestrianDetail": {
+              "looks": 3,
+              "visible": 3,
+              "middle": 5,
+              "far": 111,
+              "woven": true
+            },
+            "liftHeight": null,
+            "roadReflections": {
+              "active": false,
+              "captures": 0
+            },
+            "showcaseReflections": {
+              "active": true,
+              "captures": 51
+            },
+            "crosswalks": {
+              "waiting": 2,
+              "walking": 7,
+              "completed": 0
+            },
+            "deepResidents": {
+              "visible": 0,
+              "indoors": 0
+            },
+            "passagePedestrians": 10,
+            "archive": {
+              "channel": "mercek",
+              "active": false,
+              "frame": "standby",
+              "playing": false,
+              "position": 0,
+              "duration": 0
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

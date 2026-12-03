@@ -16,6 +16,12 @@ const scenes=[
   {id:'ward-cabinet',stop:'Alt Pazar Geçidi',zone:'Ground Levels',focus:['utility-cabinet','paving'],walk:23,turn:.95},
   {id:'ward-camera',stop:'Alt Pazar Geçidi',zone:'Ground Levels',focus:['security-camera','mounted-props'],turn:-.55},
   {id:'mercek-pasaji',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optics','facades','signage'],walk:18},
+  {id:'mercek-showcase-east',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['shopfront','display-glass','optical-instruments'],
+    quality:2,weather:'clear',walk:13,look:[-785,55]},
+  {id:'mercek-showcase-west',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['shopfront','display-glass','door'],
+    quality:1,weather:'light',walk:36,strafe:3.1,look:[630,50]},
+  {id:'mercek-lens-detail',stop:'Mercek Pasajı',zone:'Mercek Mahallesi',focus:['optical-glass','shelf','joinery'],
+    quality:2,weather:'clear',walk:16.6,strafe:-4.55,look:[-785,94]},
   {id:'contracts-court',stop:'Sözleşme Avlusu',zone:'Corporate District',focus:['contract-court','street-models','lighting'],walk:20},
   {id:'corporate-street',stop:'Corporate District',zone:'Corporate District',focus:['corporate-towers','public-architecture']},
   {id:'middle-levels',stop:'Middle Levels',zone:'Middle Levels',focus:['elevated-walkway','transit','city-composition']},
@@ -144,7 +150,7 @@ try{
         await page.waitForFunction(frames=>window.coronaeStatus.frames>frames+5,before.frames,{timeout:45000});
       }
       if(scene.walk)await walk(page,Math.abs(scene.walk),scene.sprint,scene.walk<0?'s':'w');
-      if(scene.strafe)await walk(page,scene.strafe,false,'d');
+      if(scene.strafe)await walk(page,Math.abs(scene.strafe),false,scene.strafe<0?'a':'d');
       if(scene.turn)await turn(page,scene.turn);
       if(scene.look){
         await page.waitForFunction(()=>Boolean(document.pointerLockElement));

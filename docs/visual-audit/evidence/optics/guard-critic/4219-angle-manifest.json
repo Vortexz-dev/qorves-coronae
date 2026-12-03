@@ -1,0 +1,538 @@
+[
+  {
+    "side": "east",
+    "q": 2,
+    "bundle": "http://127.0.0.1:4219/assets/game-BqmRiOIT.js",
+    "errors": [],
+    "samples": [
+      {
+        "name": "walk-distance",
+        "file": "4219-east-q2-walk-distance.png",
+        "state": {
+          "x": 57,
+          "y": 0,
+          "z": 129.5343999999994,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 243,
+          "time": 4.958200000000007,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 48,
+          "camera": {
+            "x": 57,
+            "y": 1.71,
+            "z": 129.5343999999994,
+            "yaw": 4.711592653589793,
+            "pitch": 0.020000000000000004,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 4,
+            "middle": 2,
+            "far": 116,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 35
+          },
+          "crosswalks": {
+            "waiting": 3,
+            "walking": 4,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      },
+      {
+        "name": "three-m",
+        "file": "4219-east-q2-three-m.png",
+        "state": {
+          "x": 61.160158680945685,
+          "y": 0,
+          "z": 129.537712846528,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 320,
+          "time": 6.241500000000023,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 61.160158680945685,
+            "y": 1.71,
+            "z": 129.537712846528,
+            "yaw": 4.711592653589793,
+            "pitch": 0.020000000000000004,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 3,
+            "middle": 5,
+            "far": 112,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 45
+          },
+          "crosswalks": {
+            "waiting": 2,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      },
+      {
+        "name": "lens-close",
+        "file": "4219-east-q2-lens-close.png",
+        "state": {
+          "x": 63.39983797081445,
+          "y": 0,
+          "z": 129.5394963635354,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 368,
+          "time": 7.091500000000031,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 58,
+          "camera": {
+            "x": 63.39983797081445,
+            "y": 1.71,
+            "z": 129.5394963635354,
+            "yaw": 4.711592653589793,
+            "pitch": 0.020000000000000004,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 3,
+            "middle": 5,
+            "far": 112,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 51
+          },
+          "crosswalks": {
+            "waiting": 4,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      },
+      {
+        "name": "rig-close",
+        "file": "4219-east-q2-rig-close.png",
+        "state": {
+          "x": 63.40053899314447,
+          "y": 0,
+          "z": 128.6591766426569,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 399,
+          "time": 7.6082000000000365,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 63.40053899314447,
+            "y": 1.71,
+            "z": 128.6591766426569,
+            "yaw": 4.711592653589793,
+            "pitch": 0.020000000000000004,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 3,
+            "middle": 5,
+            "far": 112,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 54
+          },
+          "crosswalks": {
+            "waiting": 4,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      },
+      {
+        "name": "visor-oblique",
+        "file": "4219-east-q2-visor-oblique.png",
+        "state": {
+          "x": 63.40053899314447,
+          "y": 0,
+          "z": 128.6591766426569,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 411,
+          "time": 7.808100000000038,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 60,
+          "camera": {
+            "x": 63.40053899314447,
+            "y": 1.71,
+            "z": 128.6591766426569,
+            "yaw": 5.231592653589793,
+            "pitch": -0.019999999999999997,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 3,
+            "middle": 5,
+            "far": 112,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 55
+          },
+          "crosswalks": {
+            "waiting": 4,
+            "walking": 7,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "side": "west",
+    "q": 2,
+    "bundle": "http://127.0.0.1:4219/assets/game-BqmRiOIT.js",
+    "errors": [],
+    "samples": [
+      {
+        "name": "front-oblique",
+        "file": "4219-west-q2-front-oblique.png",
+        "state": {
+          "x": 52.76015999999995,
+          "y": 0,
+          "z": 151.67824000000002,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 587,
+          "time": 10.16769999995232,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 49,
+          "camera": {
+            "x": 52.76015999999995,
+            "y": 1.71,
+            "z": 151.67824000000002,
+            "yaw": 1.0715926535897933,
+            "pitch": 0,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 2,
+            "middle": 6,
+            "far": 106,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 95
+          },
+          "crosswalks": {
+            "waiting": 7,
+            "walking": 10,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      },
+      {
+        "name": "grazing",
+        "file": "4219-west-q2-grazing.png",
+        "state": {
+          "x": 50.199839999999924,
+          "y": 0,
+          "z": 151.67824000000002,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 646,
+          "time": 11.150899999952303,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 1,
+          "triangles": 1,
+          "fps": 59,
+          "camera": {
+            "x": 50.199839999999924,
+            "y": 1.71,
+            "z": 151.67824000000002,
+            "yaw": 0.6915926535897929,
+            "pitch": 0,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 2,
+            "middle": 6,
+            "far": 106,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": true,
+            "captures": 103
+          },
+          "crosswalks": {
+            "waiting": 7,
+            "walking": 10,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 10,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "side": "east",
+    "q": 0,
+    "bundle": "http://127.0.0.1:4219/assets/game-BqmRiOIT.js",
+    "errors": [],
+    "samples": [
+      {
+        "name": "three-m",
+        "file": "4219-east-q0-three-m.png",
+        "state": {
+          "x": 61.239838655681716,
+          "y": 0,
+          "z": 129.53873629784022,
+          "driving": false,
+          "speed": 0,
+          "interior": "",
+          "frames": 303,
+          "time": 5.830900000023857,
+          "buildings": 1984,
+          "architectureVisible": true,
+          "calls": 221,
+          "triangles": 250257,
+          "fps": 60,
+          "camera": {
+            "x": 61.239838655681716,
+            "y": 1.71,
+            "z": 129.53873629784022,
+            "yaw": 4.711592653589793,
+            "pitch": 0.020000000000000004,
+            "fov": 74
+          },
+          "scannedSurfaces": 4,
+          "scannedProps": 2,
+          "opticsAlloy": true,
+          "pedestrianDetail": {
+            "looks": 3,
+            "visible": 2,
+            "middle": 2,
+            "far": 17,
+            "woven": true
+          },
+          "liftHeight": null,
+          "roadReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "showcaseReflections": {
+            "active": false,
+            "captures": 0
+          },
+          "crosswalks": {
+            "waiting": 1,
+            "walking": 3,
+            "completed": 0
+          },
+          "deepResidents": {
+            "visible": 0,
+            "indoors": 0
+          },
+          "passagePedestrians": 6,
+          "archive": {
+            "channel": "mercek",
+            "active": false,
+            "frame": "standby",
+            "playing": false,
+            "position": 0,
+            "duration": 0
+          }
+        }
+      }
+    ]
+  }
+]
