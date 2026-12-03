@@ -1,3 +1,6 @@
+import {passagePoint,wardPassages} from './ward-passages.js';
+import {opticalCanopyColor,wardCanopyLamp} from './ward-street-kit.js';
+
 const graphite=[.022,.030,.040];
 const backing=[.027,.042,.047];
 const brushedSteel=[.16,.19,.20];
@@ -8,7 +11,8 @@ const coolWhite=[.42,.70,.71];
 const lensColors=[[.013,.061,.071],[.022,.033,.073],[.068,.036,.022],[.021,.051,.033]];
 const ceramic=[.075,.143,.155];
 const instrumentEdge=[.21,.31,.32];
-const ringSegments=36;
+const apertureEdge=[.36,.45,.48];
+const apertureTint=[.044,.103,.118];
 const alloyTileMetres=.34;
 export const opticsDisplayDepth=.682;
 export const opticsSignDepth=.656;
@@ -81,7 +85,7 @@ export function createOpticsGlazing(T,surface){
     shader.uniforms.showcaseCanopy={value:new T.Vector4(strips[0].x,
       wardCanopyLamp.height-wardCanopyLamp.thickness/2,
       ward.halfWidth-wardCanopyLamp.endClearance/2,wardCanopyLamp.width/2)};
-    shader.uniforms.showcaseCanopyColor={value:new T.Color(0x70f9f3)};
+    shader.uniforms.showcaseCanopyColor={value:new T.Color(opticalCanopyColor)};
     shader.uniforms.showcasePassageWidth={value:ward.halfWidth*2};
     shader.vertexShader='varying vec3 vShowcaseWorld;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>',
@@ -105,9 +109,10 @@ export function createOpticsGlazing(T,surface){
       vec3 hit = vShowcaseWorld + ray*travel;
       vec3 offsets = abs(vec3(hit.z)-showcaseCanopyZ);
       float stripe = min(offsets.x,min(offsets.y,offsets.z));
-      float lineBlur = .055 + min(30.0,travel)*.022;
+      float lineBlur = max(.055 + min(30.0,travel)*.022,.65*fwidth(stripe));
       float row = 1.0-smoothstep(showcaseCanopy.w-showcaseCanopy.w*.48,showcaseCanopy.w+lineBlur,stripe);
-      float span = 1.0-smoothstep(showcaseCanopy.z-.16,showcaseCanopy.z+.16,abs(hit.x-showcaseCanopy.x));
+      float endBlur = max(.16,.65*fwidth(hit.x));
+      float span = 1.0-smoothstep(showcaseCanopy.z-endBlur,showcaseCanopy.z+endBlur,abs(hit.x-showcaseCanopy.x));
       float bounce = row*span*(1.0-smoothstep(14.0,28.0,travel))*step(.0001,ray.y)*step(0.0,travel);
       diffuseColor.a = mix(diffuseColor.a, .40, grazing);
       float paneDistance = abs(dot(showcaseMirrorInfo.xy,vShowcaseWorld.xz)-showcaseMirrorInfo.z);
@@ -147,12 +152,12 @@ export function createOpticsGlazing(T,surface){
           reflected += texture2D(showcaseMirrorMap,projectedUv+blur*vec2(-1.0,1.0)).rgb*.165;
           float coverage = activeMirror * mix(.58,.84,grazing);
           outgoingLight = mix(outgoingLight, reflected,coverage);
-          diffuseColor.a = max(diffuseColor.a,activeMirror*mix(.18,.52,grazing));
+          diffuseColor.a = max(diffuseColor.a,activeMirror*mix(.145,.52,grazing));
         }
       }
-      float fallbackStrip=bounce*(1.0-activeMirror);
-      outgoingLight += showcaseCanopyColor*fallbackStrip*(1.04 + .38*grazing);
-      diffuseColor.a += fallbackStrip*.17;
+      // The finite strip is filtered here and omitted from the low-resolution scene capture.
+      outgoingLight += showcaseCanopyColor*bounce*(.91 + .36*grazing);
+      diffuseColor.a += bounce*.12;
       #include <opaque_fragment>
     `);
   };
@@ -179,20 +184,22 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
     batch.quad(p(a,low,face),p(b,low,face),p(b,low,rear),p(a,low,rear),1,1,color,
       hasMap?uv(a,face,b,face,b,rear,a,rear):undefined);
   }
-  function optic(x,y,r,rear,finish,tint){
+  function optic(x,y,r,rear,finish,tint,bezel=brushedSteel){
     const zero=point(0,0,0);
     const lensRim=.19,lensAxial=Math.sqrt(1-lensRim*lensRim);
+    const segments=r>=.19?64:36;
+    const aperture=r*(r<.13?.655:.72);
     function polar(index,radius,z){
-      const angle=index*2*Math.PI/ringSegments;
+      const angle=index*2*Math.PI/segments;
       return point(x+Math.cos(angle)*radius,y+Math.sin(angle)*radius,z);
     }
     function opticNormal(index,radial,axial){
-      const angle=index*2*Math.PI/ringSegments;
+      const angle=index*2*Math.PI/segments;
       return point(Math.cos(angle)*radial,Math.sin(angle)*radial,axial).map((value,axis)=>value-zero[axis]);
     }
     function shell(index,baseRadius,endRadius,baseZ,endZ,color){
       const end=index+1;
-      const a=index*2*Math.PI*r/ringSegments,b=end*2*Math.PI*r/ringSegments;
+      const a=index*2*Math.PI*r/segments,b=end*2*Math.PI*r/segments;
       const axial=endZ-baseZ,radial=endRadius-baseRadius;
       const span=Math.hypot(axial,radial),scale=span*1.72,w=baseZ*1.72;
       const first=opticNormal(index,axial/span,-radial/span),last=opticNormal(end,axial/span,-radial/span);
@@ -200,7 +207,8 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
         polar(end,endRadius,endZ),polar(end,baseRadius,baseZ),1,1,color,uv(a,w,a,w+scale,b,w+scale,b,w),
         [first,first,last,last]);
     }
-    for(let i=0;i<ringSegments;i++){
+    const recess=.024,inset=r*.89-aperture,bevelSlope=Math.hypot(recess,inset);
+    for(let i=0;i<segments;i++){
       const end=i+1;
       const barrel=r*.939,rim=r*.976;
       const notch=r*1.012;
@@ -208,11 +216,13 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
       shell(i,barrel,notch,finish-.067,finish-.052,trim);
       shell(i,notch,notch,finish-.052,finish-.031,graphite);
       shell(i,notch,rim,finish-.031,finish-.019,trim);
-      shell(i,rim,r*.89,finish-.019,finish,brushedSteel);
-      metal.quad(polar(i,r*.89,finish),polar(i,r*.72,finish-.024),polar(end,r*.72,finish-.024),
-        polar(end,r*.89,finish),1,1,gasket);
-      if(i%2===0)lens.quad(polar(i,r*.72,finish-.024),point(x,y,finish-.011),
-        polar(i+2,r*.72,finish-.024),polar(end,r*.72,finish-.024),1,1,tint,undefined,
+      shell(i,rim,r*.89,finish-.019,finish,bezel);
+      const innerFirst=opticNormal(i,-recess/bevelSlope,inset/bevelSlope);
+      const innerLast=opticNormal(end,-recess/bevelSlope,inset/bevelSlope);
+      metal.quad(polar(i,r*.89,finish),polar(i,aperture,finish-recess),polar(end,aperture,finish-recess),
+        polar(end,r*.89,finish),1,1,r<.13?trim:gasket,undefined,[innerFirst,innerFirst,innerLast,innerLast]);
+      if(i%2===0)lens.quad(polar(i,aperture,finish-.024),point(x,y,finish-.011),
+        polar(i+2,aperture,finish-.024),polar(end,aperture,finish-.024),1,1,tint,undefined,
         [opticNormal(i,lensRim,lensAxial),opticNormal(0,0,1),opticNormal(i+2,lensRim,lensAxial),opticNormal(end,lensRim,lensAxial)]);
     }
   }
@@ -225,9 +235,9 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
     const square=x+arm*.44;
     box(metal,square-.100,square+.111,y+.09,y+.266,.13,.392,ceramic);
     box(alloy,square-.066,square+.067,y+.266,y+.31,.15,.373,brushedSteel);
-    optic(square,y+.196,.073,.22,.455,tint);
+    optic(square,y+.196,.073,.22,.455,tint,apertureEdge);
     box(alloy,x-arm*.66,x-arm*.30,y+.09,y+height,.117,.271,trim);
-    optic(x-arm*.48,y+height,.098,.21,.386,lensColors[0]);
+    optic(x-arm*.48,y+height,.098,.21,.386,apertureTint,apertureEdge);
     front(emission,square-.048,square+.045,y+.105,y+.116,.394,[.23,.59,.51]);
   }
   function visionVisor(x,y,bay,tint){
@@ -236,7 +246,7 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
     for(const side of [-1,1]){
       const eye=x+side*eyeGap;
       box(alloy,eye-r*.53,eye+r*.53,y+.031,y+.139,.19,.285,trim);
-      optic(eye,y+.158,r,.21,.458,tint);
+      optic(eye,y+.158,r,.21,.458,tint.map((value,channel)=>.55*value+.45*apertureTint[channel]),apertureEdge);
       const hinge=x+side*(eyeGap+r+.011);
       box(alloy,hinge-.016,hinge+.016,y+.115,y+.206,.183,.426,trim);
       front(satin,hinge-.013,hinge+.013,y+.127,y+.198,.427,instrumentEdge);
@@ -342,5 +352,3 @@ export function addOpticsDisplay({point,width,height,signBottom,id,frame,metal,e
   box(metal,doorCenter-.24,doorCenter+.24,doorTop+.059,doorTop+.115,.42,.472,trim);
   front(emission,doorCenter-.21,doorCenter+.21,doorTop+.076,doorTop+.096,.474,coolWhite);
 }
-import {passagePoint,wardPassages} from './ward-passages.js';
-import {wardCanopyLamp} from './ward-street-kit.js';

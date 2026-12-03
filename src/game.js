@@ -134,7 +134,7 @@ export async function createGame(host,settings,onHud){
     interior=streets.inside?.(p.x,p.z,p.y)||'';
     streets.wetness?.(settings.weather);env(camera.position,settings.weather,quality,real,Boolean(interior));sound.update(settings.volume,p,settings.weather,speed,t,true,interior,camera.rotation.y,settings.volume>0&&!interior?mob.audibleVehicles(p,q):null);
     roadReflections.update(renderer,scene,camera,{quality,weather:settings.weather,time:t,wallTime:now/1000,frameDuration:dtAvg,inside:interior});
-    arch.showcaseReflections.update(renderer,camera,quality,now/1000,dtAvg);
+    arch.showcaseReflections.update(renderer,camera,quality,now/1000,dtAvg,streets.opticsCanopyMaterial);
     if(quality>=2&&composer)composer.render();else renderer.render(scene,camera);
     if(now>hudClock){hudClock=now+150;
       onHud({name:interior||district(),mode:driving?'DRIVE  /  '+Math.round(Math.abs(speed)*3.6)+' KM/H':ride?(ride.elapsed<ride.callTime?'LIFT APPROACHING':'LIFT IN TRANSIT'):'ON FOOT   /   '+Math.round(p.y)+' M',hint:ride?'':driving?'E · Exit vehicle':streets.prompt(p.x,p.z,p.y)?'E · '+streets.prompt(p.x,p.z,p.y):carNear()?'E · Drive vehicle':'',fps:Math.round(1/dtAvg)})}

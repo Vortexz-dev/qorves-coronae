@@ -6,7 +6,7 @@ import {airStation,buildDeepInfrastructure,deepCeiling,deepFloor} from './deep-i
 import {archiveEntrance,archiveRoom,atArchiveConsole,buildBakisSalonu} from './bakis-salonu.js';
 import {createSurveillanceArchive} from './surveillance-archive.js';
 import {passageStop,wardPassages} from './ward-passages.js';
-import {buildWardStreetKits} from './ward-street-kit.js';
+import {buildWardStreetKits,opticalCanopyColor} from './ward-street-kit.js';
 import {mappedSurface} from './scanned-surfaces.js';
 import {elevatedDecks} from './elevated-decks.js';
 import {createContactMaterial} from './contact-shadows.js';
@@ -111,7 +111,8 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
     dark:['#18232c',.72,.25], brass:['#b18b59',.4,.67], ivory:['#abb6ac',.45,.21],
     wood:['#845d40',.75,.1], brick:['#6c534a',.84,.1], rubber:['#273036',.87,.06], zinc:['#879491',.69,.42],
     sage:['#3c6a5f',.65,.1], rose:['#975759',.53,.29], leaf:['#34635a',.93,.04],
-    cyan:['#70f9f3',.31,.14,1.75], amber:['#ffc878',.36,.1,1.5], red:['#ff6458',.35,.1,1.45],
+    cyan:[opticalCanopyColor,.31,.14,1.75], opticsCanopy:[opticalCanopyColor,.31,.14,1.75],
+    amber:['#ffc878',.36,.1,1.5], red:['#ff6458',.35,.1,1.45],
     pink:['#ff86b9',.38,.1,1.5], white:['#def3ff',.36,.08,1.3], blue:['#79b1f1',.36,.12,1.5],
     lens:['#448f95',.46,.05,.71], lensFrost:['#81b2bc',.51,.03,.76],
   };
@@ -922,7 +923,8 @@ export function makeStreets(scene,T,crownTower,surfaces={},scannedProps={}) {
   function inRoom(room,x,z,y){
     return Math.abs(y-room.y)<3.8&&Math.abs(x-room.x)<room.w/2&&Math.abs(z-room.z)<room.d/2;
   }
-  return {update,blocked,floor,interact,prompt,roadReflections,undergroundVenues,projectActorShadows:streetLights.projectActorShadows,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
+  return {update,blocked,floor,interact,prompt,roadReflections,opticsCanopyMaterial:mat('opticsCanopy'),
+    undergroundVenues,projectActorShadows:streetLights.projectActorShadows,spawn:{...stops[0]},stops:stops.map(s=>({...s})),
     pause:archive.pause,archiveState:archive.state,
     liftHeight(x,z){return lifts.find(lift=>Math.abs(x-lift.x)<2.5&&Math.abs(z-lift.z)<4.5)?.car.position.y??null;},
     inside(x,z,y=0){return rooms.find(room=>inRoom(room,x,z,y))?.title||'';},

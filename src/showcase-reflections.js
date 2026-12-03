@@ -1,7 +1,7 @@
 import {Reflector} from 'three/addons/objects/Reflector.js';
 
 const widths=[0,272,416,512];
-const intervals=[Infinity,.126,.096,.079];
+const intervals=[Infinity,.047,.027,.022];
 
 export function showcaseReflectionSize(budget,aspect,textureLimit){
   const edge=Math.min(budget,textureLimit);
@@ -12,7 +12,7 @@ export function showcaseReflectionSize(budget,aspect,textureLimit){
 
 export function createShowcaseReflections(T,scene,material,uniforms,planes){
   const camera=new T.PerspectiveCamera(),frustum=new T.Frustum(),projection=new T.Matrix4();
-  const inversePlane=new T.Matrix4(),captured=new T.Vector3(),direction=new T.Vector3(),lastDirection=new T.Vector3();
+  const inversePlane=new T.Matrix4();
   const candidates=planes.map(plane=>{
     const {x,z,nx,nz,width,height}=plane,half=width/2;
     return {...plane,centre:new T.Vector3(x,(.71+height)/2,z),bounds:new T.Box3(
@@ -29,12 +29,11 @@ export function createShowcaseReflections(T,scene,material,uniforms,planes){
     chosen=null;
   }
 
-  function update(renderer,viewer,quality,wallTime,frameDuration){
+  function update(renderer,viewer,quality,wallTime,frameDuration,canopyEmitter){
     const {x,y,z}=viewer.position;
     if(!widths[quality]||frameDuration>.067||y<.9||y>4.6||
       x<region.min.x||x>region.max.x||z<region.min.z||z>region.max.z){clear();return;}
     viewer.updateMatrixWorld(true);
-    viewer.getWorldDirection(direction);
     frustum.setFromProjectionMatrix(projection.multiplyMatrices(viewer.projectionMatrix,viewer.matrixWorldInverse));
     let next=null,score=Infinity;
     for(const plane of candidates){
@@ -58,8 +57,8 @@ export function createShowcaseReflections(T,scene,material,uniforms,planes){
     const target=reflector.getRenderTarget();
     if(target.width!==width||target.height!==height){target.setSize(width,height);chosen=null;}
     const elapsed=wallTime-lastCapture;
-    const motion=captured.distanceToSquared(viewer.position)>.009||direction.dot(lastDirection)<.9995;
-    if(next===chosen&&(elapsed<Math.max(intervals[quality],frameDuration*3.8)||!motion&&elapsed<.49))return;
+    // A still player can still see moving people in the captured street.
+    if(next===chosen&&elapsed<Math.max(intervals[quality],frameDuration*1.65))return;
 
     reflector.position.copy(next.centre);
     reflector.rotation.y=Math.atan2(next.nx,next.nz);
@@ -69,11 +68,14 @@ export function createShowcaseReflections(T,scene,material,uniforms,planes){
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
     const visible=material.visible;
+    const emitterVisible=canopyEmitter.visible;
     material.visible=false;
+    canopyEmitter.visible=false;
     try{
       reflector.onBeforeRender(renderer,scene,camera);
     }finally{
       material.visible=visible;
+      canopyEmitter.visible=emitterVisible;
     }
     inversePlane.copy(reflector.matrixWorld).invert();
     uniforms.showcaseMirrorMatrix.value.copy(reflector.material.uniforms.textureMatrix.value).multiply(inversePlane);
@@ -82,8 +84,6 @@ export function createShowcaseReflections(T,scene,material,uniforms,planes){
     uniforms.showcaseMirrorEye.value.copy(viewer.position);
     uniforms.showcaseMirrorInfo.value.set(next.nx,next.nz,next.nx*next.x+next.nz*next.z,1);
     uniforms.showcaseMirrorTexel.value.set(1/width,1/height);
-    captured.copy(viewer.position);
-    lastDirection.copy(direction);
     chosen=next;
     lastCapture=wallTime;
     count++;

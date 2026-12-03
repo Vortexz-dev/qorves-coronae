@@ -1,5 +1,43 @@
 import {readFile} from 'node:fs/promises';
 import {test,expect} from '@playwright/test';
+import * as T from 'three';
+import {createShowcaseReflections} from '../src/showcase-reflections.js';
+
+test('a fixed High viewport updates reflected motion and backs off on slow frames',()=>{
+  const pane=new T.MeshBasicMaterial(),emitter=new T.MeshBasicMaterial();
+  const scene=new T.Scene(),viewer=new T.PerspectiveCamera(70,1.5,.12,11000);
+  viewer.position.set(0,1.71,4);
+  const uniforms={showcaseMirrorMap:{value:null},showcaseMirrorDepth:{value:null},showcaseMirrorMatrix:{value:new T.Matrix4()},
+    showcaseMirrorUnproject:{value:new T.Matrix4()},showcaseMirrorEye:{value:new T.Vector3()},
+    showcaseMirrorInfo:{value:new T.Vector4()},showcaseMirrorTexel:{value:new T.Vector2()}};
+  const reflects=createShowcaseReflections(T,scene,pane,uniforms,[{x:0,z:0,nx:0,nz:1,width:8,height:4}]);
+  let target=null;
+  const drawVisibility=[];
+  const renderer={
+    capabilities:{maxTextureSize:4096},extensions:{has:()=>true},
+    xr:{enabled:false},shadowMap:{autoUpdate:true},autoClear:true,
+    state:{buffers:{depth:{setMask(){}}}},
+    getRenderTarget:()=>target,setRenderTarget(next){target=next;},
+    render(){drawVisibility.push([pane.visible,emitter.visible]);},
+  };
+  const tick=(time,duration)=>{
+    reflects.update(renderer,viewer,2,time,duration,emitter);
+    return reflects.state();
+  };
+  try{
+    expect(tick(10,.016)).toEqual({active:true,captures:1});
+    expect(tick(10.010,.016)).toEqual({active:true,captures:1});
+    expect(tick(10.035,.016)).toEqual({active:true,captures:2});
+    expect(tick(10.080,.040)).toEqual({active:true,captures:2});
+    expect(tick(10.110,.040)).toEqual({active:true,captures:3});
+    viewer.position.x=150;
+    expect(tick(10.200,.016)).toEqual({active:false,captures:3});
+    expect(drawVisibility).toEqual([[false,false],[false,false],[false,false]]);
+    expect(pane.visible&&emitter.visible).toBe(true);
+  }finally{
+    reflects.dispose();pane.dispose();emitter.dispose();
+  }
+});
 
 test('a translated showcase reflection uses only resolved depth samples',async({page})=>{
   const host='http://coronae-shader.test';

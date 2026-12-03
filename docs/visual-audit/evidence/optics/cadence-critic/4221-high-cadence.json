@@ -1,0 +1,82 @@
+[
+  {
+    "scope": "east1",
+    "type": "motion",
+    "fps": 60.0,
+    "p95_frame_ms": 16.8,
+    "scene_refresh_hz": 30.2,
+    "max_capture_gap_ms": 33.4,
+    "active_frames": 150,
+    "total_frames": 150
+  },
+  {
+    "scope": "east1",
+    "type": "bench",
+    "fps": 60.0,
+    "p95_frame_ms": 16.71,
+    "scene_refresh_hz": 28.83,
+    "max_capture_gap_ms": 50.1,
+    "active_frames": 180,
+    "total_frames": 180
+  },
+  {
+    "scope": "east3",
+    "type": "motion",
+    "fps": 60.0,
+    "p95_frame_ms": 16.8,
+    "scene_refresh_hz": 30.2,
+    "max_capture_gap_ms": 33.5,
+    "active_frames": 150,
+    "total_frames": 150
+  },
+  {
+    "scope": "east3",
+    "type": "bench",
+    "fps": 60.0,
+    "p95_frame_ms": 16.7,
+    "scene_refresh_hz": 29.16,
+    "max_capture_gap_ms": 50.1,
+    "active_frames": 180,
+    "total_frames": 180
+  },
+  {
+    "scope": "west1",
+    "type": "motion",
+    "fps": 60.0,
+    "p95_frame_ms": 16.7,
+    "scene_refresh_hz": 30.2,
+    "max_capture_gap_ms": 33.5,
+    "active_frames": 150,
+    "total_frames": 150
+  },
+  {
+    "scope": "west1",
+    "type": "bench",
+    "fps": 60.0,
+    "p95_frame_ms": 16.7,
+    "scene_refresh_hz": 29.5,
+    "max_capture_gap_ms": 50.0,
+    "active_frames": 180,
+    "total_frames": 180
+  },
+  {
+    "scope": "west3",
+    "type": "motion",
+    "fps": 60.0,
+    "p95_frame_ms": 16.8,
+    "scene_refresh_hz": 29.8,
+    "max_capture_gap_ms": 33.4,
+    "active_frames": 150,
+    "total_frames": 150
+  },
+  {
+    "scope": "west3",
+    "type": "bench",
+    "fps": 60.0,
+    "p95_frame_ms": 16.7,
+    "scene_refresh_hz": 29.16,
+    "max_capture_gap_ms": 50.1,
+    "active_frames": 180,
+    "total_frames": 180
+  }
+]
